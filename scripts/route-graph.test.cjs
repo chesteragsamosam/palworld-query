@@ -1,0 +1,56 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {layout}=require('../route-graph.js');
+const createPlanner=require('../route-worker.js');
+const pals=require('../pals.json');
+const rules=require('../json/Pals/combis.json');
+const {eligible}=require('../json/Pals/ordinary-breeding.json');
+const plan=createPlanner({pals,rules,eligible});
+const id=name=>pals.find(p=>p.name===name).id;
+const route=(owned,target)=>plan({ownedIds:owned.map(id),targetId:id(target)});
+
+test('Helzephyr has two connected parents for each recipe',()=>{
+ const result=route(['Tanzee','Nitewing','Tetroise Primo'],'Helzephyr');
+ assert.equal(result.status,'found');
+ assert.equal(result.depth,3);
+ const target=id('Helzephyr'), graph=layout(result.steps,target);
+ assert.equal(graph.depth,3);
+ assert.equal(graph.recipes.length,result.steps.length);
+ assert.equal(graph.nodes.filter(n=>n.role==='target').length,1);
+ const map=new Map(graph.nodes.map(n=>[n.id,n]));
+ assert.equal(map.get(target).role,'target');
+ for(const [i,r] of graph.recipes.entries()) {
+  const s=result.steps[i];
+  assert.equal(r.childId,s.childId);
+  assert.deepEqual(r.inputs.map(x=>x.id),[s.parentAId,s.parentBId]);
+  assert(r.inputs.every(x=>x.d.startsWith('M')&&map.get(x.id).y<map.get(r.childId).y));
+  assert(r.y<map.get(r.childId).y);
+ }
+});
+
+test('shared intermediate remains one graph node with multiple real outgoing edges',()=>{
+ const step=(parentAId,parentBId,childId,generation)=>({parentAId,parentBId,childId,generation,kind:'ordinary'});
+ const graph=layout([
+  step('A','B','M',1),step('A','M','N',2),step('M','B','O',2),step('N','O','R',3)
+ ],'R');
+ assert.equal(graph.nodes.filter(n=>n.id==='M').length,1);
+ assert.deepEqual(graph.recipes.filter(r=>r.inputs.some(i=>i.id==='M')).map(r=>r.childId),['N','O']);
+ assert(graph.nodes.every(n=>n.x>=0&&n.y>=0&&n.x+156<=graph.width&&n.y+44<=graph.height));
+});
+
+test('both required genders remain labeled and a same-species pairing has distinct lines',()=>{
+ const graph=layout([{parentAId:'A',parentBId:'A',childId:'B',generation:1,genderA:'Female',genderB:'Male',kind:'special'}],'B');
+ assert.equal(graph.nodes.length,2);
+ assert.equal(graph.recipes[0].kind,'special');
+ assert.deepEqual(graph.recipes[0].inputs.map(x=>x.gender),['Female','Male']);
+ assert.notEqual(graph.recipes[0].inputs[0].d,graph.recipes[0].inputs[1].d);
+});
+
+test('already owned shows just the target and no invented route',()=>{
+ const graph=layout([],'Owned');
+ assert.equal(graph.nodes.length,1);
+ assert.equal(graph.nodes[0].role,'target');
+ assert.equal(graph.recipes.length,0);
+ assert.equal(graph.depth,0);
+});
