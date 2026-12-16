@@ -1,5 +1,5 @@
 const PREFIX = 'palworld-companion-';
-const CACHE_NAME = PREFIX + 'steam-27199634-v6';
+const CACHE_NAME = PREFIX + 'steam-27199634-v7';
 const APP_SHELL = [
   './',
   './index.html',
