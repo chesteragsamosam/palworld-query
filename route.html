@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
+<title>Breeding Route Planner · Palworld Query</title>
+<link rel="stylesheet" href="./route.css">
+<script src="./route-ui.js" defer></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./index.html">Palworld Query</a><nav aria-label="Palworld Query"><a href="./index.html">Pal database</a><a href="./breeding.html">Breeding</a><a href="./route.html" aria-current="page">Route planner</a></nav></header>
+<main>
+<header class="intro"><p class="kicker">BREEDING FIELD GUIDE</p><h1>Plan a breeding route</h1><p>Start with the Pals you own and find a route to your target in the fewest generations the planner can verify.</p></header>
+<div class="layout">
+<form id="route-form" autocomplete="off">
+<section class="section" aria-labelledby="start">
+<h2 id="start"><span class="number">01</span> Starting Pals</h2>
+<fieldset><legend>Optional starter preset</legend><p class="dim">Adds suggested Pals to your list. Remove any you don’t own.</p><div class="row">
+<button id="preset-a" type="button" disabled>Starting camp</button><button id="preset-b" type="button" disabled>Early explorers</button>
+</div></fieldset>
+<div class="control">
+<label for="owned-input">Add a Pal you own</label>
+<div class="row search"><input id="owned-input" list="pal-options" placeholder="Search Pal name" disabled><button id="add-pal" type="button" disabled>Add</button></div>
+</div>
+<div class="roster-line"><span id="roster-count">0 selected</span><button id="clear-pals" type="button" class="text-button" disabled>Clear list</button></div>
+<ul id="roster" class="chips" aria-label="Selected starting Pals"></ul>
+</section>
+<section class="section target" aria-labelledby="finish">
+<h2 id="finish"><span class="number">02</span> Target offspring</h2>
+<label for="target-input">Pal to breed</label>
+<input id="target-input" list="pal-options" placeholder="e.g. Helzephyr" disabled>
+<datalist id="pal-options"></datalist>
+<button id="find-route" class="primary" type="submit" disabled>Find a breeding route</button>
+<p id="notice" class="notice dim" role="status"></p>
+</section>
+</form>
+<section class="work section" aria-labelledby="route-title" id="output">
+<h2 id="route-title"><span class="number">03</span> Your route</h2>
+<p id="summary" class="summary" role="status" aria-live="polite">Select your starting Pals and target to see the breeding steps here.</p>
+<ol id="steps" class="steps" aria-label="Breeding steps"></ol>
+<p id="result-note" class="dim result-note" hidden></p>
+</section>
+</div>
+<footer><strong>What this predicts</strong> Ordinary eggs and documented special recipes. No Alpha, mutations, item effects, or passive inheritance. The planner searches by species, not by individual Pals or their sexes; check that you can supply opposite-sex parents and a second copy where needed.</footer>
+</main>
+</body></html>
