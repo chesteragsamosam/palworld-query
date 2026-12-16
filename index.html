@@ -491,7 +491,7 @@
         .special-portrait-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     </style>
 <link rel="stylesheet" href="field-guide.css?v=1">
-<link rel="stylesheet" href="pal-db.css?v=2">
+<link rel="stylesheet" href="pal-db.css?v=3">
 </head>
 <body class="fg-database"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <!-- Elements: one distinct silhouette each -->
@@ -589,6 +589,8 @@
         <div id="noResults" class="no-results" style="display: none;">
             <i class="fas fa-search"></i> No Pals found matching your criteria
         </div>
+
+        <p class="gi-credit">Element and work icons are game icons © Pocketpair, shown from the <a href="https://palworld.wiki.gg/" target="_blank" rel="noopener noreferrer">Palworld Wiki</a>.</p>
     </main>
 
     <script>
@@ -645,14 +647,35 @@
             return `<svg class="g" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#${id}"></use></svg>`;
         }
 
-        const ELEMENT_KEYS = ['neutral', 'fire', 'water', 'grass', 'electric', 'ice', 'ground', 'dark', 'dragon'];
+        // Official in-game icons are hot-linked from Palworld Wiki (nothing is downloaded or stored here).
+        // The local SVG sits underneath as the offline / error fallback.
+        const GAME_ICON_BASE = 'https://palworld.wiki.gg/images/';
+        const ELEMENT_ICON_SLUGS = {
+            neutral: 'Neutral', fire: 'Fire', water: 'Water', grass: 'Grass', electric: 'Electric',
+            ice: 'Ice', ground: 'Ground', dark: 'Dark', dragon: 'Dragon'
+        };
+        const WORK_ICON_SLUGS = {
+            kindling: 'Kindling', watering: 'Watering', planting: 'Planting', electricity: 'Generating_Electricity',
+            handiwork: 'Handiwork', gathering: 'Gathering', lumbering: 'Lumbering', mining: 'Mining',
+            medicine: 'Medicine_Production', cooling: 'Cooling', transporting: 'Transporting', farming: 'Farming'
+        };
+
+        // Shared by the filter chips, compact cards and detail panel. Decorative: callers supply the accessible label.
+        function iconGlyph(slug, fallbackId) {
+            const img = slug
+                ? `<img class="gi-img" src="${GAME_ICON_BASE}${slug}_icon.png" alt="" referrerpolicy="no-referrer" decoding="async" draggable="false" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">`
+                : '';
+            return `<span class="gi" aria-hidden="true">${glyph(fallbackId)}${img}</span>`;
+        }
+
+        const ELEMENT_KEYS = Object.keys(ELEMENT_ICON_SLUGS);
 
         function elementGlyph(element, withLabel = false) {
             const name = fieldText(element);
             const key = name.toLowerCase();
             const known = ELEMENT_KEYS.includes(key);
             const label = known ? name : 'Unknown element';
-            return `<span class="ge-${known ? key : 'unknown'}" role="img" aria-label="${label}" title="${label}">${glyph('e-' + (known ? key : 'unknown'))}${withLabel ? ' ' + label : ''}</span>`;
+            return `<span class="ge-${known ? key : 'unknown'}" role="img" aria-label="${label}" title="${label}">${iconGlyph(known ? ELEMENT_ICON_SLUGS[key] : '', 'e-' + (known ? key : 'unknown'))}${withLabel ? ' ' + label : ''}</span>`;
         }
 
         // Dual elements stay dual. Pals with no recorded element get no glyph (never a Neutral fallback).
@@ -695,7 +718,7 @@
             const label = WORK_LABELS[key] || fieldText(key);
             const level = Number(value);
             const shown = Number.isFinite(level) ? level : fieldText(value);
-            const icon = WORK_LABELS[key] ? glyph('w-' + key) : glyph('e-unknown');
+            const icon = WORK_LABELS[key] ? iconGlyph(WORK_ICON_SLUGS[key], 'w-' + key) : iconGlyph('', 'e-unknown');
             return `<span class="wk" role="img" aria-label="${label} level ${shown}" title="${label} ${shown}">${icon}${withLabel ? `<span>${label}</span>` : ''}<b>${shown}</b></span>`;
         }
 
