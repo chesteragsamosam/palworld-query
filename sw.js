@@ -1,9 +1,10 @@
 const PREFIX = 'palworld-companion-';
-const CACHE_NAME = PREFIX + 'steam-27199634-v10';
+const CACHE_NAME = PREFIX + 'steam-27199634-v11';
 const APP_SHELL = [
   './',
   './index.html',
   './breeding.html',
+  './field-guide.css?v=1',
   './manifest.json',
   './icon.svg',
   './element.js',

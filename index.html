@@ -485,47 +485,33 @@
             }
         }
     </style>
+<link rel="stylesheet" href="field-guide.css?v=1">
 </head>
-<body>
-    <div class="header">
-        <div class="container">
-            <h1>🗂️ Palworld Pal Database</h1>
-            <p>Search and explore detailed information about all Pals using their in-game English names</p>
-            <div class="nav-links" style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
-                <a href="index.html" style="color:white; text-decoration:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.18);">Pal Database</a>
-                <a href="breeding.html" style="color:white; text-decoration:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.18);">Breeding System</a>
-                <a href="route.html" style="color:white; text-decoration:none; padding:8px 12px; border-radius:999px; background:rgba(255,255,255,0.18);">Route Planner</a>
-            </div>
-        </div>
-    </div>
-
-    <div class="container">
-        <div class="controls-section">
-            <div class="search-box">
-                <span style="position: absolute; left: 15px; top: 12px; color: var(--primary-color);">🔎</span>
+<body class="fg-database"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html" aria-current="page">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html">Route Planner</a></nav></div></header>    <main class="container"><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 01 / PALDEX</p><h1>Meet the Pals</h1><p class="fg-deck">Search the species register, then open any Pal for stats, learnsets and encounters.</p></header><div class="controls-section" aria-label="Paldex filters">
+            <div class="search-box"><label class="fg-sr" for="searchInput">Search Pals</label><span class="fg-search-icon" aria-hidden="true">⌕</span>
                 <input 
-                    type="text" 
+                    type="search"
                     id="searchInput" 
-                    placeholder="Search by in-game name (e.g., Melpaca, Azurobe)..."
+                    placeholder="Search Pals by name…"
                 >
             </div>
 
             <div class="filter-group">
                 <div class="checkbox-group" id="elementCheckboxGroup"></div>
-                <select id="sizeFilter">
+                <select id="sizeFilter" aria-label="Size">
                     <option value="">All Sizes</option>
                 </select>
-                <select id="rarityFilter">
+                <select id="rarityFilter" aria-label="Rarity">
                     <option value="">All Rarities</option>
                 </select>
-                <select id="sortFilter">
+                <select id="sortFilter" aria-label="Sort order">
                     <option value="name">Sort by Name</option>
                     <option value="paldexNumber">Sort by Paldex</option>
                     <option value="food">Sort by Food</option>
                     <option value="price">Sort by Price</option>
                     <option value="rarity">Sort by Rarity</option>
                 </select>
-                <select id="workSuitabilityFilter">
+                <select id="workSuitabilityFilter" aria-label="Work suitability">
                     <option value="">Sort by Work Suitability</option>
                     <option value="kindling">Kindling</option>
                     <option value="watering">Watering</option>
@@ -544,7 +530,7 @@
             </div>
 
             <div class="stats-info">
-                <span id="resultsCount">Loading Pals...</span>
+                <span id="resultsCount" role="status">Loading Pals...</span>
             </div>
         </div>
 
@@ -556,8 +542,8 @@
             <div id="palsContainer" class="pals-container"></div>
             <aside id="detailPanel" class="detail-panel">
                 <div class="detail-panel-header">
-                    <h3>Pal Details</h3>
-                    <button class="detail-close-btn" onclick="closeDetails()" title="Close details">×</button>
+                    <h3>Field notes</h3>
+                    <button class="detail-close-btn" onclick="closeDetails()" title="Close details" aria-label="Close Pal details">×</button>
                 </div>
                 <div id="detailContent" class="detail-content">
                     <div class="detail-empty">Select a Pal card to view its stats, work suitability, and abilities.</div>
@@ -568,7 +554,7 @@
         <div id="noResults" class="no-results" style="display: none;">
             <i class="fas fa-search"></i> No Pals found matching your criteria
         </div>
-    </div>
+    </main>
 
     <script>
         let allPals = [];
@@ -896,7 +882,7 @@
                 const attackValue = Math.max(getStatValue(pal, ['stats', 'meleeAttack']), getStatValue(pal, ['stats', 'rangedAttack']));
 
                 return `
-                <div class="pal-card ${getRarityClass(pal)}" onclick="showDetails('${pal.id}')">
+                <div class="pal-card ${getRarityClass(pal)}" role="button" tabindex="0" onclick="showDetails('${pal.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
                     <div class="pal-image">
                         <div class="pal-image-badges">${getElementBadges(pal)}</div>
                         <div class="pal-image-work-badges">${getWorkSuitabilityBadges(pal, true)}</div>
@@ -966,6 +952,7 @@
         }
 
         function showDetails(palId) {
+            document.getElementById('detailPanel').classList.add('fg-open');
             const pal = allPals.find(p => p.id === palId);
             if (!pal) return;
 
@@ -1076,6 +1063,7 @@
         }
 
         function closeDetails() {
+            document.getElementById('detailPanel').classList.remove('fg-open');
             document.getElementById('detailContent').innerHTML = '<div class="detail-empty">Select a Pal card to view its stats, work suitability, and abilities.</div>';
         }
 
