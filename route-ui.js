@@ -54,9 +54,15 @@ function clearResult(){
 }
 function showTree(result,target){
  const canvas=$('tree-canvas');
- canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id));
+ try {
+  canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id));
+  $('view-tree').disabled=false;
+ } catch {
+  canvas.replaceChildren();
+  $('view-tree').disabled=true;
+ }
  $('result-views').hidden=false;
- switchView(treeMode);
+ switchView(treeMode&&!$('view-tree').disabled);
  canvas.scrollTo(0,0);
 }
 function addOwned(){

@@ -67,6 +67,32 @@
   if(content!==undefined)item.textContent=content;
   return item;
  }
+ function portraitUrl(name){
+  const slug=String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'')
+   .replace(/[^\w\s-]/g,'').trim().replace(/[\s_]+/g,'_').replace(/^_+|_+$/g,'');
+  return slug?'https://palworld.wiki.gg/images/'+encodeURIComponent(slug)+'_icon.png':'';
+ }
+ function portrait(text){
+  const group=svg('g',{'aria-hidden':'true','data-portrait-state':'loading'});
+  const fallback=svg('g',{class:'pedigree-avatar-fallback'});
+  const initial=String(text).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
+  fallback.append(svg('circle',{cx:24,cy:22,r:16}),svg('text',{x:24,y:25},initial||'?'));
+  group.append(svg('circle',{cx:24,cy:22,r:17,class:'pedigree-avatar-frame'}),fallback);
+  const url=portraitUrl(text);
+  if(!url){group.dataset.portraitState='fallback';return group}
+  const image=svg('image',{x:9,y:7,width:30,height:30,preserveAspectRatio:'xMidYMid meet',class:'pedigree-portrait'});
+  image.addEventListener('load',()=>{
+   group.dataset.portraitState='loaded';
+   fallback.setAttribute('visibility','hidden');
+  },{once:true});
+  image.addEventListener('error',()=>{
+   group.dataset.portraitState='fallback';
+   image.remove();
+  },{once:true});
+  image.setAttribute('href',url);
+  group.append(image);
+  return group;
+ }
  function render(steps,targetId,name){
   const g=layout(steps,targetId);
   const root=svg('svg',{width:g.width,height:g.height,viewBox:'0 0 '+g.width+' '+g.height,
@@ -90,18 +116,19 @@
   }
   for(const n of g.nodes){
    const item=svg('g',{class:'pedigree-pal '+n.role,transform:'translate('+n.x+' '+n.y+')','data-pal':n.id});
-   const full=name(n.id), chars=Array.from(full),label=chars.length>19?chars.slice(0,18).join('')+'…':full;
+   const full=name(n.id), chars=Array.from(full),label=chars.length>16?chars.slice(0,15).join('')+'…':full;
    item.append(svg('title',{},full));
    item.append(svg('rect',{width:nodeWidth,height:nodeHeight,rx:5}));
-   item.append(svg('text',{x:nodeWidth/2,y:20,class:'pedigree-name'},label));
-   item.append(svg('text',{x:nodeWidth/2,y:34,class:'pedigree-kind'},
+   item.append(portrait(full));
+   item.append(svg('text',{x:47,y:20,class:'pedigree-name'},label));
+   item.append(svg('text',{x:47,y:34,class:'pedigree-kind'},
     n.role==='target'?'TARGET':n.role==='owned'?'STARTER':n.role==='special'?'SPECIAL RECIPE':'OFFSPRING'));
    cards.append(item);
   }
   root.append(lines,points,cards);
   return root;
  }
- const api={layout,render};
+ const api={layout,render,portraitUrl};
  if(typeof module!=='undefined')module.exports=api;
  if(typeof window!=='undefined')window.RouteGraph=api;
 })();
