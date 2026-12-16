@@ -6,17 +6,18 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';img-src 'self' https://palworld.wiki.gg;base-uri 'none';form-action 'none'">
 <title>Breeding Route Planner · Palworld Query</title>
-<link rel="stylesheet" href="./route.css?v=clear-tree-1">
-<script src="./route-graph.js?v=clear-tree-1" defer></script>
-<script src="./route-ui.js?v=clear-tree-1" defer></script>
+<link rel="stylesheet" href="./route.css?v=parents-1">
+<script src="./route-graph.js?v=parents-1" defer></script>
+<script src="./route-ui.js?v=parents-1" defer></script>
 <link rel="stylesheet" href="field-guide.css?v=1">
 </head>
-<body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 03 / ROUTE PLANNING</p><h1>Plan a breeding route</h1><p class="fg-deck">Start with the Pals you own. Trace a route to your target, one generation at a time.</p></header><div class="layout">
+<body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 03 / ROUTE PLANNING</p><h1>Plan a breeding route</h1><p class="fg-deck">Start with the Pals you own. Find the fewest generations to your target, not the fewest eggs or hours.</p></header><div class="layout">
 <form id="route-form" autocomplete="off">
 <section class="section" aria-labelledby="start">
 <h2 id="start"><span class="number">01</span> Starting Pals</h2>
-<fieldset><legend>Optional starter preset</legend><p class="dim">Adds suggested Pals to your list. Remove any you don’t own.</p><div class="row">
+<fieldset><legend>Starting options</legend><p class="dim">Add a starter group or choose special parents one by one.</p><div class="row preset-row">
 <button id="preset-a" type="button" disabled>Starting camp</button><button id="preset-b" type="button" disabled>Early explorers</button>
+<button id="special-parents" type="button" aria-expanded="false" aria-controls="parent-panel" disabled>Special parents</button>
 </div></fieldset>
 <div class="control">
 <label for="owned-input">Add a Pal you own</label>
@@ -30,6 +31,17 @@
 <label for="target-input">Pal to breed</label>
 <input id="target-input" list="pal-options" placeholder="e.g. Helzephyr" disabled>
 <datalist id="pal-options"></datalist>
+<section id="parent-panel" hidden aria-labelledby="parent-title">
+ <div class="roster-line"><h3 id="parent-title">Special parents</h3><button type="button" id="hide-parents" class="text-button">Close</button></div>
+ <p id="parent-hint" class="dim" role="status"></p>
+ <label id="special-filter" hidden><input type="checkbox" id="special-only"> Special recipes or unique parents only</label>
+ <ul id="parent-list" aria-label="Direct parent pairs"></ul>
+ <div class="row" id="pair-nav" hidden>
+  <button type="button" id="prev-pairs">Previous</button>
+  <span id="pair-page" class="dim" aria-live="polite"></span>
+  <button type="button" id="next-pairs">Next</button>
+ </div>
+</section>
 <button id="find-route" class="primary" type="submit" disabled>Find a breeding route</button>
 <p id="notice" class="notice dim" role="status"></p>
 </section>

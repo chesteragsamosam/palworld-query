@@ -66,6 +66,23 @@ function createPlanner({pals, rules, eligible}) {
     }
   }
 
+  // The planner and picker use identical precedence, sex and tie rules.
+  function forPair(a, b, pa, pb, offer) {
+    const rulesForPair = specials.get(pairKey(a, b));
+    if (!rulesForPair && a === b) return; // no inferred self shortcuts
+    const plain = rulesForPair ? null : ordinaryChild(pa, pb);
+    if (!rulesForPair && !plain) return;
+    const fromMale = fits(pa, 'Male') && fits(pb, 'Female') ?
+      (rulesForPair ? rulesForPair.get(a) : plain) : null;
+    const fromFemale = fits(pa, 'Female') && fits(pb, 'Male') ?
+      (rulesForPair ? rulesForPair.get(b) : plain) : null;
+    if (fromMale === fromFemale) offer(fromMale, null, null, rulesForPair ? 'special' : 'ordinary');
+    else {
+      offer(fromMale, 'Male', 'Female', rulesForPair ? 'special' : 'ordinary');
+      offer(fromFemale, 'Female', 'Male', rulesForPair ? 'special' : 'ordinary');
+    }
+  }
+
   function plan({ownedIds, targetId, maxDepth = catalog.size}) {
     if (!Array.isArray(ownedIds) || !ownedIds.length) throw Error('Select at least one starting Pal.');
     if (!Number.isSafeInteger(maxDepth) || maxDepth < 0) throw Error('Invalid generation limit.');
@@ -84,15 +101,7 @@ function createPlanner({pals, rules, eligible}) {
         const b = list[i], pb = catalog.get(key(b));
         for (let j = 0; j <= i; j++) {
           const a = list[j], pa = catalog.get(key(a));
-          const rulesForPair = specials.get(pairKey(a, b));
-          if (!rulesForPair && a === b) continue; // no inferred self shortcuts
-          const plain = rulesForPair ? null : ordinaryChild(pa, pb);
-          if (!rulesForPair && !plain) continue;
-          const fromMale = fits(pa, 'Male') && fits(pb, 'Female') ?
-            (rulesForPair ? rulesForPair.get(a) : plain) : null;
-          const fromFemale = fits(pa, 'Female') && fits(pb, 'Male') ?
-            (rulesForPair ? rulesForPair.get(b) : plain) : null;
-          function offer(childId, genderA, genderB) {
+          function offer(childId, genderA, genderB, kind) {
             if (!childId || known.has(childId)) return;
             // Prefer simpler branches among equally shallow routes. The
             // objective is generations, not minimum eggs or real elapsed time.
@@ -100,14 +109,10 @@ function createPlanner({pals, rules, eligible}) {
             if (next.has(childId) && next.get(childId).cost <= cost) return;
             next.set(childId, {
               cost, step: {childId, parentAId: a, parentBId: b, genderA, genderB,
-                generation: depth + 1, kind: rulesForPair ? 'special' : 'ordinary'}
+                generation: depth + 1, kind}
             });
           }
-          if (fromMale === fromFemale) offer(fromMale, null, null);
-          else {
-            offer(fromMale, 'Male', 'Female');
-            offer(fromFemale, 'Female', 'Male');
-          }
+          forPair(a, b, pa, pb, offer);
         }
       }
       if (!next.size) return result('unreachable');
@@ -134,6 +139,30 @@ function createPlanner({pals, rules, eligible}) {
     }
     return result('unreachable');
   }
+  const ordinaryIds = new Set(pool.map(p => p.id));
+  // Only run on demand, in the worker. A suggestion is never a starting Pal.
+  plan.parents = function({targetId, ownedIds = []}) {
+    const target = resolve(targetId), owned = new Set(ownedIds.map(resolve));
+    const pairs = [];
+    let requiresTarget = false;
+    for (let i = 0; i < pals.length; i++) {
+      const pa = pals[i], a = pa.id;
+      for (let j = i; j < pals.length; j++) {
+        const pb = pals[j], b = pb.id;
+        forPair(a, b, pa, pb, (child, genderA, genderB, kind) => {
+          if (child !== target) return;
+          if (a === target || b === target) { requiresTarget = true; return; }
+          const specialA = !ordinaryIds.has(a), specialB = !ordinaryIds.has(b);
+          const missing = Number(!owned.has(a)) + Number(!owned.has(b) && b !== a);
+          pairs.push({parentAId:a, parentBId:b, genderA, genderB, kind, specialA, specialB, missing});
+        });
+      }
+    }
+    // Don't suggest hunting a second species when one extra parent is enough.
+    const priority = p => p.kind === 'special' ? 0 : p.specialA || p.specialB ? 1 : 2;
+    pairs.sort((a,b) => a.missing - b.missing || priority(a) - priority(b));
+    return {pairs, requiresTarget};
+  };
   return plan;
 }
 
@@ -147,6 +176,10 @@ if (typeof self !== 'undefined' && typeof document === 'undefined') {
         plan = null;
         plan = createPlanner(data);
         self.postMessage({kind: 'ready'});
+        return;
+      }
+      if (data?.kind === 'parents' && plan) {
+        self.postMessage({kind:'result', requestId, ...plan.parents(data)});
         return;
       }
       if (data?.kind !== 'plan' || !plan) throw Error('Initialize the planner first.');
