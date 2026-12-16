@@ -1,5 +1,5 @@
 const PREFIX = 'palworld-companion-';
-const CACHE_NAME = PREFIX + 'steam-27199634-v9';
+const CACHE_NAME = PREFIX + 'steam-27199634-v10';
 const APP_SHELL = [
   './',
   './index.html',
@@ -29,6 +29,20 @@ self.addEventListener('fetch', event => {
       !url.href.startsWith(self.registration.scope)) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    // Route versions must agree across the page and its scripts. Prefer the
+    // network when navigating here; keep the last working route for offline.
+    const route = new URL('./route.html', self.registration.scope);
+    if (request.mode === 'navigate' && url.pathname === route.pathname) {
+      try {
+        const fresh = await fetch(request, { cache: 'no-cache' });
+        if (fresh.ok) {
+          try { await cache.put(request, fresh.clone()); } catch (_) {}
+          return fresh;
+        }
+      } catch (_) {}
+      const saved = await cache.match(request) || await cache.match(route);
+      if (saved) return saved;
+    }
     const hit = await cache.match(request);
     if (hit) return hit;
     try {

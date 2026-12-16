@@ -54,3 +54,10 @@ test('already owned shows just the target and no invented route',()=>{
  assert.equal(graph.recipes.length,0);
  assert.equal(graph.depth,0);
 });
+test('Pal portrait paths stay on the app’s existing Wiki source',()=>{
+ const {portraitUrl}=require('../route-graph.js');
+ assert.equal(portraitUrl('Amione'),'https://palworld.wiki.gg/images/Amione_icon.png');
+ assert.equal(portraitUrl('  Helzephyr Lux  '),'https://palworld.wiki.gg/images/Helzephyr_Lux_icon.png');
+ assert.equal(portraitUrl(''), '');
+ assert.equal(new URL(portraitUrl('https://example.org/test')).hostname,'palworld.wiki.gg');
+});
