@@ -4,96 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Palworld Companion - Breeding System</title>
-    <meta name="theme-color" content="#f3eee3">
+    <meta name="theme-color" content="#13202a">
     <link rel="manifest" href="manifest.json">
-    <style>
-        :root { color-scheme:dark; --bg:#13191d; --surface:#1b2429; --text-light:#e8eee9; --line:#38464a; --muted:#afbeb9; --primary-color:#c3dbac; --accent:#e4bd7c; }
-        * {box-sizing:border-box} [hidden]{display:none!important}
-        body {margin:0;background:var(--bg);color:var(--text-light);font:16px/1.5 system-ui,sans-serif}
-        .container {width:min(1100px,calc(100% - 44px));margin:auto}
-        .mast {min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line)}
-        a {color:var(--primary-color);text-decoration:none} a:hover{text-decoration:underline}
-        .brand,.database,.eyebrow,footer {font:700 11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.11em}
-        .brand {display:flex;align-items:center;gap:10px;color:var(--text-light)}
-        .database {font-size:12px;letter-spacing:.03em;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px 13px} .database span {margin-left:4px}
-        .page-title {padding:30px 0 22px}
-        .eyebrow {color:var(--primary-color)}
-        .eyebrow span {color:var(--muted);margin:0 3px}
-        h1,h2,h3,h4,p {margin:0}
-        h1 {font:600 clamp(2.1rem,5vw,3.6rem)/1.06 Georgia,serif;letter-spacing:-.035em;margin:7px 0}
-        .page-title p,.fine,.no-result {color:var(--muted)}
-        h2 {font-size:1.23rem;line-height:1.2}
-        h3,h4 {font-size:.96rem}
-        button,input,select {font:inherit;min-width:0}
-        button {cursor:pointer} :focus-visible {outline:2px solid var(--accent);outline-offset:3px}
-        .mode-tabs {display:flex;gap:18px;border-bottom:1px solid var(--line)}
-        .mode-tabs button {border:0;border-bottom:3px solid transparent;background:none;padding:11px 6px;color:var(--muted);text-align:left;line-height:1.2}
-        .mode-tabs button span {font:700 11px ui-monospace,Consolas,monospace;margin-right:4px}
-        .mode-tabs [aria-selected=true] {color:var(--primary-color);border-color:var(--primary-color);font-weight:750}
-        .workbench {display:grid;grid-template-columns:minmax(220px,280px) minmax(0,1fr);align-items:start;min-height:340px}
-        .controls {padding:22px 22px 22px 0;position:sticky;top:12px}
-        .results {min-width:0;border-left:1px solid var(--line);min-height:100%;padding:0 0 20px 24px}
-        .result-header {display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;z-index:1;top:0;background:var(--bg);padding:17px 0 12px;border-bottom:1px solid var(--line)}
-        .result-header .eyebrow {margin-bottom:4px}
-        .picker {margin:15px 0}
-        label {display:block;color:var(--muted);font-size:.82rem;margin-bottom:3px}
-        input,select {display:block;width:100%;border:1px solid #506064;border-radius:4px;background:var(--surface);color:var(--text-light);padding:8px;min-height:42px}
-        select {margin-top:6px} input::placeholder {color:#a1aea8}
-        .fine,.info-box {font-size:.81rem}
-        .info-box {color:var(--muted);margin:6px 0}
-        .calc-button,.more-pairs {padding:8px 12px;border:1px solid var(--primary-color);border-radius:3px;background:var(--primary-color);color:var(--bg);font-weight:700;min-height:40px}
-        .more-pairs {background:transparent;color:var(--primary-color);margin-top:9px} button:hover {filter:brightness(1.15)}
-        .pair-output section,.result-item,.related {padding-top:12px;margin-top:7px}
-        .pair-output h4 span {color:var(--muted);font-weight:500;margin-left:7px} .pair-output p,.no-result {font-size:.86rem;color:var(--muted);padding:3px 0 8px}
-        .no-result {padding:20px 0}
-        .combo-item {padding:7px 8px;border-bottom:1px solid var(--line);font-size:.88rem;overflow-wrap:anywhere}
-        .combo-item:nth-child(odd) {background:var(--surface)}
-        .pair-output section+section {margin-top:6px}
-        .power-display {display:grid;grid-template-columns:1fr auto 1fr;gap:12px;padding:12px;background:var(--surface);text-align:center}
-        .power-value {font-size:1.35rem;font-weight:700;color:var(--primary-color)}
-        .baby-pal {display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface)}
-        .baby-image {width:60px;height:60px;display:grid;place-items:center;flex:none}
-        .baby-image img {max-width:100%;max-height:100%;object-fit:contain}
-        .baby-name {font-size:1.15rem;font-weight:700} .baby-meta,.power-label {font-size:.84rem;color:var(--muted)}
-        .badge {color:var(--accent);font-size:.8rem}.badge-special {color:var(--primary-color)}
-        footer {border-top:1px solid var(--line);color:var(--muted);padding:13px 0 25px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-        .sr-only {position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-        @media(max-width:680px) {
-          .container {width:calc(100% - 24px)}
-          .mast {min-height:54px} .page-title {padding:20px 0 12px}
-          .mode-tabs {gap:9px} .mode-tabs button {font-size:.88rem;padding-inline:3px}
-          .workbench {grid-template-columns:minmax(0,1fr)}
-          .controls {position:static;padding:16px 0}
-          .results {border-left:0;padding-left:0;border-top:1px solid var(--line)}
-          .result-header {padding:9px 0;flex-wrap:wrap}
-          #pairsFilter {max-width:155px}
-        }
-
-        .mini-recipe{display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:4px 8px}
-        .mini-forward{margin-top:8px}
-        .mini-pal{min-width:61px;min-height:50px;max-width:68px;display:grid;justify-items:center;gap:2px;padding:3px 4px;background:transparent;color:var(--text-light);border:1px solid transparent;border-radius:5px}
-        .mini-pal:hover,.mini-pal:focus-visible{border-color:var(--primary-color)}
-        .mini-face{position:relative;display:grid;width:30px;height:30px;place-items:center;border-radius:50%;border:1px solid #52736a;background:#263936;color:#e3efe9;font-size:.68rem;font-weight:750}
-        .mini-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-        .mini-tag{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;line-height:1.15;font-weight:700}
-        .mini-sex{position:absolute;right:-4px;bottom:-3px;background:#253431;border:1px solid var(--primary-color);border-radius:50%;width:14px;height:14px;line-height:12px;text-align:center;font-size:8px}
-        .mini-operator{color:var(--primary-color);font-weight:700;flex:none}
-        .mini-status,.pair-output .mini-status{font-size:.78rem;color:var(--text-light);padding:.28rem .4rem;margin:.25rem 0;border-left:2px solid var(--primary-color);overflow-wrap:anywhere}
-        .mini-ranks{margin:.45rem 0;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
-        .mini-ranks summary{cursor:pointer;padding:4px 0;color:var(--primary-color)}
-        .fg-breeding #resultContainer>.badge{display:block;margin:.35rem 0}
-        @media(max-width:680px){
-          .fg-breeding .result-header{gap:6px}
-          .fg-breeding .result-header h2{font-size:1.1rem}
-          .fg-breeding #pairsFilter{flex:1 1 100%;max-width:none}
-          .mini-recipe{padding-inline:4px}
-        }
-    </style>
-<link rel="stylesheet" href="field-guide.css?v=1">
-<link rel="stylesheet" href="notebook.css?v=nb-1">
+    <link rel="stylesheet" href="field-guide.css?v=2">
+    <link rel="stylesheet" href="breeding.css?v=1">
 </head>
-<body class="fg-breeding"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html" aria-current="page">Breeding</a><a href="route.html">Route Planner</a></nav></div></header><main class="container"><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 02 / BREEDING</p><h1>Breeding guide</h1><p class="fg-deck">Find the parents for a Pal, or see what two Pals can produce.</p></header><div class="mode-tabs" role="tablist" aria-label="Breeding tools">
-        <button id="findTab" role="tab" aria-controls="findPanel" aria-selected="true" type="button"><span>01</span> Find parent pairs</button>
+<body class="fg-breeding"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>QUERY</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html" aria-current="page">Breeding</a><a href="route.html">Route Planner</a></nav></div></header><main class="container"><header class="fg-hero"><p class="fg-kicker">Breeding</p><h1>Breeding guide</h1><p class="fg-deck">Find parents for a Pal, or see what two Pals make.</p></header><div class="mode-tabs" role="tablist" aria-label="Breeding tools">
+        <button id="findTab" role="tab" aria-controls="findPanel" aria-selected="true" type="button"><span>01</span> Find parents</button>
         <button id="calcTab" role="tab" aria-controls="calcPanel" aria-selected="false" tabindex="-1" type="button"><span>02</span> Calculate offspring</button>
       </div>
       <section id="findPanel" role="tabpanel" aria-labelledby="findTab">
@@ -101,6 +18,7 @@
           <aside class="controls">
             <h2>Choose offspring</h2>
             <div class="picker">
+              <span class="pick-face" data-face-for="targetPal" aria-hidden="true"></span>
               <label for="targetPalSearch">Search by Pal name</label>
               <input id="targetPalSearch" data-picker="targetPal" type="search" placeholder="e.g. Helzephyr" autocomplete="off" aria-controls="targetPal">
               <label class="sr-only" for="targetPal">Offspring search results</label>
@@ -110,7 +28,7 @@
           </aside>
           <section class="results" aria-labelledby="targetHeading">
             <div class="result-header">
-              <div><div class="eyebrow">PARENT LOOKUP</div><h2 id="targetHeading">Parent pairs</h2></div>
+              <div class="result-title"><span class="pick-face" id="targetFace" aria-hidden="true" hidden></span><div><div class="eyebrow">Parent lookup</div><h2 id="targetHeading">Parent pairs</h2></div></div>
               <div id="pairsFilter" hidden><label for="parentFilter">Filter by parent</label><input id="parentFilter" type="search" placeholder="e.g. Anubis" autocomplete="off"></div>
             </div>
             <p id="targetStatus" class="sr-only" role="status"></p>
@@ -125,6 +43,7 @@
           <aside class="controls">
             <h2>Choose parents</h2>
             <div class="picker">
+              <span class="pick-face" data-face-for="parentA" aria-hidden="true"></span>
               <label for="parentASearch">Parent 1</label>
               <input id="parentASearch" data-picker="parentA" type="search" placeholder="Search by name" autocomplete="off" aria-controls="parentA">
               <label class="sr-only" for="parentA">Parent 1 search results</label>
@@ -132,6 +51,7 @@
               <div id="parentAInfo" class="info-box" style="display:none">Breeding rank: <strong id="parentAPower">–</strong></div>
             </div>
             <div class="picker">
+              <span class="pick-face" data-face-for="parentB" aria-hidden="true"></span>
               <label for="parentBSearch">Parent 2</label>
               <input id="parentBSearch" data-picker="parentB" type="search" placeholder="Search by name" autocomplete="off" aria-controls="parentB">
               <label class="sr-only" for="parentB">Parent 2 search results</label>
@@ -141,7 +61,7 @@
             <button class="calc-button" type="button" onclick="calculateOffspring()">Calculate offspring</button>
           </aside>
           <section class="results" aria-labelledby="resultHeading">
-            <div class="result-header"><div><div class="eyebrow">OFFSPRING CALCULATOR</div><h2 id="resultHeading">Result</h2></div></div>
+            <div class="result-header"><div><div class="eyebrow">Offspring calculator</div><h2 id="resultHeading">Result</h2></div></div>
             <div id="resultContainer" aria-live="polite"><div class="no-result">Choose two parent Pals, then calculate their offspring.</div></div>
             <div id="combosInfo" style="display:none" class="related">
               <h3>Other documented recipes</h3>
@@ -167,12 +87,49 @@
             const letters = Array.from(name), parts = name.trim().split(/\s+/u);
             if (letters.length <= 10) return name;
             if (parts.length > 1) return Array.from(parts[0]).slice(0,7).join('') + ' ' + Array.from(parts.at(-1))[0] + '.';
-            return letters.slice(0,9).join('') + '\u2026';
+            return letters.slice(0,9).join('') + '…';
         }
 
         function pairLabel({ a, b, ga, gb }) {
             const label = (pal, sex) => getPalLabel(pal) + (sex ? ' (' + sex.toLowerCase() + ')' : '');
             return label(a, ga) + ' + ' + label(b, gb);
+        }
+
+        function portraitUrl(name) {
+            const slug = String(name || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^\w\s-]/g, '')
+                .trim().replace(/[\s_]+/g, '_').replace(/^_+|_+$/g, '');
+            return slug ? 'https://palworld.wiki.gg/images/' + encodeURIComponent(slug) + '_icon.png' : '';
+        }
+
+        // Fills a portrait disc: initials first, official portrait over them once it loads.
+        function fillFace(face, pal) {
+            face.replaceChildren();
+            if (!pal) return;
+            const name = getPalLabel(pal);
+            const badge = document.createElement('span');
+            badge.textContent = Array.from(name).slice(0, 2).join('').toUpperCase();
+            face.append(badge);
+            const url = pal.id ? portraitUrl(name) : '';
+            if (url) {
+                const image = document.createElement('img');
+                image.alt = '';
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.referrerPolicy = 'no-referrer';
+                image.addEventListener('load', () => { badge.hidden = true; }, { once: true });
+                image.addEventListener('error', () => image.remove(), { once: true });
+                image.src = url;
+                face.append(image);
+            }
+        }
+
+        function sexMark(sex) {
+            const male = /^m/i.test(sex);
+            const mark = document.createElement('span');
+            mark.className = 'sex-mark ' + (male ? 'm' : 'f');
+            mark.setAttribute('aria-hidden', 'true');
+            mark.textContent = (male ? '♂' : '♀') + '︎';
+            return mark;
         }
 
         function compactPal(pal, sex, note) {
@@ -183,41 +140,28 @@
             button.className = 'mini-pal';
             button.title = full;
             button.setAttribute('aria-label', full);
-            button.addEventListener('click', () => { note.textContent = full; });
+            button.setAttribute('aria-pressed', 'false');
+            button.addEventListener('click', () => {
+                const scope = note.parentElement || document;
+                const again = button.getAttribute('aria-pressed') === 'true';
+                scope.querySelectorAll('.mini-pal[aria-pressed=true]').forEach(el => el.setAttribute('aria-pressed', 'false'));
+                button.setAttribute('aria-pressed', String(!again));
+                note.textContent = again ? 'Tap a portrait for the full name.' : full;
+            });
             const face = document.createElement('span');
             face.className = 'mini-face';
-            const badge = document.createElement('span');
-            badge.textContent = Array.from(name).slice(0, 2).join('').toUpperCase();
-            face.append(badge);
-            const slug = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s-]/g, '')
-                .trim().replace(/[\s_]+/g, '_').replace(/^_+|_+$/g, '');
-            if (pal?.id && slug) {
-                const image = document.createElement('img');
-                image.alt = '';
-                image.loading = 'lazy';
-                image.decoding = 'async';
-                image.referrerPolicy = 'no-referrer';
-                image.addEventListener('load', () => { badge.hidden = true; }, { once: true });
-                image.addEventListener('error', () => image.remove(), { once: true });
-                image.src = 'https://palworld.wiki.gg/images/' + encodeURIComponent(slug) + '_icon.png';
-                face.append(image);
-            }
+            fillFace(face, pal);
+            if (sex) face.append(sexMark(sex));
             const tag = document.createElement('span');
             tag.className = 'mini-tag';
             tag.textContent = compactTag(name);
-            if (sex) {
-                const mark = document.createElement('span');
-                mark.className = 'mini-sex';
-                mark.textContent = sex[0];
-                face.append(mark);
-            }
             button.append(face, tag);
             return button;
         }
 
-        function compactRow(row, note, child) {
+        function compactRow(row, note, child, extraClass = '') {
             const group = document.createElement('div');
-            group.className = 'combo-item mini-recipe' + (child ? ' mini-forward' : '');
+            group.className = 'combo-item mini-recipe' + (child ? ' mini-forward' : '') + (extraClass ? ' ' + extraClass : '');
             group.setAttribute('role', 'group');
             group.setAttribute('aria-label', pairLabel(row) + (child ? ' to ' + getPalLabel(child) : ''));
             function mark(value) {
@@ -225,7 +169,7 @@
                 el.textContent = value; el.setAttribute('aria-hidden', 'true'); return el;
             }
             group.append(compactPal(row.a,row.ga,note), mark('+'), compactPal(row.b,row.gb,note));
-            if (child)group.append(mark('\u2192'),compactPal(child,null,note));
+            if (child)group.append(mark('→'),compactPal(child,null,note));
             return group;
         }
 
@@ -280,6 +224,14 @@
             });
         }
 
+        function syncPickFace(select) {
+            const face = document.querySelector('[data-face-for="' + select.id + '"]');
+            if (!face) return;
+            const pal = allPals.find(p => p.id === select.value);
+            fillFace(face, pal);
+            face.classList.toggle('has-pal', !!pal);
+        }
+
         function populateSelects() {
             const sorted = [...allPals].sort((a,b) => getPalLabel(a).localeCompare(getPalLabel(b)));
             document.querySelectorAll('[data-picker]').forEach(input => {
@@ -308,6 +260,7 @@
                     } else select.focus();
                 });
                 select.addEventListener('change', () => {
+                    syncPickFace(select);
                     if (select.id === 'targetPal') {
                         document.getElementById('parentFilter').value = '';
                         renderTargetCombos();
@@ -318,17 +271,27 @@
             document.getElementById('parentFilter').addEventListener('input', renderTargetCombos);
         }
 
+        // Deep link from the Pal Database: breeding.html?target=<Pal id or name>.
+        function applyRequestedTarget() {
+            const requested = new URL(location.href).searchParams.get('target');
+            const pal = requested && findPalById(allPals, requested);
+            if (!pal) return;
+            const select = document.getElementById('targetPal');
+            select.value = pal.id;
+            select.dispatchEvent(new Event('change'));
+        }
+
         function updateParentInfo() {
             const parentA = allPals.find(p => p.id === document.getElementById('parentA').value);
             const parentB = allPals.find(p => p.id === document.getElementById('parentB').value);
-            
+
             if (parentA) {
                 document.getElementById('parentAInfo').style.display = 'block';
                 document.getElementById('parentAPower').textContent = getBreedingPower(parentA);
             } else {
                 document.getElementById('parentAInfo').style.display = 'none';
             }
-            
+
             if (parentB) {
                 document.getElementById('parentBInfo').style.display = 'block';
                 document.getElementById('parentBPower').textContent = getBreedingPower(parentB);
@@ -385,7 +348,7 @@
                     resultContainer.replaceChildren(resultLabel, ...options.map(({rule, child}) => {
                         const a = rule.parentTribeA === parentAId ? parentA : parentB;
                         const b = rule.parentTribeB === parentBId ? parentB : parentA;
-                        return compactRow({a,b,ga:rule.parentGenderA,gb:rule.parentGenderB},note,child || {name:'Unlisted offspring'});
+                        return compactRow({a,b,ga:rule.parentGenderA,gb:rule.parentGenderB},note,child || {name:'Unlisted offspring'},'is-hero is-special');
                     }), note);
                 }
                 showRelatedCombos(parentAId, parentBId);
@@ -462,7 +425,7 @@
                 + ' | Rounded target ' + avgPower + ' | ' + getPalLabel(child) + ' ' + childPower
                 + ' | Difference ' + Math.abs(childPower - avgPower);
             details.append(summary, ranks);
-            resultContainer.replaceChildren(compactRow({a:parentA,b:parentB},note,child),tag,note,details);
+            resultContainer.replaceChildren(compactRow({a:parentA,b:parentB},note,child,'is-hero' + (isSpecial ? ' is-special' : '')),tag,note,details);
         }
 
         function showRelatedCombos(parentAId, parentBId) {
@@ -478,7 +441,7 @@
 
             const combosInfo = document.getElementById('combosInfo');
             const combosContainer = document.getElementById('combosContainer');
-            
+
             if (related.length > 0) {
                 combosInfo.style.display = 'block';
                 const note = compactNote();
@@ -499,9 +462,14 @@
             const search = document.getElementById('parentFilter').value.trim().toLowerCase();
             const filter = rows => rows.filter(row => pairLabel(row).toLowerCase().includes(search));
             const status = document.getElementById('targetStatus');
+            const targetPal = allPals.find(p => p.id === targetId);
+            const targetFace = document.getElementById('targetFace');
             document.getElementById('pairsFilter').hidden = !targetId;
             document.getElementById('targetHeading').textContent = targetId
-                ? 'Parents for ' + getPalLabel(allPals.find(p => p.id === targetId)) : 'Parent pairs';
+                ? 'Parents for ' + getPalLabel(targetPal) : 'Parent pairs';
+            fillFace(targetFace, targetPal);
+            targetFace.classList.toggle('has-pal', !!targetPal);
+            targetFace.hidden = !targetPal;
             targetContainer.textContent = '';
             if (!targetId) {
                 targetContainer.innerHTML = '<div class="no-result">Choose an offspring Pal to see possible parents.</div>';
@@ -511,10 +479,11 @@
 
             const selection = compactNote();
             targetContainer.appendChild(selection);
-            const group = (title, rows, note) => {
+            const group = (title, rows, note, special) => {
                 const total = rows.length;
                 rows = filter(rows);
                 const section = document.createElement('section');
+                if (special) section.className = 'is-special';
                 const heading = document.createElement('h4');
                 heading.textContent = title;
                 const count = document.createElement('span');
@@ -525,6 +494,7 @@
                 detail.textContent = search && total && !rows.length ? 'No pairs match this filter.' : note;
                 section.appendChild(detail);
                 const list = document.createElement('div');
+                list.className = 'pair-list';
                 section.appendChild(list);
                 let shown = 0;
                 const more = document.createElement('button');
@@ -533,7 +503,8 @@
                 const next = () => {
                     for (const row of rows.slice(shown, shown + PAIRS_PAGE_SIZE)) {
                         list.appendChild(compactRow(row,selection));
-                    }                    shown = Math.min(rows.length, shown + PAIRS_PAGE_SIZE);
+                    }
+                    shown = Math.min(rows.length, shown + PAIRS_PAGE_SIZE);
                     more.hidden = shown === rows.length;
                     more.textContent = 'Show more (' + shown + ' of ' + rows.length + ' shown)';
                 };
@@ -547,11 +518,12 @@
                 a:find(rule.parentTribeA), b:find(rule.parentTribeB), ga:rule.parentGenderA, gb:rule.parentGenderB,
             }));
             ordinaryPairsByChild ??= buildOrdinaryPairsIndex();
-            const predictions = (ordinaryPairsByChild.get(targetId) || []).map(([a,b]) => ({a,b}));            status.textContent = filter(specials).length + ' documented recipes and ' + filter(predictions).length + ' ordinary predictions.';
-            group('Documented recipes', specials, specials.length ? 'Follow any parent genders shown.' : 'No special recipes listed for this Pal.');
+            const predictions = (ordinaryPairsByChild.get(targetId) || []).map(([a,b]) => ({a,b}));
+            status.textContent = filter(specials).length + ' documented recipes and ' + filter(predictions).length + ' ordinary predictions.';
+            group('Documented recipes', specials, specials.length ? 'Follow any ♂/♀ parent shown.' : 'No special recipes listed for this Pal.', true);
             group('Predicted ordinary pairs', predictions, predictions.length
                 ? 'Base-game predictions, not verified hatches. No items or mutation.'
-                : 'No ordinary predictions under this model.');
+                : 'No ordinary predictions under this model.', false);
         }
 
         async function init() {
@@ -569,9 +541,10 @@
                 const combos = await combosResponse.json();
                 buildSpecialCombosMap(combos);
                 populateSelects();
+                applyRequestedTarget();
             } catch (error) {
                 console.error('Error loading data:', error);
-                document.querySelector('.container').innerHTML = '<p style="color: red; text-align: center; padding: 20px;">Failed to load breeding data.</p>';
+                document.querySelector('.container').innerHTML = '<p class="no-result">Failed to load breeding data.</p>';
             }
         }
 

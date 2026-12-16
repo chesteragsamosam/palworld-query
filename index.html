@@ -3,499 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f3eee3">
+    <meta name="theme-color" content="#13202a">
     <title>Palworld Companion - Pal Database</title>
     <link rel="manifest" href="manifest.json">
-    <style>
-        :root {
-            --primary-color: #667eea;
-            --secondary-color: #764ba2;
-            --dark-bg: #1a1a2e;
-            --card-bg: #16213e;
-            --text-light: #eaeaea;
-        }
-
-        * {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        .container {
-            width: min(1200px, calc(100% - 24px));
-            margin: 0 auto;
-        }
-
-        body {
-            background: linear-gradient(135deg, var(--dark-bg) 0%, var(--card-bg) 100%);
-            color: var(--text-light);
-            min-height: 100vh;
-            padding: 20px 0;
-        }
-
-        .header {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            padding: 40px 20px;
-            margin-bottom: 30px;
-            border-bottom: 3px solid var(--primary-color);
-        }
-
-        .header h1 {
-            font-weight: 700;
-            margin: 0;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .header p {
-            margin: 10px 0 0 0;
-            opacity: 0.9;
-        }
-
-        .controls-section {
-            background: var(--card-bg);
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
-        }
-
-        .search-box {
-            position: relative;
-            margin-bottom: 20px;
-        }
-
-        .search-box input {
-            background-color: #2a2a3e;
-            border: 2px solid var(--primary-color);
-            color: var(--text-light);
-            padding: 12px 15px 12px 40px;
-            border-radius: 6px;
-            font-size: 16px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .search-box input::placeholder {
-            color: #999;
-        }
-
-        .search-box input:focus {
-            background-color: #2a2a3e;
-            border-color: var(--secondary-color);
-            color: var(--text-light);
-            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
-            outline: none;
-        }
-
-        .filter-group {
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 15px;
-        }
-
-        .filter-group select {
-            background-color: #2a2a3e;
-            border: 2px solid #444;
-            color: var(--text-light);
-            padding: 8px 12px;
-            border-radius: 6px;
-            min-width: 150px;
-            cursor: pointer;
-        }
-
-        .filter-group select:focus {
-            border-color: var(--primary-color);
-            outline: none;
-            box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
-        }
-
-        .filter-group select option {
-            background-color: var(--card-bg);
-            color: var(--text-light);
-        }
-
-        .checkbox-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            padding: 8px 10px;
-            background-color: #2a2a3e;
-            border: 1px solid #444;
-            border-radius: 6px;
-            min-width: 220px;
-        }
-
-        .checkbox-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            color: var(--text-light);
-            font-size: 0.85rem;
-            cursor: pointer;
-        }
-
-        .checkbox-chip input {
-            accent-color: var(--primary-color);
-        }
-
-        .stats-info {
-            font-size: 0.85rem;
-            color: #aaa;
-            margin-top: 10px;
-        }
-
-        .content-shell {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 320px;
-            gap: 20px;
-            align-items: start;
-        }
-
-        .content-shell > * {
-            min-width: 0;
-        }
-
-        .pals-container {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 14px;
-            margin-bottom: 24px;
-            align-items: stretch;
-        }
-
-        .pal-card {
-            position: relative;
-            background: linear-gradient(135deg, var(--card-bg), #1f2a4a);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 10px;
-            padding: 12px;
-            cursor: pointer;
-            transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            min-width: 0;
-            box-sizing: border-box;
-            height: 100%;
-            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
-        }
-
-        .pal-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--primary-color);
-            box-shadow: 0 10px 22px rgba(102, 126, 234, 0.25);
-        }
-
-        .pal-card.rarity-common {
-            border-color: rgba(129, 140, 248, 0.35);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 8px 18px rgba(0, 0, 0, 0.18);
-        }
-
-        .pal-card.rarity-uncommon {
-            background: linear-gradient(135deg, #1f4a3d, #1d2c4b);
-            border-color: rgba(74, 222, 128, 0.55);
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 8px 18px rgba(0, 0, 0, 0.22);
-        }
-
-        .pal-card.rarity-rare {
-            background: linear-gradient(135deg, #2d3e7a, #1f2a4a);
-            border-color: rgba(59, 130, 246, 0.4);
-        }
-
-        .pal-card.rarity-epic {
-            background: linear-gradient(135deg, #5b2d7a, #1f2a4a);
-            border-color: rgba(168, 85, 247, 0.45);
-        }
-
-        .pal-card.rarity-legendary {
-            background: linear-gradient(135deg, #8a3b12, #1f2a4a);
-            border-color: rgba(251, 191, 36, 0.45);
-        }
-
-        .pal-image {
-            position: relative;
-            width: 100%;
-            height: 140px;
-            background-color: #2a2a3e;
-            border-radius: 8px;
-            margin-bottom: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        .pal-image img {
-            max-width: 100%;
-            max-height: 100%;
-            object-fit: contain;
-        }
-
-        .pal-image-badges {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            display: flex;
-            gap: 6px;
-            z-index: 2;
-            pointer-events: none;
-            background: rgba(10, 14, 24, 0.6);
-            padding: 5px 6px;
-            border-radius: 999px;
-            backdrop-filter: blur(4px);
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-        }
-
-        .pal-image-work-badges {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            display: flex;
-            flex-direction: column;
-            gap: 4px;
-            z-index: 2;
-            pointer-events: none;
-        }
-
-        .pal-card h4 {
-            margin: 6px 0 8px;
-            font-weight: 600;
-            color: var(--text-light);
-            font-size: 1rem;
-            min-height: 2.4em;
-            line-height: 1.2;
-            overflow: hidden;
-        }
-
-        .pal-info-small {
-            font-size: 0.85rem;
-            margin: 3px 0;
-            color: #aaa;
-        }
-
-        .element-badge {
-            display: inline-block;
-            padding: 3px 8px;
-            border-radius: 999px;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 0.02em;
-        }
-
-        .pal-image-badges img {
-            width: 24px;
-            height: 24px;
-            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.55));
-        }
-
-        .work-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            padding: 3px 6px;
-            border-radius: 999px;
-            background: rgba(10, 14, 24, 0.7);
-            color: #f5f5f5;
-            font-size: 0.72rem;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-            backdrop-filter: blur(4px);
-        }
-
-        .work-badge img {
-            width: 15px;
-            height: 15px;
-        }
-
-        .detail-panel {
-            background: linear-gradient(135deg, rgba(22, 33, 62, 0.96), rgba(31, 42, 74, 0.96));
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            border-radius: 12px;
-            padding: 16px;
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
-            position: sticky;
-            top: 20px;
-            max-height: calc(100vh - 40px);
-            overflow-y: auto;
-        }
-
-        .detail-panel-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-bottom: 12px;
-        }
-
-        .detail-panel-header h3 {
-            margin: 0;
-            font-size: 1.05rem;
-            color: var(--text-light);
-        }
-
-        .detail-close-btn {
-            border: none;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            cursor: pointer;
-        }
-
-        .detail-empty {
-            color: #aaa;
-            font-size: 0.95rem;
-            line-height: 1.5;
-        }
-
-        .detail-panel .ability-section {
-            margin-top: 14px;
-        }
-
-        .element-Dark { background-color: #2a2a3e; color: #bbb; }
-        .element-Dragon { background-color: #7c3aed; color: white; }
-        .element-Earth { background-color: #92400e; color: white; }
-        .element-Electric { background-color: #eab308; color: #1a1a2e; }
-        .element-Electricity { background-color: #eab308; color: #1a1a2e; }
-        .element-Fire { background-color: #dc2626; color: white; }
-        .element-Ice { background-color: #06b6d4; color: white; }
-        .element-Leaf { background-color: #16a34a; color: white; }
-        .element-Neutral { background-color: #78716c; color: white; }
-        .element-None { background-color: #444; color: #aaa; }
-        .element-Normal { background-color: #78716c; color: white; }
-        .element-Water { background-color: #3b82f6; color: white; }
-
-        .rarity-star {
-            color: #fbbf24;
-            margin-right: 3px;
-        }
-
-        .detail-modal {
-            background-color: var(--card-bg);
-            border-color: var(--primary-color);
-            max-height: 90vh;
-            overflow-y: auto;
-        }
-
-        .detail-modal .modal-header {
-            border-bottom: 2px solid var(--primary-color);
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
-        }
-
-        .detail-modal .modal-body {
-            color: var(--text-light);
-        }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 15px;
-            margin-top: 20px;
-        }
-
-        .stat-item {
-            background-color: #2a2a3e;
-            padding: 12px;
-            border-radius: 6px;
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: #aaa;
-            margin-bottom: 5px;
-        }
-
-        .stat-value {
-            font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--text-light);
-        }
-
-        .ability-section {
-            margin-top: 20px;
-            padding: 15px;
-            background-color: #2a2a3e;
-            border-radius: 6px;
-        }
-
-        .ability-section h5 {
-            color: var(--primary-color);
-            margin-bottom: 10px;
-        }
-
-        .loading {
-            text-align: center;
-            padding: 40px;
-            color: var(--primary-color);
-        }
-
-        .no-results {
-            text-align: center;
-            padding: 40px;
-            color: #999;
-            font-size: 1.1rem;
-        }
-
-        .clear-filters-btn {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border: none;
-            color: white;
-            padding: 8px 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-
-        .clear-filters-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
-        }
-
-        .results-info {
-            color: #aaa;
-            margin-bottom: 20px;
-            font-size: 0.95rem;
-        }
-
-        @media (max-width: 768px) {
-            .content-shell {
-                grid-template-columns: 1fr;
-            }
-
-            .detail-panel {
-                position: static;
-                max-height: none;
-                margin-bottom: 20px;
-            }
-
-            .pals-container {
-                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-            }
-
-            .filter-group {
-                flex-direction: column;
-            }
-
-            .filter-group select {
-                width: 100%;
-            }
-
-            .stats-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-        .special-portrait-case{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--fg-line)}
-        .special-portrait-pal{min-width:0;text-align:center;font-size:.75rem;line-height:1.2;display:grid;justify-items:center;gap:3px;overflow-wrap:anywhere}
-        .special-portrait-pal small{color:var(--fg-gold);font-size:.65rem}
-        .special-portrait-badge{width:34px;height:34px;border:1px solid var(--fg-line);border-radius:50%;display:grid;place-items:center;position:relative;color:var(--fg-muted)}
-        .special-portrait-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-    </style>
-<link rel="stylesheet" href="field-guide.css?v=1">
-<link rel="stylesheet" href="pal-db.css?v=3">
-<link rel="stylesheet" href="notebook.css?v=nb-1">
+    <link rel="stylesheet" href="field-guide.css?v=2">
+    <link rel="stylesheet" href="pal-db.css?v=4">
 </head>
 <body class="fg-database"><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<!-- Elements: one distinct silhouette each -->
+<!-- Local fallbacks only. Official icons load over these when the network allows. -->
 <symbol id="e-neutral" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/></symbol>
 <symbol id="e-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-3-1-6 2-9.500z" fill="currentColor"/></symbol>
 <symbol id="e-water" viewBox="0 0 24 24"><path d="M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12z" fill="currentColor"/></symbol>
@@ -506,7 +21,6 @@
 <symbol id="e-dark" viewBox="0 0 24 24"><path d="M19 15A8 8 0 0 1 9 5a8 8 0 1 0 10 10z" fill="currentColor"/></symbol>
 <symbol id="e-dragon" viewBox="0 0 24 24"><path d="M3 4l6 3h6l6-3-2 9-7 8-7-8z" fill="currentColor"/></symbol>
 <symbol id="e-unknown" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="3 3"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.400-1 .900-1 1.700M12 17v.100"/></symbol>
-<!-- Work suitability: one distinct shape each -->
 <symbol id="w-kindling" viewBox="0 0 24 24"><path d="M12 21V11"/><path d="M12 2c3 3 3 6 0 8-3-2-3-5 0-8z" fill="currentColor"/></symbol>
 <symbol id="w-watering" viewBox="0 0 24 24"><path d="M4 9h12v10H4zM16 12l5-4M8 9V6h4v3"/></symbol>
 <symbol id="w-planting" viewBox="0 0 24 24"><path d="M12 21V11M12 13C6 13 5 8 5 6c5 0 7 2 7 7zM12 11c0-4 2-6 7-6 0 4-2 6-7 6z"/></symbol>
@@ -519,26 +33,24 @@
 <symbol id="w-medicine" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
 <symbol id="w-cooling" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/><circle cx="12" cy="17" r="1.500" fill="currentColor"/></symbol>
 <symbol id="w-farming" viewBox="0 0 24 24"><path d="M12 22V8M12 8c-3 0-4-2-4-4 3 0 4 2 4 4zM12 8c3 0 4-2 4-4-3 0-4 2-4 4zM12 14c-3 0-4-2-4-4 3 0 4 2 4 4zM12 14c3 0 4-2 4-4-3 0-4 2-4 4z"/></symbol>
-<!-- Stats -->
 <symbol id="s-hp" viewBox="0 0 24 24"><path d="M12 21C4 15 3 11 3 8a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3-1 7-9 13z" fill="currentColor"/></symbol>
 <symbol id="s-atk" viewBox="0 0 24 24"><path d="M4 20 18 6M15 3h6v6M7 17l-3 3M6 14l4 4"/></symbol>
+<symbol id="s-rng" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol>
 <symbol id="s-def" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z" fill="currentColor"/></symbol>
-</defs></svg><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html" aria-current="page">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html">Route Planner</a></nav></div></header>    <main class="container"><header class="fg-hero "><p class="fg-kicker">01 <span>/</span> PALDEX</p><h1>Meet the Pals</h1><p class="fg-deck">Search, filter, tap a Pal for details.</p></header><div class="controls-section" aria-label="Paldex filters">
-            <div class="search-box"><label class="fg-sr" for="searchInput">Search Pals</label><span class="fg-search-icon" aria-hidden="true">⌕</span>
-                <input 
-                    type="search"
-                    id="searchInput" 
-                    placeholder="Search Pals…"
-                >
+</defs></svg><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>QUERY</span></a><nav aria-label="Field guide"><a href="index.html" aria-current="page">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html">Route Planner</a></nav></div></header>
+    <main class="container">
+        <header class="fg-hero"><p class="fg-kicker">Paldex</p><h1>Pal Database</h1><p class="fg-deck">Tap a Pal for stats, work and breeding.</p></header>
+        <div class="controls-section" role="search" aria-label="Paldex filters">
+            <div class="search-box"><label class="fg-sr" for="searchInput">Search Pals</label><span class="fg-search-icon" aria-hidden="true">&#8981;</span>
+                <input type="search" id="searchInput" placeholder="Search Pals…" autocomplete="off">
             </div>
-
+            <div class="el-filter" id="elementCheckboxGroup" role="group" aria-label="Filter by element"></div>
             <div class="filter-group">
-                <div class="checkbox-group" id="elementCheckboxGroup"></div>
                 <select id="sizeFilter" aria-label="Size">
-                    <option value="">Size</option>
+                    <option value="">Any size</option>
                 </select>
                 <select id="rarityFilter" aria-label="Rarity">
-                    <option value="">Rarity</option>
+                    <option value="">Any rarity</option>
                 </select>
                 <select id="sortFilter" aria-label="Sort order">
                     <option value="name">A–Z</option>
@@ -548,7 +60,7 @@
                     <option value="rarity">Rarity ↓</option>
                 </select>
                 <select id="workSuitabilityFilter" aria-label="Sort by work suitability">
-                    <option value="">Work</option>
+                    <option value="">Best at work…</option>
                     <option value="kindling">Kindling</option>
                     <option value="watering">Watering</option>
                     <option value="planting">Planting</option>
@@ -562,36 +74,29 @@
                     <option value="cooling">Cooling</option>
                     <option value="farming">Farming</option>
                 </select>
-                <button class="clear-filters-btn" onclick="clearFilters()">Clear</button>
+                <button class="clear-filters-btn" type="button" onclick="clearFilters()">Clear</button>
             </div>
-
-            <div class="stats-info">
-                <span id="resultsCount" role="status">Loading…</span>
-            </div>
+            <div class="stats-info"><span id="resultsCount" role="status">Loading…</span></div>
         </div>
 
-        <div id="loading" class="loading" style="display: none;">
-            Loading…
-        </div>
+        <div id="loading" class="loading" style="display: none;">Loading…</div>
 
         <div class="content-shell">
             <div id="palsContainer" class="pals-container"></div>
-            <aside id="detailPanel" class="detail-panel">
+            <aside id="detailPanel" class="detail-panel" aria-labelledby="detailHeading">
                 <div class="detail-panel-header">
-                    <h3>Field notes</h3>
-                    <button class="detail-close-btn" onclick="closeDetails()" title="Close details" aria-label="Close Pal details">×</button>
+                    <h2 id="detailHeading">Pal details</h2>
+                    <button class="detail-close-btn" type="button" onclick="closeDetails()" title="Close details" aria-label="Close Pal details">×</button>
                 </div>
                 <div id="detailContent" class="detail-content">
-                    <div class="detail-empty">Select a Pal card to view its stats, work suitability, and abilities.</div>
+                    <div class="detail-empty">Select a Pal to see its stats, work and breeding.</div>
                 </div>
             </aside>
         </div>
 
-        <div id="noResults" class="no-results" style="display: none;">
-            <i class="fas fa-search"></i> No Pals found matching your criteria
-        </div>
+        <div id="noResults" class="no-results" style="display: none;">No Pals match these filters.</div>
 
-        <p class="gi-credit">Element and work icons are game icons © Pocketpair, shown from the <a href="https://palworld.wiki.gg/" target="_blank" rel="noopener noreferrer">Palworld Wiki</a>.</p>
+        <p class="gi-credit">Pal portraits, element and work icons are game art © Pocketpair, shown from the <a href="https://palworld.wiki.gg/" target="_blank" rel="noopener noreferrer">Palworld Wiki</a>.</p>
     </main>
 
     <script>
@@ -600,12 +105,14 @@
         let selectedElements = new Set();
         let breedingPairsByChild = new Map();
         let allBreedingCombos = [];
+        // Largest value of each stat in pals.json; bars are scaled to the dataset, never to a guessed cap.
+        const statMax = {};
 
         function normalizeWikiFileName(value) {
             if (!value) return '';
             return value
                 .normalize('NFKD')
-                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[̀-ͯ]/g, '')
                 .replace(/["'“”‘’·•!?;:,\.\/\\()\[\]{}]/g, '')
                 .replace(/[^\w\s-]/g, '')
                 .trim()
@@ -623,18 +130,11 @@
             return `https://palworld.wiki.gg/images/${slug}_icon.png`;
         }
 
-        function getWikiMenuUrl(pal) {
-            const slug = getWikiImageSlug(pal);
-            return `https://palworld.wiki.gg/images/${slug}_full.png`;
-        }
-
-        function getPlaceholderImage(pal, variant = 'icon') {
-            const label = (pal?.name || pal?.id || 'Pal').slice(0, 2).toUpperCase();
-            const bg = variant === 'menu' ? '#764ba2' : '#667eea';
+        function getPlaceholderImage(pal) {
+            const label = (pal?.name || pal?.id || 'Pal').slice(0, 2).toUpperCase().replace(/[&<>"']/g, '');
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
-                <rect width="100%" height="100%" rx="24" fill="${bg}"/>
-                <circle cx="128" cy="128" r="92" fill="rgba(255,255,255,0.16)"/>
-                <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-size="88" fill="white">${label}</text>
+                <circle cx="128" cy="128" r="110" fill="#ffffff" stroke="#aebcc6" stroke-width="6"/>
+                <text x="50%" y="54%" text-anchor="middle" dominant-baseline="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="700" font-size="84" fill="#3a4955">${label}</text>
             </svg>`;
             return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
         }
@@ -661,7 +161,7 @@
             medicine: 'Medicine_Production', cooling: 'Cooling', transporting: 'Transporting', farming: 'Farming'
         };
 
-        // Shared by the filter chips, compact cards and detail panel. Decorative: callers supply the accessible label.
+        // Decorative: callers supply the accessible label.
         function iconGlyph(slug, fallbackId) {
             const img = slug
                 ? `<img class="gi-img" src="${GAME_ICON_BASE}${slug}_icon.png" alt="" referrerpolicy="no-referrer" decoding="async" draggable="false" onload="this.parentNode.classList.add('ok')" onerror="this.remove()">`
@@ -671,26 +171,41 @@
 
         const ELEMENT_KEYS = Object.keys(ELEMENT_ICON_SLUGS);
 
+        function elementKey(element) {
+            const key = String(element || '').trim().toLowerCase();
+            return ELEMENT_KEYS.includes(key) ? key : 'unknown';
+        }
+
         function elementGlyph(element, withLabel = false) {
             const name = fieldText(element);
-            const key = name.toLowerCase();
-            const known = ELEMENT_KEYS.includes(key);
-            const label = known ? name : 'Unknown element';
-            return `<span class="ge-${known ? key : 'unknown'}" role="img" aria-label="${label}" title="${label}">${iconGlyph(known ? ELEMENT_ICON_SLUGS[key] : '', 'e-' + (known ? key : 'unknown'))}${withLabel ? ' ' + label : ''}</span>`;
+            const key = elementKey(element);
+            const label = key !== 'unknown' ? name : 'Unknown element';
+            return `<span class="ge-${key}" role="img" aria-label="${label}" title="${label}">${iconGlyph(key !== 'unknown' ? ELEMENT_ICON_SLUGS[key] : '', 'e-' + key)}${withLabel ? ' ' + label : ''}</span>`;
+        }
+
+        function palElements(pal) {
+            return (Array.isArray(pal.elements) ? pal.elements : [])
+                .filter(element => typeof element === 'string' && element.trim() && element !== 'None');
         }
 
         // Dual elements stay dual. Pals with no recorded element get no glyph (never a Neutral fallback).
         function getElementBadges(pal, withLabel = false) {
-            const elements = (Array.isArray(pal.elements) ? pal.elements : [])
-                .filter(element => typeof element === 'string' && element.trim() && element !== 'None');
+            const elements = palElements(pal);
             return elements.length ? `<span class="els">${elements.map(element => elementGlyph(element, withLabel)).join('')}</span>` : '';
+        }
+
+        // Tints the portrait plate with the Pal's recorded element(s); unrecorded elements stay grey.
+        function plateStyle(pal) {
+            const [a, b] = palElements(pal).map(elementKey);
+            const first = a || 'unknown', second = b || first;
+            return `--el1:var(--el-${first});--el1-soft:var(--el-${first}-soft);--el2-soft:var(--el-${second}-soft)`;
         }
 
         function getRarityClass(pal) {
             const rarity = String(pal?.rarity || '').toLowerCase();
             if (rarity.includes('legendary')) return 'rarity-legendary';
             if (rarity.includes('epic')) return 'rarity-epic';
-            if (rarity.includes('rare')) return 'rarity-rare';
+            if (rarity.includes('rare') && !rarity.includes('uncommon')) return 'rarity-rare';
             if (rarity.includes('uncommon')) return 'rarity-uncommon';
             return 'rarity-common';
         }
@@ -699,13 +214,16 @@
             return path.reduce((value, key) => (value && value[key] !== undefined ? value[key] : undefined), pal) ?? fallback;
         }
 
-        function getWorkSuitabilityBadges(pal, compact = true) {
-            const workEntries = Object.entries(pal.work || {})
+        function workEntriesFor(pal) {
+            return Object.entries(pal.work || {})
                 .filter(([, value]) => Number(value) > 0)
                 .sort((a, b) => Number(b[1]) - Number(a[1]));
+        }
 
+        function getWorkSuitabilityBadges(pal) {
+            const workEntries = workEntriesFor(pal);
             if (!workEntries.length) return '';
-            return `<div class="wk-row${compact ? '' : ' big'}">${workEntries.map(([key, value]) => workGlyph(key, value, !compact)).join('')}</div>`;
+            return `<div class="wk-row">${workEntries.map(([key, value]) => workGlyph(key, value)).join('')}</div>`;
         }
 
         const WORK_LABELS = {
@@ -714,13 +232,23 @@
             medicine: 'Medicine', cooling: 'Cooling', transporting: 'Transporting', farming: 'Farming'
         };
 
+        function workIcon(key) {
+            return WORK_LABELS[key] ? iconGlyph(WORK_ICON_SLUGS[key], 'w-' + key) : iconGlyph('', 'e-unknown');
+        }
+
         // Glyph + the actual level (data goes up to 8); the level is never rounded or capped.
-        function workGlyph(key, value, withLabel = false) {
+        function workGlyph(key, value) {
             const label = WORK_LABELS[key] || fieldText(key);
             const level = Number(value);
             const shown = Number.isFinite(level) ? level : fieldText(value);
-            const icon = WORK_LABELS[key] ? iconGlyph(WORK_ICON_SLUGS[key], 'w-' + key) : iconGlyph('', 'e-unknown');
-            return `<span class="wk" role="img" aria-label="${label} level ${shown}" title="${label} ${shown}">${icon}${withLabel ? `<span>${label}</span>` : ''}<b>${shown}</b></span>`;
+            return `<span class="wk" role="img" aria-label="${label} level ${shown}" title="${label} ${shown}">${workIcon(key)}<b>${shown}</b></span>`;
+        }
+
+        function workTile(key, value) {
+            const label = WORK_LABELS[key] || fieldText(key);
+            const level = Number(value);
+            const shown = Number.isFinite(level) ? level : fieldText(value);
+            return `<li class="wk-tile" aria-label="${label} level ${shown}">${workIcon(key)}<span>${label}</span><b><small>Lv</small>${shown}</b></li>`;
         }
 
         function findPalById(list, value) {
@@ -731,16 +259,6 @@
                 const candidates = [item.id, item.name, item.title].filter(Boolean).map(entry => String(entry).toLowerCase());
                 return candidates.includes(normalized) || candidates.some(candidate => candidate.replace(/[^a-z0-9]/g, '') === normalized.replace(/[^a-z0-9]/g, ''));
             }) || null;
-        }
-
-        function getBreedingPairsForPal(pal) {
-            if (!pal) return [];
-            const combos = window.breedingPairsByChild?.get(pal.id) || [];
-            return combos.map(combo => ({
-                ...combo,
-                parentA: findPalById(allPals, combo.parentTribeA),
-                parentB: findPalById(allPals, combo.parentTribeB)
-            }));
         }
 
         function getBreedingCasesForPal(pal) {
@@ -782,6 +300,10 @@
                 allPals = allPals.filter(pal => pal && pal.id);
                 allPals.sort((a, b) => (a.name || a.id).localeCompare(b.name || b.id));
 
+                for (const key of ['hp', 'meleeAttack', 'rangedAttack', 'defense']) {
+                    statMax[key] = Math.max(0, ...allPals.map(pal => Number(pal.stats?.[key])).filter(Number.isFinite));
+                }
+
                 allBreedingCombos = Array.isArray(combos) ? combos : [];
                 breedingPairsByChild = new Map();
                 allBreedingCombos.forEach(combo => {
@@ -800,7 +322,7 @@
                 document.getElementById('loading').style.display = 'none';
             } catch (error) {
                 console.error('Failed to load pals:', error);
-                document.getElementById('loading').innerHTML = '<p style="color: red;">Failed to load Pal data</p>';
+                document.getElementById('loading').textContent = 'Failed to load Pal data.';
             }
         }
 
@@ -822,7 +344,8 @@
             Array.from(elements).sort().forEach(element => {
                 const label = document.createElement('label');
                 label.className = 'checkbox-chip';
-                label.innerHTML = `<input type="checkbox" value="${element}" aria-label="${element}" title="${element}" ${selectedElements.has(element) ? 'checked' : ''}>${elementGlyph(element)}`;
+                label.title = element;
+                label.innerHTML = `<input type="checkbox" value="${fieldText(element)}" aria-label="${fieldText(element)}" ${selectedElements.has(element) ? 'checked' : ''}>${elementGlyph(element)}`;
                 label.querySelector('input').addEventListener('change', (event) => {
                     if (event.target.checked) {
                         selectedElements.add(element);
@@ -835,23 +358,14 @@
             });
 
             const sizeFilter = document.getElementById('sizeFilter');
-            const sizeOrder = ['XS', 'S', 'M', 'L', 'XL'];
-            sizeOrder.forEach(size => {
-                if (sizes.has(size)) {
-                    const option = document.createElement('option');
-                    option.value = size;
-                    option.textContent = size;
-                    sizeFilter.appendChild(option);
-                }
+            sizeFilter.length = 1;
+            ['XS', 'S', 'M', 'L', 'XL'].forEach(size => {
+                if (sizes.has(size)) sizeFilter.add(new Option('Size ' + size, size));
             });
 
             const rarityFilter = document.getElementById('rarityFilter');
-            Array.from(rarities).sort().forEach(rarity => {
-                const option = document.createElement('option');
-                option.value = rarity;
-                option.textContent = rarity;
-                rarityFilter.appendChild(option);
-            });
+            rarityFilter.length = 1;
+            Array.from(rarities).sort().forEach(rarity => rarityFilter.add(new Option(rarity, rarity)));
         }
 
         function filterPals() {
@@ -895,12 +409,21 @@
             render();
         }
 
+        // The card shows the metric the list is sorted by, so sorting stays readable at a glance.
+        function cardMetric(pal) {
+            const sort = document.getElementById('sortFilter').value;
+            if (document.getElementById('workSuitabilityFilter').value) return '';
+            if (sort === 'price' && Number.isFinite(pal.price)) return `<span class="card-metric">${pal.price.toLocaleString()} gold</span>`;
+            if (sort === 'rarity' && pal.rarity) return `<span class="card-metric">${fieldText(pal.rarity)}</span>`;
+            return getFoodIcons(pal.food);
+        }
+
         function render() {
             const container = document.getElementById('palsContainer');
             const noResults = document.getElementById('noResults');
             const resultsCount = document.getElementById('resultsCount');
 
-            resultsCount.textContent = `${filteredPals.length} / ${allPals.length} Pals`;
+            resultsCount.textContent = `${filteredPals.length} of ${allPals.length} Pals`;
 
             if (filteredPals.length === 0) {
                 container.style.display = 'none';
@@ -908,42 +431,28 @@
                 return;
             }
 
-            container.style.display = 'grid';
+            container.style.display = '';
             noResults.style.display = 'none';
 
             container.innerHTML = filteredPals.map(pal => {
-                const foodAmountIcons = getFoodIcons(pal.food);
-                const attackValue = Math.max(getStatValue(pal, ['stats', 'meleeAttack']), getStatValue(pal, ['stats', 'rangedAttack']));
-
+                const name = fieldText(pal.name) || fieldText(pal.id);
                 return `
-                <div class="pal-card ${getRarityClass(pal)}" data-pal-id="${pal.id}" role="button" tabindex="0" onclick="showDetails('${pal.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
-                    <div class="pal-image">
+                <div class="pal-card ${getRarityClass(pal)}${pal.id === detailsTriggerId ? ' is-active' : ''}" style="${plateStyle(pal)}" data-pal-id="${fieldText(pal.id)}" role="button" tabindex="0" onclick="showDetails(this.dataset.palId)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.click()}">
+                    <div class="pal-plate">
+                        <span class="pal-no" aria-label="Paldex number ${formatDexNumber(pal)}">#${formatDexNumber(pal)}</span>
                         ${getElementBadges(pal)}
-                        <img src="${getWikiIconUrl(pal)}" alt="${pal.name}" width="64" height="64" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${getPlaceholderImage(pal, 'icon')}'">
+                        <img src="${getWikiIconUrl(pal)}" alt="" width="72" height="72" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${getPlaceholderImage(pal)}'">
                     </div>
-                    <span class="pal-name">${pal.name} <small>#${formatDexNumber(pal)}</small></span>
-                    ${getWorkSuitabilityBadges(pal, true)}
-                    <div class="pal-info-small">${foodAmountIcons}</div>
-                    <div class="pal-stats">
-                        <span title="HP" role="img" aria-label="HP ${getStatValue(pal, ['stats', 'hp'])}">${glyph('s-hp')}<strong>${getStatValue(pal, ['stats', 'hp'])}</strong></span>
-                        <span title="Attack" role="img" aria-label="Attack ${attackValue}">${glyph('s-atk')}<strong>${attackValue}</strong></span>
-                        <span title="Defense" role="img" aria-label="Defense ${getStatValue(pal, ['stats', 'defense'])}">${glyph('s-def')}<strong>${getStatValue(pal, ['stats', 'defense'])}</strong></span>
-                    </div>
-                </div>
-            `;
+                    <span class="pal-name">${name}</span>
+                    ${getWorkSuitabilityBadges(pal)}
+                    ${cardMetric(pal)}
+                </div>`;
             }).join('');
         }
 
-        const unverified = '<span style="color:#bbb;">Not verified in this dataset.</span>';
+        const unverified = '<span class="unverified">Not verified in this dataset.</span>';
         function fieldText(v) { return typeof v === "string" || Number.isFinite(v) ? String(v).trim().replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";") : ""; }
-        function listDetails(rows) { return rows.length ? "<ul>" + rows.map(row => "<li>"+row+"</li>").join("") + "</ul>" : ""; }
-        function detailsSection(title, content) { return '<div class="ability-section"><h6>'+title+'</h6>'+(content || unverified)+"</div>"; }
-        function skillDetails(skill) {
-            if(!skill || typeof skill!=="object")return "";
-            const title=fieldText(skill.name)||fieldText(skill.title)||fieldText(skill.id);
-            const stats=[["Level",skill.level],["Power",skill.power],["Cooldown",skill.cooldown],["Range",skill.range],["Element",skill.element]].filter(([,v])=>fieldText(v)).map(([k,v])=>k+": "+fieldText(v));
-            return [title?"<strong>"+title+"</strong>":"",fieldText(skill.description),stats.join(" · ")].filter(Boolean).join(" · ");
-        }
+        function listDetails(rows) { return rows.length ? '<ul class="plain">' + rows.map(row => "<li>"+row+"</li>").join("") + "</ul>" : ""; }
         function spawnDetails(locations) {
             return listDetails([["Day",locations?.dayTime],["Night",locations?.nightTime]].filter(([,part])=>Number.isFinite(part?.totalSpawns)&&part.totalSpawns>=0).map(([label,part])=>label+": "+part.totalSpawns.toLocaleString()+" recorded spawn points"));
         }
@@ -953,7 +462,7 @@
                 if(!name)return [];
                 const quantity=Number.isFinite(drop.min)&&Number.isFinite(drop.max)?(drop.min===drop.max?String(drop.min):drop.min+"–"+drop.max):"";
                 const rate=Number.isFinite(drop.rate)?drop.rate+"%":"";
-                return [["<strong>"+name+"</strong>",quantity,rate].filter(Boolean).join(" · ")];
+                return [["<strong>"+name+"</strong>",quantity?"×"+quantity:"",rate].filter(Boolean).join(" · ")];
             }));
         }
         let encounterLookup;
@@ -965,7 +474,7 @@
                 return ['Lv. ' + levels + ' · ' + (fieldText(row.time) || 'No time restriction listed') + ' · ' +
                     (fieldText(row.weather) || 'No weather restriction listed') + ' · ' + row.poolCount + (row.poolCount === 1 ? ' pool' : ' pools')];
             });
-            return rows.length ? '<p style="margin:0 0 6px;color:#bbb;">These are configured ordinary overworld pools, not spawn frequency or odds.</p>' + listDetails(rows) : unverified;
+            return rows.length ? '<p class="dx-muted">Configured ordinary overworld pools, not spawn frequency or odds.</p>' + listDetails(rows) : unverified;
         }
         function loadEncounterDetails(id, target) {
             encounterLookup ??= fetch('json/Pals/pal-encounters.json').then(response => {
@@ -976,10 +485,40 @@
                 if (target?.isConnected) target.innerHTML = encountersFor(id, registry);
             });
         }
+
+        function skillRow(skill) {
+            if (!skill || typeof skill !== 'object') return '';
+            const title = fieldText(skill.name) || fieldText(skill.title) || fieldText(skill.id);
+            if (!title) return '';
+            const level = fieldText(skill.level);
+            const meta = [['Power', skill.power], ['Cooldown', skill.cooldown], ['Range', skill.range]]
+                .filter(([, v]) => fieldText(v)).map(([k, v]) => `<span>${k} ${fieldText(v)}</span>`).join('');
+            const element = fieldText(skill.element) ? elementGlyph(skill.element) : '<span></span>';
+            const description = fieldText(skill.description);
+            return `<li class="skill"><span class="skill-lv">${level ? 'Lv ' + level : ''}</span>${element}<div><strong>${title}</strong>${meta ? `<div class="skill-meta">${meta}</div>` : ''}</div>${description ? `<p>${description}</p>` : ''}</li>`;
+        }
         function activeSkillDetails(skills) {
-            const rows = (Array.isArray(skills) ? skills : []).map(skillDetails).filter(Boolean);
-            return listDetails(rows.slice(0, 6)) + (rows.length > 6
-                ? '<details><summary>Show all active skills (' + rows.length + ')</summary>' + listDetails(rows.slice(6)) + '</details>' : '');
+            const rows = (Array.isArray(skills) ? skills : []).map(skillRow).filter(Boolean);
+            if (!rows.length) return '';
+            return '<ul class="skills">' + rows.slice(0, 4).join('') + '</ul>' + (rows.length > 4
+                ? '<details class="more-skills"><summary>Show all active skills (' + rows.length + ')</summary><ul class="skills">' + rows.slice(4).join('') + '</ul></details>' : '');
+        }
+        function partnerSkill(skill) {
+            if (!skill || typeof skill !== 'object') return '';
+            const title = fieldText(skill.name) || fieldText(skill.title) || fieldText(skill.id);
+            const description = fieldText(skill.description);
+            return title || description ? `<div class="partner">${title ? `<strong>${title}</strong>` : ''}${description ? `<p>${description}</p>` : ''}</div>` : '';
+        }
+
+        function statBar(cls, icon, label, value) {
+            const v = Number(value);
+            if (!Number.isFinite(v)) return `<li class="bar ${cls}">${glyph(icon)}<span>${label}</span><span class="unverified">—</span><b></b></li>`;
+            const max = statMax[{hp:'hp', atk:'meleeAttack', rng:'rangedAttack', def:'defense'}[cls]] || v || 1;
+            return `<li class="bar ${cls}">${glyph(icon)}<span>${label}</span><meter min="0" max="${max}" value="${v}" aria-label="${label} ${v} (highest in the Paldex: ${max})"></meter><b>${v}</b></li>`;
+        }
+
+        function fact(label, value) {
+            return value === '' || value === null || value === undefined ? '' : `<li><span>${label}</span><b>${value}</b></li>`;
         }
 
         function renderSpecialPortraits(cases) {
@@ -1010,7 +549,10 @@
                 figure.append(label);
                 if (gender) {
                     const sex = document.createElement('small');
-                    sex.textContent = gender.toLowerCase();
+                    const male = /^m/i.test(gender);
+                    sex.className = male ? 'm' : 'f';
+                    sex.title = gender;
+                    sex.textContent = (male ? '♂' : '♀') + '︎ ' + gender;
                     figure.append(sex);
                 }
                 return figure;
@@ -1039,102 +581,134 @@
             if (!pal.paldexNumber) return '—';
             const number = String(pal.paldexNumber);
             const suffix = String(pal.paldexSuffix || '').trim();
-            return suffix && !number.toUpperCase().endsWith(suffix.toUpperCase()) ? number + suffix : number;
+            return fieldText(suffix && !number.toUpperCase().endsWith(suffix.toUpperCase()) ? number + suffix : number);
         }
 
-        const mobileDetailsQuery = window.matchMedia('(max-width: 768px)');
+        // Phones get a full-screen sheet; wider screens keep the sticky side column.
+        const mobileDetailsQuery = window.matchMedia('(max-width: 899px)');
         let detailsTriggerId = null;
+        const backdropRegions = () => [document.querySelector('.fg-top'), document.querySelector('.controls-section'),
+            document.getElementById('palsContainer'), document.querySelector('.gi-credit')].filter(Boolean);
+
+        function syncSheet() {
+            const open = document.getElementById('detailPanel').classList.contains('fg-open');
+            const sheet = open && mobileDetailsQuery.matches;
+            document.body.classList.toggle('sheet-open', sheet);
+            backdropRegions().forEach(el => { el.inert = sheet; });
+        }
+        mobileDetailsQuery.addEventListener?.('change', syncSheet);
 
         function showDetails(palId) {
-            document.getElementById('detailPanel').classList.add('fg-open');
             const pal = allPals.find(p => p.id === palId);
             if (!pal) return;
+            const panel = document.getElementById('detailPanel');
+            panel.classList.add('fg-open');
             detailsTriggerId = palId;
+            document.querySelectorAll('.pal-card.is-active').forEach(el => el.classList.remove('is-active'));
+            Array.from(document.querySelectorAll('.pal-card')).find(el => el.dataset.palId === palId)?.classList.add('is-active');
 
-            const foodAmountIcons = getFoodIcons(pal.food);
-            const workEntries = Object.entries(pal.work || {})
-                .filter(([, value]) => Number(value) > 0)
-                .sort((a, b) => Number(b[1]) - Number(a[1]));
-            const breedingPairs = getBreedingPairsForPal(pal);
+            const name = fieldText(pal.name) || fieldText(pal.id);
+            const workEntries = workEntriesFor(pal);
             const breedingCases = getBreedingCasesForPal(pal);
             const stats = pal.stats || {};
             const speed = pal.speed || {};
-            const breeding = pal.breeding || {};
-            const behavior = pal.behavior || {};
+            const rank = pal.breeding?.combiRank;
+            const rarityClass = getRarityClass(pal).replace('rarity-', 'r-');
+            const behaviour = [pal.behavior?.nocturnal ? 'Nocturnal' : '', pal.behavior?.predator ? 'Predator' : ''].filter(Boolean).join(' · ');
 
+            document.getElementById('detailHeading').textContent = name;
             document.getElementById('detailContent').innerHTML = `
-                <div style="display: flex; flex-direction: column; gap: 12px;">
-                    <div class="text-center">
-                        <div style="display: flex; justify-content: center; align-items: center; min-height: 220px; margin-bottom: 10px; border-radius: 10px; background: rgba(255,255,255,0.06); padding: 10px;">
-                            <img src="${getWikiIconUrl(pal)}" alt="${pal.name}" decoding="async" referrerpolicy="no-referrer" style="max-width: 100%; max-height: 220px; object-fit: contain;" onerror="this.onerror=null; this.src='${getPlaceholderImage(pal, 'menu')}'">
-                        </div>
-                        <h4 style="margin: 0 0 6px; color: white;">${pal.name} (#${formatDexNumber(pal)})</h4>
-                        <p style="margin: 0; color: #bbb;">${pal.title || pal.id}</p>
+                <article class="dx" style="${plateStyle(pal)}">
+                    <div class="dx-hero">
+                        <img class="dx-art" src="${getWikiIconUrl(pal)}" alt="${name} portrait" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null; this.src='${getPlaceholderImage(pal)}'">
                     </div>
-
-                    <div style="background-color: rgba(255,255,255,0.06); padding: 12px; border-radius: 10px;">
-                        <h6 style="color: var(--primary-color); margin-bottom: 8px;">Quick Info</h6>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; font-size: 0.9rem;">
-                            <div><strong>Rarity:</strong> ${pal.rarity || '—'}</div>
-                            <div><strong>Size:</strong> ${pal.size || '—'}</div>
-                            <div><strong>Food:</strong> ${foodAmountIcons}</div>
-                            <div><strong>Elements:</strong> ${Array.isArray(pal.elements) && pal.elements.some(element => typeof element === 'string' && element.trim()) ? getElementBadges(pal, true) : unverified}</div>
-                            <div><strong>Genus:</strong> ${pal.genus || '—'}</div>
+                    <div class="dx-id">
+                        <p class="dx-no">No. ${formatDexNumber(pal)}</p>
+                        <h3 class="dx-name">${name}</h3>
+                        ${fieldText(pal.title) ? `<p class="dx-title">${fieldText(pal.title)}</p>` : ''}
+                        <div class="dx-tags">
+                            ${palElements(pal).length ? palElements(pal).map(el => `<span class="tag">${elementGlyph(el, true)}</span>`).join('') : `<span class="tag">${unverified}</span>`}
+                            ${pal.rarity ? `<span class="tag ${rarityClass}">${fieldText(pal.rarity)}</span>` : ''}
+                            ${pal.size ? `<span class="tag">Size ${fieldText(pal.size)}</span>` : ''}
                         </div>
                     </div>
-
-                    <div class="ability-section">
-                        <h6>Work Suitability</h6>
-                        ${workEntries.length > 0
-                            ? `<div class="wk-row big">${workEntries.map(([key, value]) => workGlyph(key, value, true)).join('')}</div>`
-                            : '<span style="color: #666;">No work suitability</span>'}
+                    <div class="dx-actions">
+                        <a class="primary" href="breeding.html?target=${encodeURIComponent(pal.id)}">Find parents</a>
+                        <a href="route.html?target=${encodeURIComponent(pal.name || pal.id)}">Plan a route</a>
                     </div>
 
-                    ${breedingCases.length ? '<div class="ability-section"><h6>Special Breeding Cases</h6><div id="specialPortraitCases"></div></div>' : ''}
+                    <section class="dx-sec"><h3>Work suitability</h3>
+                        ${workEntries.length ? `<ul class="wk-tiles">${workEntries.map(([key, value]) => workTile(key, value)).join('')}</ul>` : '<p class="dx-muted">No work suitability.</p>'}
+                    </section>
 
-                    <div class="ability-section">
-                        <h6>Stats</h6>
-                        <div class="stats-grid">
-                            <div class="stat-item"><div class="stat-label">HP</div><div class="stat-value">${stats.hp ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Melee Attack</div><div class="stat-value">${stats.meleeAttack ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Ranged Attack</div><div class="stat-value">${stats.rangedAttack ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Defense</div><div class="stat-value">${stats.defense ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Support</div><div class="stat-value">${stats.support ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Craft Speed</div><div class="stat-value">${stats.craftSpeed ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Stamina</div><div class="stat-value">${stats.stamina ?? "—"}</div></div>
-                            <div class="stat-item"><div class="stat-label">Walk / Run</div><div class="stat-value">${speed.walk ?? "—"} / ${speed.run ?? "—"}</div></div>
-                        </div>
-                    </div>
+                    <section class="dx-sec"><h3>Stats</h3>
+                        <ul class="bars">
+                            ${statBar('hp', 's-hp', 'HP', stats.hp)}
+                            ${statBar('atk', 's-atk', 'Melee', stats.meleeAttack)}
+                            ${statBar('rng', 's-rng', 'Ranged', stats.rangedAttack)}
+                            ${statBar('def', 's-def', 'Defense', stats.defense)}
+                        </ul>
+                        <ul class="facts">
+                            ${fact('Food', getFoodIcons(pal.food))}
+                            ${fact('Price', Number.isFinite(pal.price) ? pal.price.toLocaleString() : '')}
+                            ${fact('Breeding rank', Number.isSafeInteger(rank) && rank > 0 ? rank : '')}
+                            ${fact('Craft speed', fieldText(stats.craftSpeed))}
+                            ${fact('Support', fieldText(stats.support))}
+                            ${fact('Stamina', fieldText(stats.stamina))}
+                            ${fact('Walk / Run', (fieldText(speed.walk) || '—') + ' / ' + (fieldText(speed.run) || '—'))}
+                            ${fact('Genus', fieldText(pal.genus))}
+                            ${fact('Behaviour', behaviour)}
+                        </ul>
+                    </section>
 
-                    ${pal.description ? `<div class="ability-section"><h6>Description</h6><p style="margin: 0; color: #ddd;">${pal.description}</p></div>` : ''}
-                    ${detailsSection('Partner Skill', skillDetails(pal.partnerSkill))}
-                    ${detailsSection('Active Skills', activeSkillDetails(pal.activeSkills))}
-                    <div class="ability-section"><h6>Configured overworld encounters</h6><div id="encounterDetail" aria-live="polite">Checking encounter data…</div></div>
-                    ${detailsSection('Recorded spawn points', spawnDetails(pal.spawnLocations))}
-                    ${detailsSection('Drops', dropDetails(pal.drops))}
-                </div>
+                    ${breedingCases.length ? `<section class="dx-sec"><h3>Special breeding</h3><div id="specialPortraitCases"></div></section>` : ''}
+
+                    <section class="dx-sec"><h3>Partner skill</h3>${partnerSkill(pal.partnerSkill) || unverified}</section>
+                    <section class="dx-sec"><h3>Active skills</h3>${activeSkillDetails(pal.activeSkills) || unverified}</section>
+
+                    ${fieldText(pal.description) ? `<details class="dx-sec"><summary>Paldex entry</summary><p class="dx-text">${fieldText(pal.description)}</p></details>` : ''}
+                    <details class="dx-sec"><summary>Habitat &amp; drops</summary>
+                        <p class="dx-sub">Configured overworld encounters</p>
+                        <div id="encounterDetail" aria-live="polite">Checking encounter data…</div>
+                        <p class="dx-sub">Recorded spawn points</p>
+                        ${spawnDetails(pal.spawnLocations) || unverified}
+                        <p class="dx-sub">Drops</p>
+                        ${dropDetails(pal.drops) || unverified}
+                    </details>
+                </article>
             `;
             loadEncounterDetails(palId, document.getElementById("encounterDetail"));
             renderSpecialPortraits(breedingCases);
-            if (mobileDetailsQuery.matches) {
-                const panel = document.getElementById('detailPanel');
-                panel.scrollIntoView({ block: 'start' });
-                panel.querySelector('.detail-close-btn').focus({ preventScroll: true });
-            }
+            document.getElementById('detailContent').scrollTop = 0;
+            panel.scrollTop = 0;
+            syncSheet();
+            if (mobileDetailsQuery.matches) panel.querySelector('.detail-close-btn').focus({ preventScroll: true });
         }
 
         function closeDetails() {
-            document.getElementById('detailPanel').classList.remove('fg-open');
-            document.getElementById('detailContent').innerHTML = '<div class="detail-empty">Select a Pal card to view its stats, work suitability, and abilities.</div>';
-            if (mobileDetailsQuery.matches && detailsTriggerId) {
+            const panel = document.getElementById('detailPanel');
+            const wasOpen = panel.classList.contains('fg-open');
+            panel.classList.remove('fg-open');
+            syncSheet();
+            document.getElementById('detailHeading').textContent = 'Pal details';
+            document.getElementById('detailContent').innerHTML = '<div class="detail-empty">Select a Pal to see its stats, work and breeding.</div>';
+            document.querySelectorAll('.pal-card.is-active').forEach(el => el.classList.remove('is-active'));
+            if (wasOpen && detailsTriggerId) {
                 const card = Array.from(document.querySelectorAll('.pal-card')).find(el => el.dataset.palId === detailsTriggerId);
                 if (card) {
                     card.focus({ preventScroll: true });
-                    card.scrollIntoView({ block: 'center' });
+                    if (mobileDetailsQuery.matches) card.scrollIntoView({ block: 'center' });
                 }
             }
             detailsTriggerId = null;
         }
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && document.getElementById('detailPanel').classList.contains('fg-open')) {
+                event.preventDefault();
+                closeDetails();
+            }
+        });
 
         function clearFilters() {
             document.getElementById('searchInput').value = '';

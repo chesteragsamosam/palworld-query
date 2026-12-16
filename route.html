@@ -2,18 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="theme-color" content="#f3eee3">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#13202a">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';img-src 'self' https://palworld.wiki.gg;base-uri 'none';form-action 'none'">
 <title>Breeding Route Planner · Palworld Query</title>
-<link rel="stylesheet" href="./route.css?v=nb-1">
+<link rel="stylesheet" href="field-guide.css?v=2">
+<link rel="stylesheet" href="./route.css?v=tc-2">
 <script src="./route-graph.js?v=parents-1" defer></script>
-<script src="./route-tree.js?v=nb-1" defer></script>
-<script src="./route-ui.js?v=nb-1" defer></script>
-<link rel="stylesheet" href="field-guide.css?v=1">
-<link rel="stylesheet" href="notebook.css?v=nb-1">
+<script src="./route-tree.js?v=tc-1" defer></script>
+<script src="./route-ui.js?v=tc-1" defer></script>
 </head>
-<body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 03 / ROUTE PLANNING</p><h1>Plan a breeding route</h1><p class="fg-deck">Start with the Pals you own. Find the fewest generations to your target, not the fewest eggs or hours.</p></header><div class="layout">
+<body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>QUERY</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero"><p class="fg-kicker">Route planner</p><h1>Plan a breeding route</h1><p class="fg-deck">From the Pals you own to your target in the fewest generations (not fewest eggs or hours).</p></header><div class="layout">
 <form id="route-form" autocomplete="off">
 <section class="section" aria-labelledby="start">
 <h2 id="start"><span class="number">01</span> Starting Pals</h2>
@@ -59,13 +58,19 @@
   </div>
   <section id="binary-view" class="tree-view" aria-label="Breeding family tree (preview)">
     <div class="tree-bar">
-      <p>Target at the top. Each Pal splits into its two parents below.</p>
+      <p>Target on top; each Pal splits into its two parents.</p>
       <div class="tree-actions">
         <button id="binary-fit" type="button" aria-controls="binary-canvas" aria-pressed="false">Fit width</button>
         <button id="binary-center" type="button" aria-controls="binary-canvas">Center target</button>
       </div>
     </div>
-    <p class="tree-hint">Opens on the target and two tiers of parents. Tap a black +N chip under a Pal to open its parents, or Show all for every tier. Gold dashed lines mark special recipes. M/F badges show the required sex. A dashed REPEAT portrait is a Pal already shown once; tap it to jump to the first copy.</p>
+    <ul class="legend" aria-label="Family tree legend">
+      <li><i class="lg-line" aria-hidden="true"></i>Ordinary pair</li>
+      <li><i class="lg-special" aria-hidden="true"></i>Special recipe</li>
+      <li><span class="sex-mark m" aria-hidden="true">&#9794;&#xFE0E;</span><span class="sex-mark f" aria-hidden="true">&#9792;&#xFE0E;</span>Required male / female</li>
+      <li><i class="lg-more" aria-hidden="true">+N</i>Tap to open parents</li>
+      <li><i class="lg-repeat" aria-hidden="true"></i>Repeat: tap to jump to the first copy</li>
+    </ul>
     <p id="binary-selection" class="tree-selection" role="status" aria-live="polite">Tap a portrait to see its full name.</p>
     <div class="tree-stage">
       <button id="binary-levels" class="tree-float" type="button" aria-controls="binary-canvas" hidden>Show all</button>
