@@ -109,7 +109,7 @@
 
                 <div class="combos-list" id="targetCombosList">
                     <div class="combos-title">🧬 Parent pairs for this Pal</div>
-                    <div id="targetCombosContainer" class="no-result">Select a Pal to see documented parent pairs.</div>
+                    <div id="targetCombosContainer" class="no-result">Select a Pal to see documented recipes and predicted parent pairs.</div>
                 </div>
 
                 <div class="combos-list" id="combosInfo" style="display:none;">
@@ -148,6 +148,8 @@
         }
 
         let ordinaryCandidates = [];
+        let ordinaryPairsByChild = null;
+        const PAIRS_PAGE_SIZE = 30;
 
         function getBreedingPower(pal) {
             const rank = pal?.breeding?.combiRank;
@@ -257,12 +259,38 @@
             const powerB = getBreedingPower(parentB);
             if (powerA === null || powerB === null) { resultContainer.textContent = "A parent is missing a verified breeding rank."; return; }
             const targetPower = Math.ceil((powerA + powerB) / 2);
-            const winner = findClosestBreedingPower(targetPower);
+            const winner = resolveOrdinaryWinner(targetPower);
             if (!winner || winner.unverifiedTie) { resultContainer.textContent = "No verified prediction: the candidate order could affect this tie."; return; }
             const child = allPals.find(p => p.id === winner.id);
             if (!child) { resultContainer.textContent = "The predicted offspring is not listed in the app."; return; }
             renderResult(parentA, parentB, child, false, targetPower);
             showRelatedCombos(parentAId, parentBId);
+        }
+
+        const ordinaryWinnersByRank = new Map();
+        function resolveOrdinaryWinner(rank) {
+            if (!ordinaryWinnersByRank.has(rank)) ordinaryWinnersByRank.set(rank, findClosestBreedingPower(rank));
+            return ordinaryWinnersByRank.get(rank);
+        }
+
+        function buildOrdinaryPairsIndex() {
+            const byChild = new Map();
+            const parents = allPals.map(pal => ({pal, rank: getBreedingPower(pal)}))
+                .filter(entry => entry.rank !== null)
+                .sort((a,b) => getPalLabel(a.pal).localeCompare(getPalLabel(b.pal)));
+            const knownIds = new Set(allPals.map(pal => pal.id));
+            for (let i = 0; i < parents.length; i++) {
+                const a = parents[i];
+                for (let j = i; j < parents.length; j++) {
+                    const b = parents[j];
+                    if (getSpecialCombo(a.pal.id, b.pal.id).length) continue;
+                    const winner = resolveOrdinaryWinner(Math.ceil((a.rank + b.rank) / 2));
+                    if (!winner || winner.unverifiedTie || !knownIds.has(winner.id)) continue;
+                    if (!byChild.has(winner.id)) byChild.set(winner.id, []);
+                    byChild.get(winner.id).push([a.pal, b.pal]);
+                }
+            }
+            return byChild;
         }
 
         function findClosestBreedingPower(targetPower) {
@@ -357,24 +385,51 @@
         function renderTargetCombos() {
             const targetId = document.getElementById('targetPal').value;
             const targetContainer = document.getElementById('targetCombosContainer');
+            targetContainer.textContent = '';
             if (!targetId) {
-                targetContainer.innerHTML = '<div class="no-result">Select a Pal to see documented parent pairs.</div>';
+                targetContainer.textContent = 'Select a Pal to see documented recipes and predicted parent pairs.';
                 return;
             }
 
-            const targetPal = allPals.find(p => p.id === targetId);
-            const combos = breedingPairsByChild.get(targetId) || [];
+            const group = (title, rows, note) => {
+                const section = document.createElement('section');
+                const heading = document.createElement('h4');
+                heading.textContent = title + ' (' + rows.length + ')';
+                section.appendChild(heading);
+                const detail = document.createElement('p');
+                detail.textContent = note;
+                section.appendChild(detail);
+                const list = document.createElement('div');
+                section.appendChild(list);
+                let shown = 0;
+                const more = document.createElement('button');
+                more.type = 'button';
+                const next = () => {
+                    for (const text of rows.slice(shown, shown + PAIRS_PAGE_SIZE)) {
+                        const row = document.createElement('div');
+                        row.className = 'combo-item';
+                        row.textContent = text;
+                        list.appendChild(row);
+                    }
+                    shown = Math.min(rows.length, shown + PAIRS_PAGE_SIZE);
+                    more.hidden = shown === rows.length;
+                    more.textContent = 'Show more (' + shown + ' of ' + rows.length + ' shown)';
+                };
+                more.addEventListener('click', next);
+                section.appendChild(more);
+                next();
+                targetContainer.appendChild(section);
+            };
+            const label = (id, gender) => getPalLabel(allPals.find(p => p.id === id)) + (gender ? ' (' + gender.toLowerCase() + ')' : '');
+            const specials = (breedingPairsByChild.get(targetId) || []).map(rule =>
+                label(rule.parentTribeA, rule.parentGenderA) + ' + ' + label(rule.parentTribeB, rule.parentGenderB));
+            ordinaryPairsByChild ??= buildOrdinaryPairsIndex();
+            const predictions = (ordinaryPairsByChild.get(targetId) || []).map(([a,b]) => getPalLabel(a) + ' + ' + getPalLabel(b));
 
-            if (!combos.length) {
-                targetContainer.innerHTML = `<div class="no-result">No documented parent pairs found for ${targetPal?.name || targetId}.</div>`;
-                return;
-            }
-
-            targetContainer.innerHTML = combos.map(combo => {
-                const parentA = allPals.find(p => p.id === combo.parentTribeA);
-                const parentB = allPals.find(p => p.id === combo.parentTribeB);
-                return `<div class="combo-item"><strong>${parentA?.name || combo.parentTribeA}</strong> + <strong>${parentB?.name || combo.parentTribeB}</strong> → ${targetPal?.name || combo.childCharacterId}</div>`;
-            }).join('');
+            group('Documented recipes', specials, specials.length ? 'Follow any parent genders shown.' : 'No special recipes listed for this Pal.');
+            group('Predicted ordinary pairs', predictions, predictions.length
+                ? 'Base-game predictions, not verified hatches. No items or mutation.'
+                : 'No ordinary predictions under this model.');
         }
 
         async function init() {
