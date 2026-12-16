@@ -1004,14 +1004,14 @@
                     <div class="ability-section">
                         <h6>Stats</h6>
                         <div class="stats-grid">
-                            <div class="stat-item"><div class="stat-label">HP</div><div class="stat-value">${stats.hp || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Melee Attack</div><div class="stat-value">${stats.meleeAttack || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Ranged Attack</div><div class="stat-value">${stats.rangedAttack || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Defense</div><div class="stat-value">${stats.defense || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Support</div><div class="stat-value">${stats.support || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Craft Speed</div><div class="stat-value">${stats.craftSpeed || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Stamina</div><div class="stat-value">${stats.stamina || 0}</div></div>
-                            <div class="stat-item"><div class="stat-label">Walk / Run</div><div class="stat-value">${speed.walk || 0} / ${speed.run || 0}</div></div>
+                            <div class="stat-item"><div class="stat-label">HP</div><div class="stat-value">${stats.hp ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Melee Attack</div><div class="stat-value">${stats.meleeAttack ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Ranged Attack</div><div class="stat-value">${stats.rangedAttack ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Defense</div><div class="stat-value">${stats.defense ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Support</div><div class="stat-value">${stats.support ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Craft Speed</div><div class="stat-value">${stats.craftSpeed ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Stamina</div><div class="stat-value">${stats.stamina ?? "—"}</div></div>
+                            <div class="stat-item"><div class="stat-label">Walk / Run</div><div class="stat-value">${speed.walk ?? "—"} / ${speed.run ?? "—"}</div></div>
                         </div>
                     </div>
 

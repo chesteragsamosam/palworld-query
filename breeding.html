@@ -147,8 +147,11 @@
             }) || null;
         }
 
+        let ordinaryCandidates = [];
+
         function getBreedingPower(pal) {
-            return pal && pal.breeding && pal.breeding.combiRank ? pal.breeding.combiRank : 1500;
+            const rank = pal?.breeding?.combiRank;
+            return Number.isSafeInteger(rank) && rank > 0 ? rank : null;
         }
 
         function populateSelects() {
@@ -235,41 +238,50 @@
 
             const specialCombosForParents = getSpecialCombo(parentAId, parentBId);
             if (specialCombosForParents.length > 0) {
-                const childId = specialCombosForParents[0].childCharacterId;
-                const child = allPals.find(p => p.id === childId);
-                if (child) {
-                    renderResult(parentA, parentB, child, true);
-                    showRelatedCombos(parentAId, parentBId);
-                    return;
+                const options = specialCombosForParents.map(rule => ({rule, child: allPals.find(p => p.id === rule.childCharacterId)}));
+                if (options.length === 1 && options[0].child && !options[0].rule.parentGenderA && !options[0].rule.parentGenderB) {
+                    renderResult(parentA, parentB, options[0].child, true);
+                } else {
+                    resultContainer.innerHTML = '<div class="result-item"><strong>Documented special breeding</strong>' + options.map(({rule,child}) => {
+                        const a = rule.parentTribeA === parentAId ? parentA : parentB;
+                        const b = rule.parentTribeB === parentBId ? parentB : parentA;
+                        const label = (pal, gender) => pal.name + (gender ? ' (' + gender.toLowerCase() + ')' : '');
+                        return '<div class="combo-item">' + label(a, rule.parentGenderA) + ' + ' + label(b, rule.parentGenderB) + ' → ' + (child?.name || 'Unlisted offspring') + '</div>';
+                    }).join('') + '</div>';
                 }
+                showRelatedCombos(parentAId, parentBId);
+                return;
             }
 
             const powerA = getBreedingPower(parentA);
             const powerB = getBreedingPower(parentB);
-            const avgPower = (powerA + powerB) / 2;
-            const child = findClosestBreedingPower(avgPower);
-            renderResult(parentA, parentB, child, false, avgPower);
+            if (powerA === null || powerB === null) { resultContainer.textContent = "A parent is missing a verified breeding rank."; return; }
+            const targetPower = Math.ceil((powerA + powerB) / 2);
+            const winner = findClosestBreedingPower(targetPower);
+            if (!winner || winner.unverifiedTie) { resultContainer.textContent = "No verified prediction: the candidate order could affect this tie."; return; }
+            const child = allPals.find(p => p.id === winner.id);
+            if (!child) { resultContainer.textContent = "The predicted offspring is not listed in the app."; return; }
+            renderResult(parentA, parentB, child, false, targetPower);
             showRelatedCombos(parentAId, parentBId);
         }
 
         function findClosestBreedingPower(targetPower) {
-            let closest = allPals[0];
-            let minDiff = Math.abs(getBreedingPower(closest) - targetPower);
-            
-            for (let pal of allPals) {
-                const diff = Math.abs(getBreedingPower(pal) - targetPower);
-                if (diff < minDiff || (diff === minDiff && (pal.paldexNumber || 999) < (closest.paldexNumber || 999))) {
-                    minDiff = diff;
-                    closest = pal;
+            let best = null, distance = Infinity, priority = -Infinity, unverifiedTie = false;
+            for (const candidate of ordinaryCandidates) {
+                const d = Math.abs(candidate.rank - targetPower);
+                if (d < distance || (d === distance && candidate.priority > priority)) {
+                    best = candidate; distance = d; priority = candidate.priority; unverifiedTie = false;
+                } else if (d === distance && candidate.priority === priority && candidate.id !== best?.id) {
+                    unverifiedTie = true;
                 }
             }
-            return closest;
+            return best && { ...best, unverifiedTie };
         }
 
         function renderResult(parentA, parentB, child, isSpecial, calculatedPower) {
             const powerA = getBreedingPower(parentA);
             const powerB = getBreedingPower(parentB);
-            const avgPower = (powerA + powerB) / 2;
+            const avgPower = calculatedPower ?? Math.ceil((powerA + powerB) / 2);
             const childPower = getBreedingPower(child);
             const resultContainer = document.getElementById('resultContainer');
 
@@ -290,7 +302,7 @@
                         </div>
                     </div>
                     <div style="text-align: center; color: #aaa; font-size: 0.9rem; margin: 10px 0; padding: 8px; background: rgba(255,255,255,0.04); border-radius: 4px;">
-                        <div>Average: <strong style="color: var(--primary-color);">${avgPower.toFixed(1)}</strong></div>
+                        <div>Rounded target rank: <strong style="color: var(--primary-color);">${avgPower.toFixed(1)}</strong></div>
                     </div>
                 </div>
 
@@ -304,7 +316,7 @@
                             <p class="baby-name">${child.name}</p>
                             <p class="baby-meta">Breeding Power: <strong>${childPower}</strong></p>
                             <p class="baby-meta" style="font-size: 0.8rem;">Difference: <strong>±${Math.abs(childPower - avgPower).toFixed(1)}</strong></p>
-                            <span class="badge ${isSpecial ? 'badge-special' : 'badge-calc'}">${isSpecial ? '⭐ Special Case' : '📊 Calculated'}</span>
+                            <span class="badge ${isSpecial ? 'badge-special' : 'badge-calc'}">${isSpecial ? 'Documented recipe' : 'Ordinary prediction (no items or mutation)'}</span>
                         </div>
                     </div>
                 </div>
@@ -367,11 +379,16 @@
 
         async function init() {
             try {
-                const [palsResponse, combosResponse] = await Promise.all([
+                const [palsResponse, combosResponse, ordinaryResponse] = await Promise.all([
                     fetch('pals.json'),
-                    fetch('json/Pals/combis.json')
+                    fetch('json/Pals/combis.json'),
+                    fetch('json/Pals/ordinary-breeding.json')
                 ]);
+                if (![palsResponse, combosResponse, ordinaryResponse].every(r => r.ok)) throw Error('Breeding data is unavailable');
                 allPals = await palsResponse.json();
+                const model = await ordinaryResponse.json();
+                if (!Array.isArray(model.eligible) || !model.eligible.length) throw Error('Missing ordinary breeding model');
+                ordinaryCandidates = model.eligible;
                 const combos = await combosResponse.json();
                 buildSpecialCombosMap(combos);
                 populateSelects();
