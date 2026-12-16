@@ -917,6 +917,28 @@
             }).join('');
         }
 
+        const unverified = '<span style="color:#bbb;">Not verified in this dataset.</span>';
+        function fieldText(v) { return typeof v === "string" || Number.isFinite(v) ? String(v).trim().replace(/[&<>"']/g, c => "&#"+c.charCodeAt(0)+";") : ""; }
+        function listDetails(rows) { return rows.length ? "<ul>" + rows.map(row => "<li>"+row+"</li>").join("") + "</ul>" : ""; }
+        function detailsSection(title, content) { return '<div class="ability-section"><h6>'+title+'</h6>'+(content || unverified)+"</div>"; }
+        function skillDetails(skill) {
+            if(!skill || typeof skill!=="object")return "";
+            const title=fieldText(skill.name)||fieldText(skill.title)||fieldText(skill.id);
+            const stats=[["Level",skill.level],["Power",skill.power],["Cooldown",skill.cooldown],["Range",skill.range],["Element",skill.element]].filter(([,v])=>fieldText(v)).map(([k,v])=>k+": "+fieldText(v));
+            return [title?"<strong>"+title+"</strong>":"",fieldText(skill.description),stats.join(" · ")].filter(Boolean).join(" · ");
+        }
+        function spawnDetails(locations) {
+            return listDetails([["Day",locations?.dayTime],["Night",locations?.nightTime]].filter(([,part])=>Number.isFinite(part?.totalSpawns)&&part.totalSpawns>=0).map(([label,part])=>label+": "+part.totalSpawns.toLocaleString()+" recorded spawn points"));
+        }
+        function dropDetails(drops) {
+            return listDetails((Array.isArray(drops)?drops:[]).flatMap(drop=>{
+                const name=fieldText(drop?.name)||fieldText(drop?.itemId);
+                if(!name)return [];
+                const quantity=Number.isFinite(drop.min)&&Number.isFinite(drop.max)?(drop.min===drop.max?String(drop.min):drop.min+"–"+drop.max):"";
+                const rate=Number.isFinite(drop.rate)?drop.rate+"%":"";
+                return [["<strong>"+name+"</strong>",quantity,rate].filter(Boolean).join(" · ")];
+            }));
+        }
         function showDetails(palId) {
             const pal = allPals.find(p => p.id === palId);
             if (!pal) return;
@@ -948,7 +970,7 @@
                             <div><strong>Rarity:</strong> ${pal.rarity || '—'}</div>
                             <div><strong>Size:</strong> ${pal.size || '—'}</div>
                             <div><strong>Food:</strong> ${foodAmountIcons}</div>
-                            <div><strong>Elements:</strong> ${getElementBadges(pal)}</div>
+                            <div><strong>Elements:</strong> ${Array.isArray(pal.elements) && pal.elements.some(element => typeof element === 'string' && element.trim()) ? getElementBadges(pal) : unverified}</div>
                             <div><strong>Genus:</strong> ${pal.genus || '—'}</div>
                         </div>
                     </div>
@@ -1017,10 +1039,10 @@
                     </div>
 
                     ${pal.description ? `<div class="ability-section"><h6>Description</h6><p style="margin: 0; color: #ddd;">${pal.description}</p></div>` : ''}
-
-                    ${pal.partnerSkill?.description ? `<div class="ability-section"><h6>Partner Skill</h6><p style="margin: 0; color: #ddd;">${pal.partnerSkill.description}</p></div>` : ''}
-
-                    ${Array.isArray(pal.activeSkills) && pal.activeSkills.length > 0 ? `<div class="ability-section"><h6>Active Skills</h6><ul style="margin: 0; padding-left: 18px; color: #ddd;">${pal.activeSkills.slice(0, 6).map(skill => `<li><strong>${skill.name}</strong> — ${skill.description}</li>`).join('')}</ul></div>` : ''}
+                    ${detailsSection('Partner Skill', skillDetails(pal.partnerSkill))}
+                    ${detailsSection('Active Skills', listDetails((Array.isArray(pal.activeSkills) ? pal.activeSkills : []).map(skillDetails).filter(Boolean).slice(0, 6)))}
+                    ${detailsSection('Spawn Data', spawnDetails(pal.spawnLocations))}
+                    ${detailsSection('Drops', dropDetails(pal.drops))}
                 </div>
             `;
         }
