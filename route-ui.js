@@ -8,10 +8,10 @@ const starters={
 const key=s=>s.normalize('NFKC').trim().toLocaleLowerCase('en');
 const words=(n,s)=>n+' '+s+(n===1?'':'s');
 const names=new Map(),palById=new Map(); let pals=[],worker,workerReady,requestId=0,busy=false,initialized=false;
-const readyControls=['preset-a','preset-b','owned-input','add-pal','target-input','find-route'];
+const readyControls=['special-parents','preset-a','preset-b','owned-input','add-pal','target-input','find-route'];
 const say=msg=>{$('notice').textContent=msg};
 const getPal=f=>names.get(key(f.value));
-function drawRoster(){
+function drawRoster(keepPair){
  $('roster').replaceChildren();
  for(const id of [...roster].sort((a,b)=>palById.get(a).name.localeCompare(palById.get(b).name))){
   const p=palById.get(id),li=document.createElement('li'),btn=document.createElement('button'),x=document.createElement('span');
@@ -22,6 +22,7 @@ function drawRoster(){
  $('roster-count').textContent=roster.size+' selected';
  $('clear-pals').disabled=!roster.size;
  $('find-route').disabled=!initialized||busy;
+ refreshParents(false,keepPair);
 }
 let treeMode=true, fitPreference=null;
 function autoFit(){
@@ -85,7 +86,7 @@ function addOwned(){
 }
 $('add-pal').addEventListener('click',addOwned);
 $('owned-input').addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();addOwned()}});
-$('target-input').addEventListener('input',()=>{clearResult();if(!busy)say('')});
+$('target-input').addEventListener('input',()=>{clearResult();if(!busy)say('');refreshParents(true)});
 $('clear-pals').addEventListener('click',()=>{roster.clear();clearResult();drawRoster();say('Starting list cleared.');$('owned-input').focus()});
 for(const [id,list] of Object.entries(starters))$(id).addEventListener('click',()=>{
  const avail=list.map(n=>names.get(key(n))).filter(Boolean);let add=0;
@@ -98,7 +99,7 @@ function ensureWorker(){
  workerReady=(async()=>{
   const [rules,model]=await Promise.all([json('./json/Pals/combis.json'),json('./json/Pals/ordinary-breeding.json')]);
   if(!Array.isArray(rules)||!Array.isArray(model.eligible))throw Error('The breeding tables are unavailable.');
-  worker=new Worker('./route-worker.js');
+  worker=new Worker('./route-worker.js?v=parents-1');
   await new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>fail({message:'The route planner took too long to start.'}),12000);
    const clean=()=>{clearTimeout(timer);worker.removeEventListener('message',init);worker.removeEventListener('error',fail)};
@@ -115,7 +116,7 @@ function ensureWorker(){
  })().catch(e=>{worker?.terminate();worker=null;workerReady=null;throw e});
  return workerReady;
 }
-function plan(ownedIds,targetId){
+function plan(ownedIds,targetId,kind='plan'){
  const req=++requestId;
  return new Promise((resolve,reject)=>{
   const timer=setTimeout(()=>{
@@ -131,16 +132,11 @@ function plan(ownedIds,targetId){
   };
   worker.addEventListener('message',handle);
   worker.addEventListener('error',fail,{once:true});
-  worker.postMessage({kind:'plan',requestId:req,ownedIds,targetId});
+  worker.postMessage({kind,requestId:req,ownedIds,targetId});
  });
 }
-function stepPal(id,gender,disclosure,child=false){
- const pal=palById.get(id),name=pal?.name||id;
- const full=name+(gender?' ('+gender.toLowerCase()+')':'');
- const button=document.createElement('button'),face=document.createElement('span'),fallback=document.createElement('span'),tag=document.createElement('span');
- button.type='button';button.className='step-pal'+(child?' step-pal-child':'');
- button.title=full;button.setAttribute('aria-label',full);
- button.addEventListener('click',()=>{disclosure.hidden=false;disclosure.textContent=full});
+function palFace(pal,name,gender){
+ const face=document.createElement('span'),fallback=document.createElement('span');
  face.className='step-face';fallback.className='step-initials';
  fallback.textContent=Array.from(name).slice(0,2).join('').toUpperCase();
  face.append(fallback);
@@ -155,10 +151,107 @@ function stepPal(id,gender,disclosure,child=false){
   const mark=document.createElement('span');
   mark.className='step-sex';mark.textContent=gender[0];face.append(mark);
  }
+ return face;
+}
+function stepPal(id,gender,disclosure,child=false){
+ const pal=palById.get(id),name=pal?.name||id;
+ const full=name+(gender?' ('+gender.toLowerCase()+')':'');
+ const button=document.createElement('button'),face=palFace(pal,name,gender),tag=document.createElement('span');
+ button.type='button';button.className='step-pal'+(child?' step-pal-child':'');
+ button.title=full;button.setAttribute('aria-label',full);
+ button.addEventListener('click',()=>{disclosure.hidden=false;disclosure.textContent=full});
  tag.className='step-tag';tag.textContent=globalThis.RouteGraph?.shortTag(name)??name;
  button.append(face,tag);
  return button;
 }
+const parentPanel=$('parent-panel'), parentList=$('parent-list'), pageSize=4;
+let parentRevision=0, pairs=[], page=0;
+const specialPair=p=>p.kind==='special'||p.specialA||p.specialB;
+function parentButton(id,gender,special,pair){
+ const pal=palById.get(id),selected=roster.has(id);
+ const btn=document.createElement('button'),label=document.createElement('span'),action=document.createElement('small');
+ btn.type='button';btn.className='parent-choice';
+ const full=pal.name+(gender?' ('+gender.toLowerCase()+')':'');
+ label.textContent=pal.name+(special?' *':'');
+ action.textContent=(gender?gender+' / ':'')+(selected?'Selected':'+ Add');
+ btn.setAttribute('aria-label',(selected?'Selected: ':'Add ')+full+(special?', unique parent':''));
+ btn.disabled=selected;
+ btn.append(palFace(pal,pal.name,gender),label,action);
+ btn.addEventListener('click',()=>{
+  if(busy||roster.has(id))return;
+  roster.add(id);clearResult();drawRoster(pair);say(pal.name+' added.');
+ });
+ return btn;
+}
+function drawPairs(keepPair){
+ const rows=$('special-only').checked?pairs.filter(specialPair):pairs;
+ const pages=Math.ceil(rows.length/pageSize);
+ // Keep the partner visible when a tap reorders the results across pages.
+ const index=keepPair?rows.findIndex(p=>p.parentAId===keepPair.parentAId&&p.parentBId===keepPair.parentBId):-1;
+ if(index>=0)page=Math.floor(index/pageSize);
+ page=Math.min(page,Math.max(0,pages-1));
+ parentList.replaceChildren();
+ for(const p of rows.slice(page*pageSize,(page+1)*pageSize)){
+  const li=document.createElement('li'),meta=document.createElement('small');
+  meta.textContent=(p.kind==='special'?'Special recipe':'Ordinary prediction')+' / '+
+    (p.missing? p.missing+' to add':'Both selected');
+  li.append(meta,parentButton(p.parentAId,p.genderA,p.specialA,p),stepOperator('+'),parentButton(p.parentBId,p.genderB,p.specialB,p));
+  parentList.append(li);
+ }
+ if(index>=0){
+  const partner=parentList.children[index%pageSize].querySelector('button:not(:disabled)');
+  (partner||$('find-route')).focus({preventScroll:true});
+ }
+ $('pair-nav').hidden=pages<=1;
+ $('prev-pairs').disabled=page===0;
+ $('next-pairs').disabled=page+1>=pages;
+ $('pair-page').textContent=pages?(page+1)+' / '+pages:'';
+}
+async function refreshParents(reset=false,keepPair){
+ const revision=++parentRevision;
+ if(parentPanel.hidden||busy)return;
+ const target=getPal($('target-input')),hint=$('parent-hint');
+ if(reset){page=0;$('special-only').checked=false}
+ $('parent-title').textContent=target?'Parents for '+target.name:'Special parents';
+ $('special-filter').hidden=true;
+ pairs=[];drawPairs();
+ if(!target){hint.textContent='Pick a target above to see which parents you can add.';return}
+ if(roster.has(target.id)){hint.textContent='Already selected. Remove '+target.name+' from Starting Pals to plan a route.';return}
+ hint.textContent='Checking direct pairs...';
+ try{
+  await ensureWorker();
+  if(revision!==parentRevision)return;
+  const result=await plan([...roster],target.id,'parents');
+  if(revision!==parentRevision)return;
+  pairs=result.pairs;
+  if(!pairs.length){
+   hint.textContent=result.requiresTarget?'The only known pairs already need '+target.name+'. Get one outside breeding first.':'No verified direct pair. Try another target or check the Pal Database.';
+   return;
+  }
+  const special=pairs.filter(specialPair).length;
+  $('special-filter').hidden=!special||special===pairs.length;
+  if(!special)$('special-only').checked=false;
+  hint.textContent=words(pairs.length,'direct pair')+'. Add only Pals you own. '+
+   (pairs[0].missing===0?'You have a one-generation pair. ':pairs[0].missing===1?'One more parent can make this a single generation. ':'')+
+   (pairs.some(p=>p.specialA||p.specialB)?'* Unique: not in the ordinary egg pool.':'');
+  drawPairs(keepPair);
+ }catch{
+  if(revision===parentRevision)hint.textContent='Could not load pairs. Close and reopen Special parents to retry.';
+ }
+}
+function toggleParents(){
+ parentPanel.hidden=!parentPanel.hidden;
+ $('special-parents').setAttribute('aria-expanded',String(!parentPanel.hidden));
+ refreshParents(true);
+ if(parentPanel.hidden){$('special-parents').focus();return}
+ if(!getPal($('target-input')))$('target-input').focus({preventScroll:true});
+ $('finish').scrollIntoView({block:'start'});
+}
+$('special-parents').addEventListener('click',toggleParents);
+$('hide-parents').addEventListener('click',toggleParents);
+$('special-only').addEventListener('change',()=>{page=0;drawPairs()});
+$('prev-pairs').addEventListener('click',()=>{page--;drawPairs()});
+$('next-pairs').addEventListener('click',()=>{page++;drawPairs()});
 function stepOperator(text){
  const el=document.createElement('span');el.className='step-operator';el.textContent=text;el.setAttribute('aria-hidden','true');return el;
 }
@@ -186,7 +279,7 @@ function show(r,target,selectedOwned){
   li.append(meta,pair,disclosure);$('steps').append(li);
  }
  $('result-note').hidden=false;
- $('result-note').textContent='Generation count assumes compatible parents are available. You may need to hatch extras to get the right sex or a second copy. This route is not a guarantee of minimum eggs.';
+ $('result-note').textContent='Fewest generations from your selected Pals, assuming compatible parents. Extra eggs may be needed for the right sex or a second copy.';
 }
 $('route-form').addEventListener('submit',async ev=>{
  ev.preventDefault();if(busy||!initialized)return;
@@ -194,7 +287,8 @@ $('route-form').addEventListener('submit',async ev=>{
  if(!target){say('Choose a target Pal name from the suggestions.');$('target-input').focus();return}
  if(!roster.size){say('Add at least one Pal you own, or start with a preset.');$('owned-input').focus();return}
  const owned=[...roster];
- clearResult();busy=true;
+ clearResult();busy=true;parentRevision++;
+ $('parent-panel').inert=true;
  for(const id of readyControls)$(id).disabled=true;
  $('clear-pals').disabled=true;
  $('roster').querySelectorAll('button').forEach(b=>b.disabled=true);
@@ -203,6 +297,7 @@ $('route-form').addEventListener('submit',async ev=>{
  try{await ensureWorker();show(await plan(owned,target.id),target,owned.length)}
  catch(e){$('summary').textContent='Couldn’t finish the route. '+e.message+' Try again.'}
  finally{
+  $('parent-panel').inert=false;
   busy=false;for(const id of readyControls)$(id).disabled=false;drawRoster();
   $('output').removeAttribute('aria-busy');
   if (matchMedia('(max-width: 750px)').matches) $('output').scrollIntoView({block:'start'});
