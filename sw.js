@@ -1,11 +1,19 @@
 const PREFIX = 'palworld-companion-';
-const CACHE_NAME = PREFIX + 'steam-27199634-v17';
+const CACHE_NAME = PREFIX + 'steam-27199634-v18';
+// Exact URLs as the pages request them (query strings included).
 const APP_SHELL = [
   './',
   './index.html',
   './breeding.html',
+  './route.html',
   './field-guide.css?v=1',
   './pal-db.css?v=3',
+  './notebook.css?v=nb-1',
+  './route.css?v=nb-1',
+  './route-graph.js?v=parents-1',
+  './route-tree.js?v=nb-1',
+  './route-ui.js?v=nb-1',
+  './route-worker.js?v=parents-1',
   './manifest.json',
   './icon.svg',
   './element.js',

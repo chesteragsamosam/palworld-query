@@ -5,6 +5,7 @@
 @media(min-width:751px){.layout{grid-template-columns:minmax(15rem,.72fr) minmax(0,1.5fr);gap:1.45rem}.work{padding-left:1.35rem}}
 .view-switch{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 .55rem}
 .view-switch button,.tree-actions button{min-height:2.65rem;font-size:.82rem;font-weight:650}
+@media(max-width:420px){.view-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.view-switch button{padding-inline:.3rem}}
 .view-switch [aria-pressed=true]{background:#33413f;border-color:var(--teal);color:#d4e8e3}
 .tree-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.35rem .55rem}
 .tree-bar p,.tree-hint{color:var(--dim);font-size:.8rem;margin:.12rem 0}
@@ -56,6 +57,41 @@
 .pedigree.has-highlight :is(.pedigree-recipe,.pedigree-joint):not(.is-related){opacity:.24}
 .pedigree-recipe.is-related{stroke-width:3.1}
 .pedigree-recipe.is-related .pedigree-halo{stroke-width:6}
+
+/* Family tree preview: solid high-contrast strokes, no halos or overlays. */
+#binary-canvas{background:#10161a;touch-action:pan-x pan-y}
+.btree{display:block;margin:0 auto;max-width:none}
+.tree-canvas.is-fit .btree{max-width:100%;height:auto}
+.btree-line{fill:none;stroke:#f0f6f2;stroke-width:2;stroke-linecap:butt;vector-effect:non-scaling-stroke;shape-rendering:crispEdges}
+.btree-recipe.special .btree-line{stroke:#f6cd7f;stroke-dasharray:6 4}
+.btree-special-label rect{fill:#3b2f17;stroke:#f6cd7f;stroke-width:1.2}
+.btree-special-label text{fill:#ffe7b0;font:800 8px system-ui,sans-serif;letter-spacing:.7px;text-anchor:middle}
+.btree-sex circle{stroke-width:1.6}
+.btree-sex text{font:800 11px system-ui,sans-serif;text-anchor:middle}
+.btree-sex.m circle{fill:#12324a;stroke:#86cdf5}
+.btree-sex.m text{fill:#d7f0ff}
+.btree-sex.f circle{fill:#4a1c38;stroke:#f5a9d0}
+.btree-sex.f text{fill:#ffe0f0}
+.btree-node{cursor:pointer;outline:none}
+.btree-frame{fill:#1e2c2b;stroke:#8fbdae;stroke-width:1.5}
+.btree-node.owned .btree-frame{fill:#1d3238;stroke:#93bac8}
+.btree-node.special .btree-frame{fill:#33291a;stroke:#e1bf80}
+.btree-node.target .btree-frame{fill:#3a3020;stroke:#f6cd7f;stroke-width:2.5}
+.btree-node.ref .btree-frame{fill:#151d20;stroke:#c8d6d0;stroke-dasharray:4 3}
+.btree-name{fill:#f8f4ea;font:700 10.5px system-ui,sans-serif;text-anchor:middle}
+.btree-tag{fill:#cfdcd6;font:800 8px system-ui,sans-serif;letter-spacing:.7px;text-anchor:middle}
+.btree-node.target .btree-tag,.btree-node.special .btree-tag{fill:#f6d89c}
+.btree-node.ref .btree-tag{fill:#fff;text-decoration:underline}
+.btree-avatar-frame{fill:#14201f;stroke:#7fa49a;stroke-width:1}
+.btree-node.target .btree-avatar-frame{stroke:#f6cd7f}
+.btree-avatar-fallback circle{fill:#34504a}
+.btree-avatar-fallback text{fill:#eaf4ef;font:800 10px system-ui,sans-serif;text-anchor:middle}
+.btree-node:focus-visible .btree-frame,.btree-node[aria-pressed=true] .btree-frame{stroke:#fff;stroke-width:3}
+.btree-node.is-flash .btree-frame{stroke:#fff;stroke-width:4}
+.btree-more{cursor:pointer;outline:none}
+.btree-more rect{fill:#26383a;stroke:#9dbdb7;stroke-width:1.5}
+.btree-more text{fill:#eaf4ef;font:800 11px system-ui,sans-serif;text-anchor:middle}
+.btree-more:focus-visible rect,.btree-more:hover rect{stroke:#fff;stroke-width:2.5}
 
 .step-portrait-row{display:flex;align-items:center;gap:.32rem;padding:.23rem 0}
 .step-pal{box-sizing:border-box;width:64px;min-width:44px;min-height:52px;display:grid;justify-items:center;gap:2px;padding:3px 4px;background:#192e26;border:1px solid #3f5850;border-radius:5px}

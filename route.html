@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="light"><meta name="theme-color" content="#f3eee3">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';img-src 'self' https://palworld.wiki.gg;base-uri 'none';form-action 'none'">
 <title>Breeding Route Planner · Palworld Query</title>
-<link rel="stylesheet" href="./route.css?v=parents-1">
+<link rel="stylesheet" href="./route.css?v=nb-1">
 <script src="./route-graph.js?v=parents-1" defer></script>
-<script src="./route-ui.js?v=parents-1" defer></script>
+<script src="./route-tree.js?v=nb-1" defer></script>
+<script src="./route-ui.js?v=nb-1" defer></script>
 <link rel="stylesheet" href="field-guide.css?v=1">
+<link rel="stylesheet" href="notebook.css?v=nb-1">
 </head>
 <body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 03 / ROUTE PLANNING</p><h1>Plan a breeding route</h1><p class="fg-deck">Start with the Pals you own. Find the fewest generations to your target, not the fewest eggs or hours.</p></header><div class="layout">
 <form id="route-form" autocomplete="off">
@@ -51,10 +53,26 @@
 <p id="summary" class="summary" role="status" aria-live="polite">Select your starting Pals and target to see the breeding tree here.</p>
 <div id="result-views" hidden>
   <div class="view-switch" role="group" aria-label="Breeding result views">
-    <button id="view-tree" type="button" aria-controls="tree-view" aria-pressed="true">Breeding tree</button>
+    <button id="view-binary" type="button" aria-controls="binary-view" aria-pressed="true">Family tree</button>
+    <button id="view-tree" type="button" aria-controls="tree-view" aria-pressed="false">Network graph</button>
     <button id="view-steps" type="button" aria-controls="steps-view" aria-pressed="false">Generation steps</button>
   </div>
-  <section id="tree-view" class="tree-view" aria-label="Breeding tree">
+  <section id="binary-view" class="tree-view" aria-label="Breeding family tree (preview)">
+    <div class="tree-bar">
+      <p>Target at the top. Each Pal splits into its two parents below.</p>
+      <div class="tree-actions">
+        <button id="binary-fit" type="button" aria-controls="binary-canvas" aria-pressed="false">Fit width</button>
+        <button id="binary-center" type="button" aria-controls="binary-canvas">Center target</button>
+      </div>
+    </div>
+    <p class="tree-hint">Opens on the target and two tiers of parents. Tap a black +N chip under a Pal to open its parents, or Show all for every tier. Gold dashed lines mark special recipes. M/F badges show the required sex. A dashed REPEAT portrait is a Pal already shown once; tap it to jump to the first copy.</p>
+    <p id="binary-selection" class="tree-selection" role="status" aria-live="polite">Tap a portrait to see its full name.</p>
+    <div class="tree-stage">
+      <button id="binary-levels" class="tree-float" type="button" aria-controls="binary-canvas" hidden>Show all</button>
+      <div id="binary-canvas" class="tree-canvas" tabindex="0" role="region" aria-label="Scrollable breeding family tree"></div>
+    </div>
+  </section>
+  <section id="tree-view" class="tree-view" aria-label="Breeding tree" hidden>
     <div class="tree-bar">
       <p>Start at the top. Follow the lines down to the target.</p>
       <div class="tree-actions">

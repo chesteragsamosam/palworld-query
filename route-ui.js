@@ -24,32 +24,71 @@ function drawRoster(keepPair){
  $('find-route').disabled=!initialized||busy;
  refreshParents(false,keepPair);
 }
-let treeMode=true, fitPreference=null;
-function autoFit(){
- const canvas=$('tree-canvas'),natural=Number(canvas.querySelector('svg')?.getAttribute('width'));
+// Three result views: the family tree preview (default), the older network
+// graph, and the plain Generation steps list. Each tree canvas has its own Fit.
+let viewMode='binary';
+const fitPref={'tree-canvas':null,'binary-canvas':null};
+function autoFit(canvasId,fitId){
+ const canvas=$(canvasId),natural=Number(canvas.querySelector('svg')?.getAttribute('width'));
  if(!(natural>0)||!canvas.clientWidth)return;
  const ratio=canvas.clientWidth/natural;
- const fit=fitPreference??(ratio<1&&ratio>=0.74);
+ const fit=fitPref[canvasId]??(ratio<1&&ratio>=0.74);
  canvas.classList.toggle('is-fit',fit);
- $('tree-fit').setAttribute('aria-pressed',String(fit));
- $('tree-fit').textContent=fit?'Actual size':'Fit width';
- $('tree-fit').hidden=ratio>=1;
+ $(fitId).setAttribute('aria-pressed',String(fit));
+ $(fitId).textContent=fit?'Actual size':'Fit width';
+ $(fitId).hidden=ratio>=1;
 }
-new ResizeObserver(autoFit).observe($('tree-canvas'));
-function switchView(tree){
- treeMode=tree;
- $('view-tree').setAttribute('aria-pressed',String(tree));
- $('view-steps').setAttribute('aria-pressed',String(!tree));
- $('tree-view').hidden=!tree;
- $('steps-view').hidden=tree;
- if(tree)autoFit();
+const fitBoth=()=>{autoFit('tree-canvas','tree-fit');autoFit('binary-canvas','binary-fit')};
+new ResizeObserver(fitBoth).observe($('tree-canvas'));
+new ResizeObserver(fitBoth).observe($('binary-canvas'));
+function centerFamilyRoot(){
+ // Target is the top node: put it mid-width and at the top of the viewport.
+ const canvas=$('binary-canvas'),svg=canvas.querySelector('svg');
+ if(!svg?.btree||!canvas.clientWidth)return;
+ canvas.scrollTo(0,0);svg.btree.centreRoot();canvas.scrollTop=0;
 }
-$('view-tree').addEventListener('click',()=>switchView(true));
-$('view-steps').addEventListener('click',()=>switchView(false));
+function switchView(mode){
+ viewMode=mode;
+ for(const [view,button,panel] of [['binary','view-binary','binary-view'],['graph','view-tree','tree-view'],['steps','view-steps','steps-view']]){
+  $(button).setAttribute('aria-pressed',String(mode===view));
+  $(panel).hidden=mode!==view;
+ }
+ fitBoth();
+ if(mode==='binary')centerFamilyRoot();
+}
+$('view-binary').addEventListener('click',()=>switchView('binary'));
+$('view-tree').addEventListener('click',()=>switchView('graph'));
+$('view-steps').addEventListener('click',()=>switchView('steps'));
 $('tree-fit').addEventListener('click',()=>{
- fitPreference=!$('tree-canvas').classList.contains('is-fit');
- autoFit();
+ fitPref['tree-canvas']=!$('tree-canvas').classList.contains('is-fit');
+ fitBoth();
  $('tree-canvas').scrollTo(0,0);
+});
+$('binary-fit').addEventListener('click',()=>{
+ fitPref['binary-canvas']=!$('binary-canvas').classList.contains('is-fit');
+ fitBoth();
+ centerFamilyRoot();
+});
+$('binary-center').addEventListener('click',centerFamilyRoot);
+// Every screen starts with the target plus two tiers of parents (at most four
+// portraits across) so both immediate parents are visible beside the centred
+// target. A fully expanded first view pushed them off screen on desktop for
+// broad routes such as Helzephyr. The rest opens per node (+N chips) or all
+// at once with the Show all button inside the canvas frame.
+const FAMILY_LEVELS=2;
+function syncLevels(){
+ const svg=$('binary-canvas').querySelector('svg'),b=$('binary-levels');
+ if(!svg?.btree||svg.btree.maxDepth<=FAMILY_LEVELS){b.hidden=true;return}
+ b.hidden=false;
+ const all=svg.btree.allOpen();
+ b.textContent=all?'Show '+FAMILY_LEVELS+' tiers':'Show all';
+ b.setAttribute('aria-expanded',String(all));
+ b.setAttribute('aria-label',all?'Collapse the family tree to the target and '+FAMILY_LEVELS+' tiers of parents':'Show every tier of the family tree');
+}
+$('binary-levels').addEventListener('click',()=>{
+ const svg=$('binary-canvas').querySelector('svg');if(!svg?.btree)return;
+ if(svg.btree.allOpen())svg.btree.collapseTo(FAMILY_LEVELS);else svg.btree.expandAll();
+ syncLevels();fitBoth();centerFamilyRoot();
 });
 $('tree-target').addEventListener('click',()=>{
  const canvas=$('tree-canvas'),target=canvas.querySelector('.pedigree-pal.target');
@@ -61,22 +100,37 @@ $('tree-target').addEventListener('click',()=>{
 function clearResult(){
  if(busy)return;
  $('summary').textContent='Select your starting Pals and target to see the breeding tree here.';
- $('steps').replaceChildren();$('tree-canvas').replaceChildren();$('result-views').hidden=true;
+ $('steps').replaceChildren();$('tree-canvas').replaceChildren();$('binary-canvas').replaceChildren();$('result-views').hidden=true;
  $('result-note').hidden=true;
 }
 function showTree(result,target){
- const canvas=$('tree-canvas');
+ const canvas=$('tree-canvas'),family=$('binary-canvas'),label=id=>palById.get(id)?.name||id;
  try {
-  canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id,
+  canvas.replaceChildren(RouteGraph.render(result.steps,target.id,label,
     description=>{$('tree-selection').textContent=description}));
   $('view-tree').disabled=false;
  } catch {
   canvas.replaceChildren();
   $('view-tree').disabled=true;
  }
+ try {
+  family.replaceChildren(RouteTree.render(result.steps,target.id,label,
+    {onSelect:description=>{$('binary-selection').textContent=description},
+     openDepth:FAMILY_LEVELS}));
+  $('binary-selection').textContent='Tap a portrait to see its full name.';
+  family.querySelector('svg').addEventListener('btree-layout',()=>{syncLevels();fitBoth()});
+  $('view-binary').disabled=false;
+ } catch {
+  family.replaceChildren();
+  $('view-binary').disabled=true;
+ }
  $('result-views').hidden=false;
- switchView(treeMode&&!$('view-tree').disabled);
+ const ok={binary:!$('view-binary').disabled,graph:!$('view-tree').disabled,steps:true};
+ switchView(ok[viewMode]?viewMode:ok.binary?'binary':ok.graph?'graph':'steps');
+ syncLevels();
  canvas.scrollTo(0,0);
+ // Re-centre once layout and auto-fit have settled (fonts, scrollbars).
+ if(viewMode==='binary')requestAnimationFrame(()=>{fitBoth();centerFamilyRoot()});
 }
 function addOwned(){
  const field=$('owned-input'), pal=getPal(field);
