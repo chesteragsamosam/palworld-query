@@ -1,0 +1,6361 @@
+{
+  "schemaVersion": 1,
+  "steamBuildId": "27199634",
+  "sources": {
+    "roster": {
+      "file": "pals.json",
+      "sha256": "1426cb2275060e422fff4805f3eee298667b8485c7be189829eba75cfff1882b"
+    },
+    "definitions": {
+      "file": "DT_PalWildSpawner.json",
+      "sha256": "4bac2dfd1177d5b668677826527636adb1f2cc6dd9861adda7579bd07cb48978"
+    },
+    "placements": {
+      "file": "DT_PalSpawnerPlacement.json",
+      "sha256": "f7a976aebc4a7592b2f700de46237ad47331ff4d09ac51e916f074777c2c590e"
+    }
+  },
+  "scope": {
+    "placementType": "Field",
+    "spawnerType": "Common",
+    "positiveWeightRequired": true,
+    "idMatch": "exact",
+    "poolCounting": "unique SpawnerName per time/weather/level bucket",
+    "dungeon": "not audited",
+    "missing": "No audited ordinary field data; not proof the Pal never spawns."
+  },
+  "counts": {
+    "roster": 288,
+    "withField": 260,
+    "withoutField": 28,
+    "definitionRows": 1691,
+    "placementRows": 8253,
+    "unjoinedPlacements": 71,
+    "unjoinedDistinctPoolNames": 8,
+    "fieldCommonPoolNames": 245,
+    "eligibleDefinitions": 1233,
+    "rejectedLevelSlots": 2,
+    "definitionSlotsOutsideRoster": 3,
+    "fieldBuckets": 754
+  },
+  "encounters": {
+    "Alpaca": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 7,
+          "maxLevel": 9,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 11,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 14,
+          "maxLevel": 17,
+          "poolCount": 4
+        }
+      ]
+    },
+    "AmaterasuWolf": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "AmaterasuWolf_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Anubis": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 68,
+          "maxLevel": 72,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BadCatgirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 3
+        }
+      ]
+    },
+    "Baphomet": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 40,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Baphomet_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 39,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BerryGoat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 14,
+          "maxLevel": 17,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 28,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 23,
+          "maxLevel": 26,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BerryGoat_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 54,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BirdDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 57,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 58,
+          "maxLevel": 59,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BirdDragon_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 40,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 42,
+          "maxLevel": 46,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 23,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 2
+        }
+      ]
+    },
+    "BlackGriffon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlackMetalDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlackPuppy": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 53,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 56,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 57,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 59,
+          "maxLevel": 62,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 62,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 63,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 63,
+          "poolCount": 6
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlackPuppy_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 64,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlueberryFairy": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 54,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlueDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlueDragon_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 60,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BluePlatypus": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 11,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BluePlatypus_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlueSkyDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BlueThunderHorse": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Boar": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 11,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 13,
+          "poolCount": 1
+        }
+      ]
+    },
+    "BrownRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CactusDoll": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 34,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CactusDoll_Dark": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CandleGhost": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 59,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 67,
+          "poolCount": 5
+        }
+      ]
+    },
+    "CaptainPenguin": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 23,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 39,
+          "maxLevel": 44,
+          "poolCount": 2
+        }
+      ]
+    },
+    "Carbunclo": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 13,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CatBat": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 14,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 13,
+          "maxLevel": 15,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CatMage": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 43,
+          "maxLevel": 46,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 5
+        }
+      ]
+    },
+    "CatVampire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 2
+        }
+      ]
+    },
+    "ChickenPal": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 3,
+          "maxLevel": 5,
+          "poolCount": 3
+        }
+      ]
+    },
+    "ClioneTwins": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 4
+        }
+      ]
+    },
+    "CloverFairy": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 3,
+          "maxLevel": 5,
+          "poolCount": 2
+        }
+      ]
+    },
+    "ClownRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 72,
+          "maxLevel": 74,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ColorfulBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 29,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 47,
+          "poolCount": 2
+        }
+      ]
+    },
+    "CowPal": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 11,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 11,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CubeTurtle": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 52,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CubeTurtle_Neutral": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CuteButterfly": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 16,
+          "maxLevel": 18,
+          "poolCount": 2
+        }
+      ]
+    },
+    "CuteFox": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 1
+        }
+      ]
+    },
+    "CuteMole": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 31,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 34,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 2
+        }
+      ]
+    },
+    "DandelionGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 1
+        }
+      ]
+    },
+    "DarkCrow": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 57,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 57,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 14,
+          "maxLevel": 16,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 15,
+          "maxLevel": 18,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 19,
+          "maxLevel": 20,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 26,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 31,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 5
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 3
+        }
+      ]
+    },
+    "DarkFlameFox": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "DarkScorpion": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 39,
+          "maxLevel": 43,
+          "poolCount": 1
+        }
+      ]
+    },
+    "DarkScorpion_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 52,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Deer": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 11,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 11,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 11,
+          "maxLevel": 13,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Deer_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 23,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "DreamDemon": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 7,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 16,
+          "poolCount": 1
+        }
+      ]
+    },
+    "DrillGame": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 39,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Eagle": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 11,
+          "maxLevel": 15,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 16,
+          "maxLevel": 18,
+          "poolCount": 2
+        }
+      ]
+    },
+    "ElecCat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ElecLizard": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 2
+        }
+      ]
+    },
+    "ElecPanda": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 70,
+          "maxLevel": 72,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ElecPomeranian": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 21,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ElecSnail": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ElecSnail_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 74,
+          "maxLevel": 76,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FairyDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 23,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FairyDragon_Water": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FeatherOstrich": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FengyunDeeper": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 50,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FengyunDeeper_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 59,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FireKirin": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FireKirin_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 36,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 5
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 4
+        }
+      ]
+    },
+    "FlameBambi": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlameBuffalo": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 22,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 27,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlowerDinosaur": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlowerDinosaur_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 3
+        }
+      ]
+    },
+    "FlowerDoll": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 30,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 57,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlowerDoll_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlowerRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 24,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FluffyBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 15,
+          "maxLevel": 16,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlyingManta": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 2,
+          "maxLevel": 4,
+          "poolCount": 6
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FlyingManta_Thunder": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 26,
+          "maxLevel": 29,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FoxExorcist": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FoxMage": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 23,
+          "maxLevel": 27,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "FoxMage_Dark": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Ganesha": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 2,
+          "maxLevel": 4,
+          "poolCount": 8
+        }
+      ]
+    },
+    "Garm": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 11,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 11,
+          "maxLevel": 14,
+          "poolCount": 2
+        }
+      ]
+    },
+    "GhostAnglerfish": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 54,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GhostBeast": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 45,
+          "poolCount": 5
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 43,
+          "maxLevel": 47,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 59,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GhostBlackCat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 11,
+          "maxLevel": 12,
+          "poolCount": 5
+        }
+      ]
+    },
+    "GhostDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GhostDragon_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GhostRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GhostRabbit_Grass": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 54,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GoldenHorse": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 64,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Gorilla": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Gorilla_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 39,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassGolem": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 50,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 73,
+          "maxLevel": 75,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassGolem_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassMammoth": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 26,
+          "maxLevel": 29,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 33,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 35,
+          "poolCount": 6
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassMammoth_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassMinotaur": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 26,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassMinotaur_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassPanda": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassPanda_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 70,
+          "maxLevel": 72,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GrassRabbitMan": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 53,
+          "poolCount": 2
+        }
+      ]
+    },
+    "GrimGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 59,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 65,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "GuardianDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        }
+      ]
+    },
+    "HadesBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 64,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 26,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 5
+        }
+      ]
+    },
+    "HadesBird_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "HawkBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 13,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 16,
+          "poolCount": 2
+        }
+      ]
+    },
+    "Hedgehog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 8,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Hedgehog_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 24,
+          "poolCount": 1
+        }
+      ]
+    },
+    "HerculesBeetle": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "HerculesBeetle_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 59,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 64,
+          "poolCount": 1
+        }
+      ]
+    },
+    "HoodGhost": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 2
+        }
+      ]
+    },
+    "Horus": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Horus_Water": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 67,
+          "maxLevel": 69,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceCrocodile": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceDeer": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceFox": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 37,
+          "poolCount": 3
+        }
+      ]
+    },
+    "IceNarwhal": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 60,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceNarwhal_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceSeal": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceSeal_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 60,
+          "poolCount": 1
+        }
+      ]
+    },
+    "IceWitch": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 2
+        }
+      ]
+    },
+    "JellyfishFairy": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 54,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 1
+        }
+      ]
+    },
+    "JellyfishGhost": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 55,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 59,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 63,
+          "poolCount": 2
+        }
+      ]
+    },
+    "KabukiMan": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Kelpie": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 2
+        }
+      ]
+    },
+    "Kelpie_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 22,
+          "poolCount": 1
+        }
+      ]
+    },
+    "KendoFrog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "KendoFrog_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 62,
+          "poolCount": 3
+        }
+      ]
+    },
+    "KingAlpaca": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "KingBahamut": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 50,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "KingSunfish": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        }
+      ]
+    },
+    "KingSunfish_Thunder": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 2
+        }
+      ]
+    },
+    "Kirin": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 24,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Kirin_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Kitsunebi": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 3
+        }
+      ]
+    },
+    "Kitsunebi_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LanternButler": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LavaGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 14,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 20,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 24,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 33,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LazyCatfish": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 24,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 26,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 37,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 2
+        }
+      ]
+    },
+    "LazyCatfish_Gold": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 30,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 27,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 42,
+          "maxLevel": 45,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LazyDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 43,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 62,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 63,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 67,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LazyDragon_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 53,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 65,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 67,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 68,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 69,
+          "maxLevel": 69,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LeafMomonga": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 10,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 15,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 50,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LeafPrincess": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 57,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LilyQueen": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LilyQueen_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LittleBriarRose": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 16,
+          "maxLevel": 18,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LizardMan": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 21,
+          "maxLevel": 23,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 31,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 3
+        }
+      ]
+    },
+    "LizardMan_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 30,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LongCat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 1
+        }
+      ]
+    },
+    "LotusDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Manticore": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Manticore_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 39,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 43,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 43,
+          "maxLevel": 47,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 47,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MimicDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 15,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 14,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 27,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 24,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 26,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 27,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 26,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 29,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 11
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 36,
+          "poolCount": 7
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 37,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 55,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 59,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 59,
+          "poolCount": 7
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 65,
+          "poolCount": 7
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 70,
+          "maxLevel": 72,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 72,
+          "maxLevel": 74,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 74,
+          "maxLevel": 76,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 9
+        }
+      ]
+    },
+    "Monkey": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Monkey_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MonochromeQueen": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MoonChild": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MoonQueen": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MopBaby": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MopKing": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 40,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MummyPal": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 39,
+          "maxLevel": 44,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MushroomDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MushroomDragon_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 2
+        }
+      ]
+    },
+    "MushroomLady": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Mutant": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 29,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "MysteryMask": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 59,
+          "poolCount": 7
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 62,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 64,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 66,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "NaughtyCat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 5
+        }
+      ]
+    },
+    "NegativeKoala": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 7,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 8,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 13,
+          "maxLevel": 14,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 24,
+          "poolCount": 3
+        }
+      ]
+    },
+    "NegativeOctopus": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 62,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "NegativeOctopus_Neutral": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 28,
+          "poolCount": 1
+        }
+      ]
+    },
+    "NightBlueHorse": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 57,
+          "maxLevel": 59,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 64,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        }
+      ]
+    },
+    "NightBlueHorse_Neutral": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 74,
+          "maxLevel": 76,
+          "poolCount": 1
+        }
+      ]
+    },
+    "NightFox": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 7,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 8,
+          "poolCount": 1
+        }
+      ]
+    },
+    "OctopusGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 54,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 62,
+          "poolCount": 1
+        }
+      ]
+    },
+    "OctopusGirl_Neutral": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 3
+        }
+      ]
+    },
+    "OniGhostGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 2
+        }
+      ]
+    },
+    "PandaGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 30,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 67,
+          "maxLevel": 68,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Penguin": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 2,
+          "maxLevel": 4,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 7,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        }
+      ]
+    },
+    "PinkCat": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 6
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 3,
+          "maxLevel": 5,
+          "poolCount": 3
+        }
+      ]
+    },
+    "PinkLizard": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 33,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 37,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 40,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 1
+        }
+      ]
+    },
+    "PinkRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 12,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 24,
+          "poolCount": 1
+        }
+      ]
+    },
+    "PinkRabbit_Grass": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 23,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 24,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 30,
+          "poolCount": 1
+        }
+      ]
+    },
+    "PlantSlime": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 2,
+          "maxLevel": 4,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 6,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 7,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Plesiosaur": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 35,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 50,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "PurpleSpider": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        }
+      ]
+    },
+    "QueenBee": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RaijinDaughter": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 33,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 2
+        }
+      ]
+    },
+    "RaijinDaughter_Water": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 54,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 57,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RedArmorBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RedFlowerBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RobinHood": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RobinHood_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 36,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 3
+        }
+      ]
+    },
+    "RockBeast": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 42,
+          "maxLevel": 46,
+          "poolCount": 1
+        }
+      ]
+    },
+    "RockBeast_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 68,
+          "maxLevel": 69,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Ronin": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 27,
+          "maxLevel": 30,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 32,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 37,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 36,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 40,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 40,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 38,
+          "maxLevel": 42,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 39,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 39,
+          "maxLevel": 43,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 42,
+          "maxLevel": 45,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 49,
+          "maxLevel": 53,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 59,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Ronin_Dark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 50,
+          "maxLevel": 55,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 59,
+          "poolCount": 8
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 63,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 60,
+          "maxLevel": 64,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 63,
+          "maxLevel": 66,
+          "poolCount": 8
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 65,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 47,
+          "maxLevel": 49,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 58,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 59,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SakuraSaurus": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 33,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 36,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 54,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SakuraSaurus_Water": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 51,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SamuraiDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 2,
+          "maxLevel": 4,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ScorpionMan": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ScorpionMan_Electric": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 68,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Sekhmet": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 42,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Serpent": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 12,
+          "maxLevel": 16,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 25,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 28,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 24,
+          "maxLevel": 26,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Serpent_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 35,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 55,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 61,
+          "maxLevel": 63,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SharkKid": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 14,
+          "maxLevel": 17,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 22,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 22,
+          "maxLevel": 26,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SharkKid_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SheepBall": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 6
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 3,
+          "maxLevel": 5,
+          "poolCount": 3
+        }
+      ]
+    },
+    "SifuDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SkyDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 56,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 59,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 70,
+          "maxLevel": 70,
+          "poolCount": 5
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SkyDragon_Grass": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 55,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SleeveRabbit": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SmallArmadillo": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SmallYeti": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SnakeGirl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SnowPeafowl": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 68,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SnowTigerBeastman": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SoldierBee": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 28,
+          "maxLevel": 33,
+          "poolCount": 1
+        }
+      ]
+    },
+    "StuffedShark": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 10,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SumoDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Suzaku": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Suzaku_Water": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 68,
+          "maxLevel": 69,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SweetsSheep": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SweetsSheep_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 60,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SwordCutlassfish": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 66,
+          "poolCount": 1
+        }
+      ]
+    },
+    "SwordCutlassfish_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        }
+      ]
+    },
+    "TentacleTurtle": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 10,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 2
+        }
+      ]
+    },
+    "TentacleTurtle_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 44,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 42,
+          "maxLevel": 45,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThiefBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 74,
+          "maxLevel": 76,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 30,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderBird_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderDog": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 31,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 54,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 56,
+          "maxLevel": 58,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderDog_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 37,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderDragonMan": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 74,
+          "maxLevel": 76,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "ThunderFluffyBird": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        }
+      ]
+    },
+    "TropicalOstrich": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 50,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Umihebi": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Umihebi_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "VenusFlytrap": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "VioletFairy": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 23,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 57,
+          "poolCount": 1
+        }
+      ]
+    },
+    "VolcanicMonster": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 48,
+          "poolCount": 1
+        }
+      ]
+    },
+    "VolcanicMonster_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 53,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 66,
+          "maxLevel": 67,
+          "poolCount": 2
+        }
+      ]
+    },
+    "VolcanoDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 34,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WeaselDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WeaselDragon_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 56,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Werewolf": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 14,
+          "maxLevel": 16,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 15,
+          "maxLevel": 18,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 20,
+          "maxLevel": 26,
+          "poolCount": 3
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 23,
+          "maxLevel": 24,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 25,
+          "maxLevel": 28,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 35,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 37,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 34,
+          "maxLevel": 38,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Werewolf_Ice": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 65,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 40,
+          "maxLevel": 45,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 43,
+          "maxLevel": 47,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 52,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 59,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteDeer": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 54,
+          "maxLevel": 55,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 56,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 58,
+          "maxLevel": 59,
+          "poolCount": 4
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 59,
+          "maxLevel": 59,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 64,
+          "maxLevel": 64,
+          "poolCount": 3
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 65,
+          "poolCount": 8
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 67,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteMoth": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteMoth_Neutral": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 75,
+          "maxLevel": 77,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 76,
+          "maxLevel": 78,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteShieldDragon": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteTiger": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 44,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WhiteTiger_Ground": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 62,
+          "maxLevel": 64,
+          "poolCount": 2
+        }
+      ]
+    },
+    "WindChimes": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 9,
+          "maxLevel": 10,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 20,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 2
+        }
+      ]
+    },
+    "WindChimes_Ice": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 32,
+          "maxLevel": 36,
+          "poolCount": 4
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 35,
+          "maxLevel": 38,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 36,
+          "maxLevel": 39,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 37,
+          "maxLevel": 40,
+          "poolCount": 2
+        }
+      ]
+    },
+    "WingGolem": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 55,
+          "maxLevel": 60,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WingGolem_Fire": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 65,
+          "maxLevel": 68,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 71,
+          "maxLevel": 73,
+          "poolCount": 1
+        }
+      ]
+    },
+    "WizardOwl": {
+      "field": [
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 4,
+          "maxLevel": 7,
+          "poolCount": 2
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 5,
+          "maxLevel": 8,
+          "poolCount": 1
+        },
+        {
+          "time": "Night",
+          "weather": null,
+          "minLevel": 18,
+          "maxLevel": 22,
+          "poolCount": 3
+        }
+      ]
+    },
+    "WoolFox": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 1,
+          "maxLevel": 3,
+          "poolCount": 4
+        }
+      ]
+    },
+    "Yeti": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 45,
+          "maxLevel": 48,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 46,
+          "maxLevel": 49,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 48,
+          "maxLevel": 52,
+          "poolCount": 1
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    },
+    "Yeti_Grass": {
+      "field": [
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 53,
+          "maxLevel": 55,
+          "poolCount": 2
+        },
+        {
+          "time": null,
+          "weather": null,
+          "minLevel": 80,
+          "maxLevel": 80,
+          "poolCount": 1
+        }
+      ]
+    }
+  }
+}

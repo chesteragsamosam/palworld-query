@@ -939,6 +939,32 @@
                 return [["<strong>"+name+"</strong>",quantity,rate].filter(Boolean).join(" · ")];
             }));
         }
+        let encounterLookup;
+        function encountersFor(id, registry) {
+            const record = registry && Object.hasOwn(registry,id) ? registry[id] : null;
+            const rows = (Array.isArray(record?.field) ? record.field : []).flatMap(row => {
+                if (!Number.isSafeInteger(row?.minLevel) || !Number.isSafeInteger(row.maxLevel) || row.minLevel < 1 || row.maxLevel < row.minLevel || !Number.isSafeInteger(row.poolCount) || row.poolCount < 1) return [];
+                const levels = row.minLevel === row.maxLevel ? row.minLevel : row.minLevel + '–' + row.maxLevel;
+                return ['Lv. ' + levels + ' · ' + (fieldText(row.time) || 'No time restriction listed') + ' · ' +
+                    (fieldText(row.weather) || 'No weather restriction listed') + ' · ' + row.poolCount + (row.poolCount === 1 ? ' pool' : ' pools')];
+            });
+            return rows.length ? '<p style="margin:0 0 6px;color:#bbb;">These are configured ordinary overworld pools, not spawn frequency or odds.</p>' + listDetails(rows) : unverified;
+        }
+        function loadEncounterDetails(id, target) {
+            encounterLookup ??= fetch('json/Pals/pal-encounters.json').then(response => {
+                if (!response.ok) throw new Error('Encounter data unavailable');
+                return response.json();
+            }).then(bundle => bundle?.schemaVersion === 1 && bundle.steamBuildId === '27199634' ? bundle.encounters : null).catch(() => null);
+            encounterLookup.then(registry => {
+                if (target?.isConnected) target.innerHTML = encountersFor(id, registry);
+            });
+        }
+        function activeSkillDetails(skills) {
+            const rows = (Array.isArray(skills) ? skills : []).map(skillDetails).filter(Boolean);
+            return listDetails(rows.slice(0, 6)) + (rows.length > 6
+                ? '<details><summary>Show all active skills (' + rows.length + ')</summary>' + listDetails(rows.slice(6)) + '</details>' : '');
+        }
+
         function showDetails(palId) {
             const pal = allPals.find(p => p.id === palId);
             if (!pal) return;
@@ -1040,11 +1066,13 @@
 
                     ${pal.description ? `<div class="ability-section"><h6>Description</h6><p style="margin: 0; color: #ddd;">${pal.description}</p></div>` : ''}
                     ${detailsSection('Partner Skill', skillDetails(pal.partnerSkill))}
-                    ${detailsSection('Active Skills', listDetails((Array.isArray(pal.activeSkills) ? pal.activeSkills : []).map(skillDetails).filter(Boolean).slice(0, 6)))}
-                    ${detailsSection('Spawn Data', spawnDetails(pal.spawnLocations))}
+                    ${detailsSection('Active Skills', activeSkillDetails(pal.activeSkills))}
+                    <div class="ability-section"><h6>Configured overworld encounters</h6><div id="encounterDetail" aria-live="polite">Checking encounter data…</div></div>
+                    ${detailsSection('Recorded spawn points', spawnDetails(pal.spawnLocations))}
                     ${detailsSection('Drops', dropDetails(pal.drops))}
                 </div>
             `;
+            loadEncounterDetails(palId, document.getElementById("encounterDetail"));
         }
 
         function closeDetails() {
