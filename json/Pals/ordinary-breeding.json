@@ -1,0 +1,921 @@
+{
+  "steamBuild": 27199634,
+  "basis": "PalCalc native analysis of Steam 1.0.5.102999; 1.1 tables, ordinary base eggs only",
+  "eligible": [
+    {
+      "id": "BadCatgirl",
+      "rank": 1250,
+      "priority": 125000
+    },
+    {
+      "id": "BlueberryFairy",
+      "rank": 1390,
+      "priority": 139000
+    },
+    {
+      "id": "BrownRabbit",
+      "rank": 1680,
+      "priority": 168000
+    },
+    {
+      "id": "GoldenHorse",
+      "rank": 730,
+      "priority": 73000
+    },
+    {
+      "id": "TentacleTurtle",
+      "rank": 2410,
+      "priority": 241000
+    },
+    {
+      "id": "Anubis",
+      "rank": 480,
+      "priority": 48000
+    },
+    {
+      "id": "Baphomet",
+      "rank": 1470,
+      "priority": 147000
+    },
+    {
+      "id": "Bastet",
+      "rank": 3040,
+      "priority": 304000
+    },
+    {
+      "id": "Boar",
+      "rank": 2880,
+      "priority": 288000
+    },
+    {
+      "id": "Carbunclo",
+      "rank": 3020,
+      "priority": 302000
+    },
+    {
+      "id": "ColorfulBird",
+      "rank": 2730,
+      "priority": 273000
+    },
+    {
+      "id": "Deer",
+      "rank": 2710,
+      "priority": 271000
+    },
+    {
+      "id": "DrillGame",
+      "rank": 1550,
+      "priority": 155000
+    },
+    {
+      "id": "Eagle",
+      "rank": 2570,
+      "priority": 257000
+    },
+    {
+      "id": "Ganesha",
+      "rank": 3070,
+      "priority": 307000
+    },
+    {
+      "id": "Garm",
+      "rank": 2680,
+      "priority": 268000
+    },
+    {
+      "id": "Gorilla",
+      "rank": 2140,
+      "priority": 214000
+    },
+    {
+      "id": "Hedgehog",
+      "rank": 3030,
+      "priority": 303000
+    },
+    {
+      "id": "Kirin",
+      "rank": 2270,
+      "priority": 227000
+    },
+    {
+      "id": "Kitsunebi",
+      "rank": 2990,
+      "priority": 299000
+    },
+    {
+      "id": "LittleBriarRose",
+      "rank": 2690,
+      "priority": 269000
+    },
+    {
+      "id": "Mutant",
+      "rank": 2010,
+      "priority": 201000
+    },
+    {
+      "id": "Penguin",
+      "rank": 2960,
+      "priority": 296000
+    },
+    {
+      "id": "RaijinDaughter",
+      "rank": 2400,
+      "priority": 240000
+    },
+    {
+      "id": "SharkKid",
+      "rank": 2550,
+      "priority": 255000
+    },
+    {
+      "id": "SheepBall",
+      "rank": 3050,
+      "priority": 305000
+    },
+    {
+      "id": "Umihebi",
+      "rank": 590,
+      "priority": 59000
+    },
+    {
+      "id": "Werewolf",
+      "rank": 2110,
+      "priority": 211000
+    },
+    {
+      "id": "WindChimes",
+      "rank": 2780,
+      "priority": 278000
+    },
+    {
+      "id": "Suzaku",
+      "rank": 1200,
+      "priority": 120000
+    },
+    {
+      "id": "FireKirin",
+      "rank": 1980,
+      "priority": 198000
+    },
+    {
+      "id": "FairyDragon",
+      "rank": 2280,
+      "priority": 228000
+    },
+    {
+      "id": "SweetsSheep",
+      "rank": 2820,
+      "priority": 282000
+    },
+    {
+      "id": "WhiteTiger",
+      "rank": 1040,
+      "priority": 104000
+    },
+    {
+      "id": "Alpaca",
+      "rank": 2720,
+      "priority": 272000
+    },
+    {
+      "id": "Serpent",
+      "rank": 2440,
+      "priority": 244000
+    },
+    {
+      "id": "DarkCrow",
+      "rank": 2370,
+      "priority": 237000
+    },
+    {
+      "id": "BlueDragon",
+      "rank": 1830,
+      "priority": 183000
+    },
+    {
+      "id": "PinkCat",
+      "rank": 2760,
+      "priority": 276000
+    },
+    {
+      "id": "NegativeKoala",
+      "rank": 3000,
+      "priority": 300000
+    },
+    {
+      "id": "FengyunDeeper",
+      "rank": 1960,
+      "priority": 196000
+    },
+    {
+      "id": "VolcanicMonster",
+      "rank": 1060,
+      "priority": 106000
+    },
+    {
+      "id": "GhostBeast",
+      "rank": 1710,
+      "priority": 171000
+    },
+    {
+      "id": "RobinHood",
+      "rank": 2260,
+      "priority": 226000
+    },
+    {
+      "id": "LazyDragon",
+      "rank": 1090,
+      "priority": 109000
+    },
+    {
+      "id": "AmaterasuWolf",
+      "rank": 1670,
+      "priority": 167000
+    },
+    {
+      "id": "LizardMan",
+      "rank": 2670,
+      "priority": 267000
+    },
+    {
+      "id": "BluePlatypus",
+      "rank": 2980,
+      "priority": 298000
+    },
+    {
+      "id": "BirdDragon",
+      "rank": 1650,
+      "priority": 165000
+    },
+    {
+      "id": "ChickenPal",
+      "rank": 3080,
+      "priority": 308000
+    },
+    {
+      "id": "FlowerDinosaur",
+      "rank": 2100,
+      "priority": 210000
+    },
+    {
+      "id": "ElecCat",
+      "rank": 3010,
+      "priority": 301000
+    },
+    {
+      "id": "GrassMammoth",
+      "rank": 1340,
+      "priority": 134000
+    },
+    {
+      "id": "CatVampire",
+      "rank": 1570,
+      "priority": 157000
+    },
+    {
+      "id": "SakuraSaurus",
+      "rank": 1380,
+      "priority": 138000
+    },
+    {
+      "id": "KingBahamut",
+      "rank": 410,
+      "priority": 41000
+    },
+    {
+      "id": "BerryGoat",
+      "rank": 2610,
+      "priority": 261000
+    },
+    {
+      "id": "IceDeer",
+      "rank": 1930,
+      "priority": 193000
+    },
+    {
+      "id": "WhiteMoth",
+      "rank": 1810,
+      "priority": 181000
+    },
+    {
+      "id": "CuteFox",
+      "rank": 3060,
+      "priority": 306000
+    },
+    {
+      "id": "FoxMage",
+      "rank": 2080,
+      "priority": 208000
+    },
+    {
+      "id": "PinkLizard",
+      "rank": 2090,
+      "priority": 209000
+    },
+    {
+      "id": "WizardOwl",
+      "rank": 2940,
+      "priority": 294000
+    },
+    {
+      "id": "Kelpie",
+      "rank": 2810,
+      "priority": 281000
+    },
+    {
+      "id": "Kelpie_Fire",
+      "rank": 2470,
+      "priority": 247000
+    },
+    {
+      "id": "NegativeOctopus",
+      "rank": 2770,
+      "priority": 277000
+    },
+    {
+      "id": "CowPal",
+      "rank": 2800,
+      "priority": 280000
+    },
+    {
+      "id": "Yeti",
+      "rank": 830,
+      "priority": 83000
+    },
+    {
+      "id": "Yeti_Grass",
+      "rank": 610,
+      "priority": 61000
+    },
+    {
+      "id": "VioletFairy",
+      "rank": 1480,
+      "priority": 148000
+    },
+    {
+      "id": "HawkBird",
+      "rank": 2560,
+      "priority": 256000
+    },
+    {
+      "id": "FlowerRabbit",
+      "rank": 2660,
+      "priority": 266000
+    },
+    {
+      "id": "QueenBee",
+      "rank": 1790,
+      "priority": 179000
+    },
+    {
+      "id": "SoldierBee",
+      "rank": 2350,
+      "priority": 235000
+    },
+    {
+      "id": "CatBat",
+      "rank": 2340,
+      "priority": 234000
+    },
+    {
+      "id": "GrassPanda",
+      "rank": 2060,
+      "priority": 206000
+    },
+    {
+      "id": "FlameBuffalo",
+      "rank": 2320,
+      "priority": 232000
+    },
+    {
+      "id": "ThunderDog",
+      "rank": 1920,
+      "priority": 192000
+    },
+    {
+      "id": "CuteMole",
+      "rank": 2790,
+      "priority": 279000
+    },
+    {
+      "id": "BlackMetalDragon",
+      "rank": 490,
+      "priority": 49000
+    },
+    {
+      "id": "GrassRabbitMan",
+      "rank": 1160,
+      "priority": 116000
+    },
+    {
+      "id": "IceFox",
+      "rank": 1970,
+      "priority": 197000
+    },
+    {
+      "id": "DreamDemon",
+      "rank": 2910,
+      "priority": 291000
+    },
+    {
+      "id": "Monkey",
+      "rank": 2900,
+      "priority": 290000
+    },
+    {
+      "id": "Manticore",
+      "rank": 1360,
+      "priority": 136000
+    },
+    {
+      "id": "KingAlpaca",
+      "rank": 2220,
+      "priority": 222000
+    },
+    {
+      "id": "PlantSlime",
+      "rank": 2950,
+      "priority": 295000
+    },
+    {
+      "id": "MopBaby",
+      "rank": 2840,
+      "priority": 284000
+    },
+    {
+      "id": "MopKing",
+      "rank": 2150,
+      "priority": 215000
+    },
+    {
+      "id": "CatMage",
+      "rank": 2040,
+      "priority": 204000
+    },
+    {
+      "id": "PinkRabbit",
+      "rank": 2860,
+      "priority": 286000
+    },
+    {
+      "id": "ThunderBird",
+      "rank": 1690,
+      "priority": 169000
+    },
+    {
+      "id": "HerculesBeetle",
+      "rank": 1280,
+      "priority": 128000
+    },
+    {
+      "id": "NightFox",
+      "rank": 2920,
+      "priority": 292000
+    },
+    {
+      "id": "CaptainPenguin",
+      "rank": 2070,
+      "priority": 207000
+    },
+    {
+      "id": "WeaselDragon",
+      "rank": 2330,
+      "priority": 233000
+    },
+    {
+      "id": "SkyDragon",
+      "rank": 1210,
+      "priority": 121000
+    },
+    {
+      "id": "HadesBird",
+      "rank": 1130,
+      "priority": 113000
+    },
+    {
+      "id": "RedArmorBird",
+      "rank": 1050,
+      "priority": 105000
+    },
+    {
+      "id": "Ronin",
+      "rank": 1560,
+      "priority": 156000
+    },
+    {
+      "id": "FlyingManta",
+      "rank": 2740,
+      "priority": 274000
+    },
+    {
+      "id": "FlowerDoll",
+      "rank": 1720,
+      "priority": 172000
+    },
+    {
+      "id": "NaughtyCat",
+      "rank": 2120,
+      "priority": 212000
+    },
+    {
+      "id": "CuteButterfly",
+      "rank": 2620,
+      "priority": 262000
+    },
+    {
+      "id": "DarkScorpion",
+      "rank": 1120,
+      "priority": 112000
+    },
+    {
+      "id": "WoolFox",
+      "rank": 2890,
+      "priority": 289000
+    },
+    {
+      "id": "LazyCatfish",
+      "rank": 2290,
+      "priority": 229000
+    },
+    {
+      "id": "LavaGirl",
+      "rank": 2700,
+      "priority": 270000
+    },
+    {
+      "id": "FlameBambi",
+      "rank": 2870,
+      "priority": 287000
+    },
+    {
+      "id": "KendoFrog",
+      "rank": 2600,
+      "priority": 260000
+    },
+    {
+      "id": "LeafPrincess",
+      "rank": 1990,
+      "priority": 199000
+    },
+    {
+      "id": "MushroomDragon",
+      "rank": 1520,
+      "priority": 152000
+    },
+    {
+      "id": "MushroomDragon_Dark",
+      "rank": 1450,
+      "priority": 145000
+    },
+    {
+      "id": "SmallArmadillo",
+      "rank": 2310,
+      "priority": 231000
+    },
+    {
+      "id": "CandleGhost",
+      "rank": 980,
+      "priority": 98000
+    },
+    {
+      "id": "ScorpionMan",
+      "rank": 1510,
+      "priority": 151000
+    },
+    {
+      "id": "WingGolem",
+      "rank": 260,
+      "priority": 26000
+    },
+    {
+      "id": "GuardianDog",
+      "rank": 2230,
+      "priority": 223000
+    },
+    {
+      "id": "SifuDog",
+      "rank": 1460,
+      "priority": 146000
+    },
+    {
+      "id": "FeatherOstrich",
+      "rank": 2210,
+      "priority": 221000
+    },
+    {
+      "id": "VolcanoDragon",
+      "rank": 750,
+      "priority": 75000
+    },
+    {
+      "id": "GhostRabbit",
+      "rank": 1230,
+      "priority": 123000
+    },
+    {
+      "id": "NightBlueHorse",
+      "rank": 1150,
+      "priority": 115000
+    },
+    {
+      "id": "WhiteShieldDragon",
+      "rank": 560,
+      "priority": 56000
+    },
+    {
+      "id": "BlackPuppy",
+      "rank": 1760,
+      "priority": 176000
+    },
+    {
+      "id": "MysteryMask",
+      "rank": 1140,
+      "priority": 114000
+    },
+    {
+      "id": "HoodGhost",
+      "rank": 1770,
+      "priority": 177000
+    },
+    {
+      "id": "Sekhmet",
+      "rank": 870,
+      "priority": 87000
+    },
+    {
+      "id": "ElecLizard",
+      "rank": 1750,
+      "priority": 175000
+    },
+    {
+      "id": "GrimGirl",
+      "rank": 780,
+      "priority": 78000
+    },
+    {
+      "id": "PurpleSpider",
+      "rank": 1730,
+      "priority": 173000
+    },
+    {
+      "id": "BlueThunderHorse",
+      "rank": 420,
+      "priority": 42000
+    },
+    {
+      "id": "RockBeast",
+      "rank": 1110,
+      "priority": 111000
+    },
+    {
+      "id": "OctopusGirl",
+      "rank": 2530,
+      "priority": 253000
+    },
+    {
+      "id": "IceNarwhal",
+      "rank": 710,
+      "priority": 71000
+    },
+    {
+      "id": "JellyfishFairy",
+      "rank": 2650,
+      "priority": 265000
+    },
+    {
+      "id": "SnakeGirl",
+      "rank": 970,
+      "priority": 97000
+    },
+    {
+      "id": "GhostAnglerfish",
+      "rank": 880,
+      "priority": 88000
+    },
+    {
+      "id": "IceWitch",
+      "rank": 1260,
+      "priority": 126000
+    },
+    {
+      "id": "ClownRabbit",
+      "rank": 520,
+      "priority": 52000
+    },
+    {
+      "id": "LeafMomonga",
+      "rank": 2630,
+      "priority": 263000
+    },
+    {
+      "id": "SmallYeti",
+      "rank": 2390,
+      "priority": 239000
+    },
+    {
+      "id": "IceCrocodile",
+      "rank": 2130,
+      "priority": 213000
+    },
+    {
+      "id": "CactusDoll",
+      "rank": 2420,
+      "priority": 242000
+    },
+    {
+      "id": "MushroomLady",
+      "rank": 760,
+      "priority": 76000
+    },
+    {
+      "id": "StuffedShark",
+      "rank": 2450,
+      "priority": 245000
+    },
+    {
+      "id": "FoxExorcist",
+      "rank": 390,
+      "priority": 39000
+    },
+    {
+      "id": "IceSeal",
+      "rank": 1660,
+      "priority": 166000
+    },
+    {
+      "id": "CloverFairy",
+      "rank": 2970,
+      "priority": 297000
+    },
+    {
+      "id": "ElecPomeranian",
+      "rank": 2360,
+      "priority": 236000
+    },
+    {
+      "id": "GhostBlackCat",
+      "rank": 2250,
+      "priority": 225000
+    },
+    {
+      "id": "ThiefBird",
+      "rank": 530,
+      "priority": 53000
+    },
+    {
+      "id": "OniGhostGirl",
+      "rank": 1540,
+      "priority": 154000
+    },
+    {
+      "id": "Plesiosaur",
+      "rank": 1030,
+      "priority": 103000
+    },
+    {
+      "id": "TropicalOstrich",
+      "rank": 1240,
+      "priority": 124000
+    },
+    {
+      "id": "GrassGolem",
+      "rank": 510,
+      "priority": 51000
+    },
+    {
+      "id": "SnowPeafowl",
+      "rank": 860,
+      "priority": 86000
+    },
+    {
+      "id": "CubeTurtle",
+      "rank": 790,
+      "priority": 79000
+    },
+    {
+      "id": "LongCat",
+      "rank": 1900,
+      "priority": 190000
+    },
+    {
+      "id": "JellyfishGhost",
+      "rank": 2590,
+      "priority": 259000
+    },
+    {
+      "id": "ThunderFluffyBird",
+      "rank": 1400,
+      "priority": 140000
+    },
+    {
+      "id": "MoonChild",
+      "rank": 1180,
+      "priority": 118000
+    },
+    {
+      "id": "SamuraiDog",
+      "rank": 2930,
+      "priority": 293000
+    },
+    {
+      "id": "SwordCutlassfish",
+      "rank": 1420,
+      "priority": 142000
+    },
+    {
+      "id": "MummyPal",
+      "rank": 1170,
+      "priority": 117000
+    },
+    {
+      "id": "KingSunfish",
+      "rank": 1370,
+      "priority": 137000
+    },
+    {
+      "id": "MonochromeQueen",
+      "rank": 280,
+      "priority": 28000
+    },
+    {
+      "id": "ElecSnail",
+      "rank": 1780,
+      "priority": 178000
+    },
+    {
+      "id": "LanternButler",
+      "rank": 890,
+      "priority": 89000
+    },
+    {
+      "id": "SumoDog",
+      "rank": 1190,
+      "priority": 119000
+    },
+    {
+      "id": "VenusFlytrap",
+      "rank": 1700,
+      "priority": 170000
+    },
+    {
+      "id": "FluffyBird",
+      "rank": 2480,
+      "priority": 248000
+    },
+    {
+      "id": "DandelionGirl",
+      "rank": 2000,
+      "priority": 200000
+    },
+    {
+      "id": "ClioneTwins",
+      "rank": 2520,
+      "priority": 252000
+    },
+    {
+      "id": "DarkFlameFox",
+      "rank": 1010,
+      "priority": 101000
+    },
+    {
+      "id": "RedFlowerBird",
+      "rank": 1350,
+      "priority": 135000
+    },
+    {
+      "id": "SleeveRabbit",
+      "rank": 810,
+      "priority": 81000
+    },
+    {
+      "id": "LotusDragon",
+      "rank": 230,
+      "priority": 23000
+    },
+    {
+      "id": "PandaGirl",
+      "rank": 1410,
+      "priority": 141000
+    },
+    {
+      "id": "GrassMinotaur",
+      "rank": 2020,
+      "priority": 202000
+    },
+    {
+      "id": "GhostDragon",
+      "rank": 300,
+      "priority": 30000
+    },
+    {
+      "id": "KabukiMan",
+      "rank": 290,
+      "priority": 29000
+    },
+    {
+      "id": "DomeArmorDragon",
+      "rank": 30,
+      "priority": 3000
+    }
+  ]
+}
