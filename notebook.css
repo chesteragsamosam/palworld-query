@@ -1,0 +1,266 @@
+/* Field Notebook theme, shared by index.html, breeding.html and route.html.
+ * Loaded last so it can repaint the older dark field-guide layers. Only
+ * colours, type, borders and spacing change here; no markup, data or icons. */
+:root{
+ color-scheme:light;
+ --nb-paper:#f3eee3;--nb-paper2:#ebe4d4;--nb-card:#fffdf7;
+ --nb-ink:#2b2a27;--nb-ink2:#4b4841;--nb-ink3:#665f53;
+ --nb-rule:#d9d0bc;--nb-line:#b9ad94;--nb-grid:rgba(120,110,90,.085);
+ --nb-red:#9c3b2e;--nb-red-soft:#e9d3cb;--nb-teal:#2f5c59;--nb-gold:#80621c;
+ --nb-male:#2a5a85;--nb-female:#93355a;
+ --nb-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+ --nb-sans:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+ --nb-mono:ui-monospace,"Cascadia Mono",Consolas,"SFMono-Regular",Menlo,monospace;
+ /* Repaint the shared field-guide variables (and the aliases built on them). */
+ --fg-bg:var(--nb-paper);--fg-panel:var(--nb-card);--fg-text:var(--nb-ink);--fg-muted:var(--nb-ink2);
+ --fg-line:var(--nb-line);--fg-mint:var(--nb-teal);--fg-gold:var(--nb-red);
+}
+body:is(.fg-database,.fg-breeding,.fg-route){
+ background-color:var(--nb-paper);color:var(--nb-ink);font-family:var(--nb-sans);
+ background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);
+ background-size:100% 22px,22px 100%;background-attachment:fixed;-webkit-font-smoothing:antialiased;
+}
+/* Red margin rule, as on a lab notebook page. Purely decorative. */
+body:is(.fg-database,.fg-breeding,.fg-route)::before{content:"";position:fixed;z-index:-1;top:0;bottom:0;left:clamp(5px,2.2vw,30px);width:1px;background:rgba(156,59,46,.38);pointer-events:none}
+body:is(.fg-database,.fg-breeding,.fg-route) ::selection{background:var(--nb-red-soft);color:var(--nb-ink)}
+body:is(.fg-database,.fg-breeding,.fg-route) :where(a,button,input,select,summary,[tabindex]):focus-visible{outline:2.5px solid var(--nb-red);outline-offset:2px}
+
+/* ---------- masthead + navigation ---------- */
+body .fg-top{background:var(--nb-paper);border-bottom:2px solid var(--nb-ink)}
+body .fg-brand{color:var(--nb-red);letter-spacing:.16em}
+body .fg-brand span{color:var(--nb-ink)}
+body .fg-top nav a{color:var(--nb-ink2);font-weight:700;border-bottom-width:3px}
+body .fg-top nav a[aria-current]{color:var(--nb-ink);border-color:var(--nb-red)}
+body .fg-hero{border-bottom:2px solid var(--nb-ink)}
+body .fg-hero::after{opacity:.55;background:repeating-radial-gradient(ellipse at 100% 62%,transparent 0 13px,var(--nb-rule) 14px 15px,transparent 16px 23px)}
+body .fg-kicker{color:var(--nb-red);font-family:var(--nb-mono);letter-spacing:.18em;text-transform:uppercase}
+body .fg-kicker span{color:var(--nb-ink3)}
+body .fg-hero h1{font-family:var(--nb-serif);font-weight:600;letter-spacing:-.015em;color:var(--nb-ink)}
+body .fg-deck{color:var(--nb-ink2)}
+
+/* ---------- shared controls ---------- */
+body:is(.fg-database,.fg-breeding,.fg-route) :is(input,select){background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink2);border-radius:2px}
+body:is(.fg-database,.fg-breeding,.fg-route) :is(input,select):focus{border-color:var(--nb-ink);outline:2.5px solid var(--nb-red);outline-offset:1px;box-shadow:none;background:var(--nb-card)}
+body:is(.fg-database,.fg-breeding,.fg-route) input::placeholder{color:#7a7366;opacity:1}
+body:is(.fg-database,.fg-breeding,.fg-route) select option{background:var(--nb-card);color:var(--nb-ink)}
+body:is(.fg-database,.fg-breeding,.fg-route) button{color:var(--nb-ink)}
+body:is(.fg-database,.fg-breeding,.fg-route) button:disabled{opacity:.5}
+body:is(.fg-database,.fg-breeding,.fg-route) details summary{color:var(--nb-teal);font-weight:650}
+body:is(.fg-database,.fg-breeding,.fg-route) footer{color:var(--nb-ink3);border-top:2px solid var(--nb-ink)}
+body:is(.fg-database,.fg-breeding,.fg-route) footer strong{color:var(--nb-ink)}
+
+/* ================= Pal Database ================= */
+body.fg-database .controls-section{border-bottom:1.5px solid var(--nb-ink)}
+body.fg-database .search-box input{background:var(--nb-card);border:0;border-bottom:2px solid var(--nb-ink);border-radius:0;font-family:var(--nb-serif);font-size:17px;color:var(--nb-ink)}
+body.fg-database .fg-search-icon{color:var(--nb-red)}
+body.fg-database .filter-group select,body.fg-database .checkbox-group{background:var(--nb-card);border:1.5px solid var(--nb-ink2);border-radius:2px;color:var(--nb-ink)}
+body.fg-database .checkbox-group{background:rgba(255,253,247,.6);border-color:var(--nb-line)}
+body.fg-database .checkbox-chip{border:1px solid var(--nb-line);border-radius:3px;background:var(--nb-card)}
+body.fg-database .checkbox-chip:has(input:checked){background:var(--nb-paper2);border-color:var(--nb-ink);box-shadow:inset 0 -3px 0 var(--nb-red)}
+body.fg-database .checkbox-chip:has(input:focus-visible){outline:2.5px solid var(--nb-red)}
+body.fg-database .clear-filters-btn{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink);border-radius:2px;font-weight:700}
+body.fg-database .clear-filters-btn:hover{background:var(--nb-ink);color:var(--nb-paper);box-shadow:none}
+body.fg-database .stats-info,body.fg-database #resultsCount{color:var(--nb-ink2);font-family:var(--nb-mono);letter-spacing:.06em}
+body.fg-database .loading{color:var(--nb-ink2)}
+body.fg-database .no-results{color:var(--nb-ink2);font-family:var(--nb-serif);font-style:italic}
+body.fg-database .gi-credit{color:var(--nb-ink3)}
+/* Element glyph fallbacks: darker inks that read on paper. */
+body.fg-database .ge-neutral{color:#5f5a50}body.fg-database .ge-fire{color:#b23a2a}body.fg-database .ge-water{color:#2c5fa8}
+body.fg-database .ge-grass{color:#2e7337}body.fg-database .ge-electric{color:#8c6d00}body.fg-database .ge-ice{color:#1c7484}
+body.fg-database .ge-ground{color:#82522a}body.fg-database .ge-dark{color:#57458a}body.fg-database .ge-dragon{color:#9a336f}
+body.fg-database .ge-unknown{color:var(--nb-ink3)}
+/* Cards: index-card stock with ink edges. */
+body.fg-database .pal-card{background:var(--nb-card);border:1px solid var(--nb-line);border-radius:2px;box-shadow:0 1px 0 rgba(43,42,39,.08)}
+body.fg-database .pal-card:hover,body.fg-database .pal-card:focus-visible{border-color:var(--nb-ink);box-shadow:inset 0 -3px 0 var(--nb-red)}
+body.fg-database .pal-card.rarity-rare{box-shadow:inset 0 3px 0 var(--nb-teal)}
+body.fg-database .pal-card.rarity-epic{box-shadow:inset 0 3px 0 #5d4b86}
+body.fg-database .pal-card.rarity-legendary{box-shadow:inset 0 3px 0 var(--nb-gold)}
+body.fg-database .pal-image{background:radial-gradient(ellipse at 50% 72%,#e3dac6,var(--nb-paper2) 72%);border-bottom:1px solid var(--nb-rule)}
+body.fg-database .pal-image .els{background:rgba(255,253,247,.88);border:1px solid var(--nb-line)}
+body.fg-database .pal-name{font-family:var(--nb-serif);font-weight:600;font-size:.92rem;color:var(--nb-ink)}
+body.fg-database .pal-name small{color:var(--nb-red);font-family:var(--nb-mono);font-size:.66rem;font-weight:600}
+body.fg-database .wk{color:var(--nb-ink2)}
+body.fg-database .wk b,body.fg-database .pal-stats strong{color:var(--nb-ink)}
+body.fg-database .food i{background:var(--nb-rule)}
+body.fg-database .food i.on{background:var(--nb-red)}
+body.fg-database .pal-stats{color:var(--nb-ink2);border-top:1px dashed var(--nb-line);margin-top:4px}
+body.fg-database .pal-stats .g{color:var(--nb-red)}
+/* Detail panel ("Field notes"). Inline colours from the template are repainted. */
+body.fg-database .detail-panel{background:var(--nb-card);border:1.5px solid var(--nb-ink);border-radius:0;box-shadow:none}
+body.fg-database .detail-panel-header{border-bottom:2px solid var(--nb-ink);padding-bottom:6px}
+body.fg-database .detail-panel-header h3{font-family:var(--nb-serif);font-weight:600;color:var(--nb-ink)}
+body.fg-database .detail-close-btn{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink);width:36px;height:36px;font-size:1.2rem;line-height:1}
+body.fg-database .detail-close-btn:hover{background:var(--nb-ink);color:var(--nb-paper)}
+body.fg-database .detail-empty{color:var(--nb-ink2);font-family:var(--nb-serif);font-style:italic}
+body.fg-database .detail-content [style*="background"]{background:var(--nb-paper2)!important;border-radius:0!important}
+body.fg-database .detail-content [style*="color"]{color:var(--nb-ink2)!important}
+body.fg-database .detail-content h4,body.fg-database .detail-content h4[style]{color:var(--nb-ink)!important;font-family:var(--nb-serif);font-weight:600;font-size:1.55rem;line-height:1.1}
+body.fg-database .detail-content h6,body.fg-database .detail-content h6[style]{color:var(--nb-red)!important;font:700 .68rem/1.2 var(--nb-mono);letter-spacing:.16em;text-transform:uppercase;margin:0 0 8px}
+body.fg-database .detail-content strong{color:var(--nb-ink)}
+body.fg-database .detail-panel .ability-section{background:transparent;border-top:1px dashed var(--nb-ink3);border-radius:0;padding:10px 2px 4px;margin-top:6px;color:var(--nb-ink)}
+body.fg-database .detail-panel .stat-item{background:var(--nb-paper);border-left:3px solid var(--nb-red);border-radius:0}
+body.fg-database .stat-label{color:var(--nb-ink2)}
+body.fg-database .stat-value{color:var(--nb-ink);font-family:var(--nb-serif)}
+body.fg-database .special-portrait-case{border-bottom:1px solid var(--nb-rule)}
+body.fg-database .special-portrait-pal{color:var(--nb-ink)}
+body.fg-database .special-portrait-pal small{color:var(--nb-red);font-weight:700}
+body.fg-database .special-portrait-badge{border:1.5px solid var(--nb-ink);background:var(--nb-paper2);color:var(--nb-ink)}
+
+/* ================= Breeding ================= */
+body.fg-breeding .mode-tabs{border:1.5px solid var(--nb-ink);gap:0;margin-top:4px;background:var(--nb-card)}
+body.fg-breeding .mode-tabs button{flex:1;text-align:center;padding:11px 6px;border:0;color:var(--nb-ink2);font-weight:700;min-height:44px}
+body.fg-breeding .mode-tabs button+button{border-left:1.5px solid var(--nb-ink)}
+body.fg-breeding .mode-tabs button span{color:var(--nb-red)}
+body.fg-breeding .mode-tabs [aria-selected=true]{background:var(--nb-ink);color:var(--nb-paper)}
+body.fg-breeding .mode-tabs [aria-selected=true] span{color:#f0c9bf}
+body.fg-breeding .results{border-left:1px solid var(--nb-line)}
+body.fg-breeding .result-header{background:var(--nb-paper);border-bottom:2px solid var(--nb-ink)}
+body.fg-breeding .eyebrow{color:var(--nb-red);letter-spacing:.18em}
+body.fg-breeding :is(.controls h2,.result-header h2){font-family:var(--nb-serif);font-weight:600;color:var(--nb-ink)}
+body.fg-breeding .controls h2{border-bottom:1px solid var(--nb-rule);padding-bottom:4px}
+body.fg-breeding label{color:var(--nb-ink2);font-weight:650}
+body.fg-breeding :is(.fine,.info-box,.no-result,.page-title p){color:var(--nb-ink2)}
+body.fg-breeding .no-result{font-family:var(--nb-serif);font-style:italic}
+body.fg-breeding .info-box strong{color:var(--nb-ink)}
+body.fg-breeding .calc-button{background:var(--nb-ink);color:var(--nb-paper);border:1.5px solid var(--nb-ink);border-radius:2px;width:100%}
+body.fg-breeding .more-pairs{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink);border-radius:2px}
+body.fg-breeding button:hover{filter:none}
+body.fg-breeding .calc-button:hover{background:#000}
+body.fg-breeding .more-pairs:hover{background:var(--nb-paper2)}
+body.fg-breeding .pair-output h4{font-family:var(--nb-serif);font-size:1.08rem;font-weight:600;color:var(--nb-ink);border-bottom:1px solid var(--nb-rule);padding-bottom:3px}
+body.fg-breeding .pair-output h4 span{color:var(--nb-red);font:700 .72rem var(--nb-mono)}
+body.fg-breeding .pair-output p{color:var(--nb-ink2)}
+body.fg-breeding .combo-item{border-bottom:1px solid var(--nb-rule)}
+body.fg-breeding .combo-item:nth-child(odd){background:rgba(255,253,247,.75)}
+body.fg-breeding .mini-pal{color:var(--nb-ink)}
+body.fg-breeding .mini-pal:hover,body.fg-breeding .mini-pal:focus-visible{border-color:var(--nb-ink);background:var(--nb-card)}
+body.fg-breeding .mini-face{border:1.5px solid var(--nb-ink);background:var(--nb-paper2);color:var(--nb-ink)}
+body.fg-breeding .mini-sex{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink);font-weight:800;width:15px;height:15px;line-height:12px}
+body.fg-breeding .mini-operator{color:var(--nb-ink2)}
+body.fg-breeding .mini-status,body.fg-breeding .pair-output .mini-status{color:var(--nb-ink);border-left:2px solid var(--nb-red);background:rgba(255,253,247,.6)}
+body.fg-breeding .mini-ranks{color:var(--nb-ink2)}
+body.fg-breeding .mini-ranks summary{color:var(--nb-teal)}
+body.fg-breeding .badge{color:var(--nb-ink);font:700 .7rem var(--nb-mono);letter-spacing:.12em;text-transform:uppercase;display:inline-block;border:1px solid var(--nb-ink2);padding:3px 7px;margin:.4rem 0}
+body.fg-breeding .badge-special{color:var(--nb-gold);border-color:var(--nb-gold)}
+body.fg-breeding .related h3{font-family:var(--nb-serif);font-weight:600;font-size:1.05rem;margin-top:10px}
+body.fg-breeding footer{border-top:2px solid var(--nb-ink)}
+
+/* ================= Route Planner ================= */
+body.fg-route{color:var(--nb-ink)}
+body.fg-route .layout .work{border-left:1px solid var(--nb-line)}
+body.fg-route .target{border-top:1px solid var(--nb-line)}
+body.fg-route .section h2{font-family:var(--nb-serif);font-weight:600;color:var(--nb-ink)}
+body.fg-route .number{color:var(--nb-red);font:700 .74rem var(--nb-mono);letter-spacing:.1em}
+body.fg-route :is(.dim,.notice,legend,label,.roster-line){color:var(--nb-ink2)}
+body.fg-route legend,body.fg-route label{color:var(--nb-ink)}
+body.fg-route .summary{font-family:var(--nb-serif);font-size:1.08rem;color:var(--nb-ink)}
+body.fg-route button{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink2);border-radius:2px;font-weight:650}
+body.fg-route button:hover:not(:disabled){border-color:var(--nb-ink);background:var(--nb-paper2)}
+body.fg-route .primary,body.fg-route .primary:hover:not(:disabled){background:var(--nb-ink);color:var(--nb-paper);border-color:var(--nb-ink)}
+body.fg-route .text-button,body.fg-route .text-button:hover:not(:disabled){background:none;border:0;color:var(--nb-teal);text-decoration:underline;text-underline-offset:3px}
+body.fg-route .chips button span{color:var(--nb-red)}
+body.fg-route #special-parents{color:var(--nb-red);border-color:var(--nb-red)}
+body.fg-route #special-parents[aria-expanded=true]{background:var(--nb-red-soft)}
+body.fg-route #parent-panel{border-block:1.5px solid var(--nb-ink)}
+body.fg-route #parent-title{color:var(--nb-ink);font-family:var(--nb-serif);font-weight:600}
+body.fg-route #special-only{accent-color:var(--nb-red)}
+body.fg-route #parent-list li>small{color:var(--nb-teal);font-weight:650}
+body.fg-route .parent-choice{background:var(--nb-card);border-color:var(--nb-line)}
+body.fg-route .parent-choice small{color:var(--nb-red)}
+body.fg-route .parent-choice:disabled{opacity:1;background:#e7efe9;border-color:var(--nb-teal)}
+body.fg-route .parent-choice:disabled small{color:var(--nb-teal)}
+/* Result view switch: segmented, high contrast. */
+body.fg-route .view-switch{gap:0;border:1.5px solid var(--nb-ink);background:var(--nb-card)}
+body.fg-route .view-switch button{flex:1;border:0;border-radius:0;background:transparent;color:var(--nb-ink2);font-weight:700}
+body.fg-route .view-switch button+button{border-left:1.5px solid var(--nb-ink)}
+body.fg-route .view-switch [aria-pressed=true],body.fg-route .view-switch [aria-pressed=true]:hover:not(:disabled){background:var(--nb-ink);color:var(--nb-paper)}
+body.fg-route .tree-bar p,body.fg-route .tree-hint{color:var(--nb-ink2)}
+body.fg-route .tree-actions button{background:var(--nb-card)}
+body.fg-route .tree-actions [aria-pressed=true]{border-color:var(--nb-ink);color:var(--nb-ink);background:var(--nb-paper2)}
+body.fg-route .tree-selection{color:var(--nb-ink);border-left:2px solid var(--nb-red);background:rgba(255,253,247,.6)}
+body.fg-route .tree-canvas,body.fg-route #binary-canvas{background-color:var(--nb-card);background-image:linear-gradient(var(--nb-grid) 1px,transparent 1px),linear-gradient(90deg,var(--nb-grid) 1px,transparent 1px);background-size:100% 22px,22px 100%;border:1.5px solid var(--nb-ink);border-radius:0;scrollbar-color:#8a8273 var(--nb-paper2)}
+/* Family tree stage: the Show all control floats inside the canvas frame. */
+body.fg-route .tree-stage{position:relative}
+body.fg-route .tree-stage .tree-float{position:absolute;z-index:2;top:8px;right:8px;min-height:40px;padding:.3rem .7rem;background:var(--nb-ink);color:var(--nb-paper);border:1.5px solid var(--nb-ink);font-size:.82rem;font-weight:700;box-shadow:0 2px 0 rgba(43,42,39,.18)}
+body.fg-route .tree-stage .tree-float:hover:not(:disabled){background:#000;color:var(--nb-paper)}
+body.fg-route .tree-stage #binary-canvas{padding-top:4px}
+
+/* Family tree (route-tree.js) on paper: ink stems, gold dashes for special. */
+body.fg-route .btree-line{stroke:var(--nb-ink);stroke-width:2.5;stroke-linecap:square}
+body.fg-route .btree-recipe.special .btree-line{stroke:var(--nb-gold);stroke-dasharray:7 4}
+body.fg-route .btree-special-label rect{fill:#f6ecd4;stroke:var(--nb-gold);stroke-width:1.2}
+body.fg-route .btree-special-label text{fill:#5a4210;font:800 8px var(--nb-mono);letter-spacing:.8px}
+body.fg-route .btree-sex circle{stroke-width:1.8}
+body.fg-route .btree-sex text{font:800 11px var(--nb-sans)}
+body.fg-route .btree-sex.m circle{fill:#e4edf6;stroke:var(--nb-male)}
+body.fg-route .btree-sex.m text{fill:#1d4266}
+body.fg-route .btree-sex.f circle{fill:#f7e3eb;stroke:var(--nb-female)}
+body.fg-route .btree-sex.f text{fill:#6f2142}
+body.fg-route .btree-frame{fill:var(--nb-card);stroke:var(--nb-ink2);stroke-width:1.5}
+body.fg-route .btree-node.owned .btree-frame{fill:#eef2ec;stroke:var(--nb-teal)}
+body.fg-route .btree-node.special .btree-frame{fill:#f8efdc;stroke:var(--nb-gold)}
+body.fg-route .btree-node.target .btree-frame{fill:#f8e9e3;stroke:var(--nb-red);stroke-width:2.5}
+body.fg-route .btree-node.ref .btree-frame{fill:var(--nb-paper2);stroke:var(--nb-ink3);stroke-dasharray:4 3}
+body.fg-route .btree-name{fill:var(--nb-ink);font:700 10.5px var(--nb-sans)}
+body.fg-route .btree-tag{fill:var(--nb-ink3);font:800 8px var(--nb-mono);letter-spacing:.7px}
+body.fg-route .btree-node.target .btree-tag{fill:var(--nb-red)}
+body.fg-route .btree-node.special .btree-tag{fill:var(--nb-gold)}
+body.fg-route .btree-node.ref .btree-tag{fill:var(--nb-ink)}
+body.fg-route .btree-avatar-frame{fill:var(--nb-paper2);stroke:var(--nb-ink3);stroke-width:1}
+body.fg-route .btree-node.target .btree-avatar-frame{stroke:var(--nb-red);stroke-width:1.5}
+body.fg-route .btree-avatar-fallback circle{fill:#ddd3bd}
+body.fg-route .btree-avatar-fallback text{fill:var(--nb-ink);font:800 10px var(--nb-sans)}
+body.fg-route .btree-node:hover .btree-frame{stroke:var(--nb-ink)}
+body.fg-route .btree-node:focus-visible .btree-frame,body.fg-route .btree-node[aria-pressed=true] .btree-frame{stroke:var(--nb-red);stroke-width:3}
+body.fg-route .btree-node.is-flash .btree-frame{stroke:var(--nb-red);stroke-width:4}
+body.fg-route .btree-more rect{fill:var(--nb-ink);stroke:var(--nb-ink);stroke-width:1.5}
+body.fg-route .btree-more text{fill:var(--nb-paper);font:800 11px var(--nb-sans)}
+body.fg-route .btree-more:focus-visible rect,body.fg-route .btree-more:hover rect{fill:#000;stroke:var(--nb-red);stroke-width:2.5}
+
+/* Network graph (route-graph.js, secondary view) on paper. */
+body.fg-route .pedigree-row{stroke:var(--nb-rule)}
+body.fg-route .pedigree-row-label{fill:var(--nb-ink3)}
+body.fg-route .pedigree-recipe,body.fg-route .pedigree-recipe.is-related{stroke:var(--nb-ink2)}
+body.fg-route .pedigree-recipe.special{stroke:var(--nb-gold)}
+body.fg-route .pedigree-recipe .pedigree-halo{stroke:var(--nb-card)}
+body.fg-route .pedigree-junction,body.fg-route .pedigree-arrow{fill:var(--nb-ink2);stroke:var(--nb-card)}
+body.fg-route .pedigree-junction.special,body.fg-route .pedigree-arrow.special{fill:var(--nb-gold)}
+body.fg-route .pedigree-plus{stroke:var(--nb-card)}
+body.fg-route .pedigree-sex{fill:var(--nb-ink);stroke:var(--nb-card)}
+body.fg-route .pedigree-pal rect{fill:var(--nb-card);stroke:var(--nb-ink2)}
+body.fg-route .pedigree-pal.owned rect{fill:#eef2ec;stroke:var(--nb-teal)}
+body.fg-route .pedigree-pal.special rect{fill:#f8efdc;stroke:var(--nb-gold)}
+body.fg-route .pedigree-pal.target rect{fill:#f8e9e3;stroke:var(--nb-red);stroke-width:2}
+body.fg-route .pedigree-name{fill:var(--nb-ink)}
+body.fg-route .pedigree-kind{fill:var(--nb-ink3)}
+body.fg-route .pedigree-pal.target .pedigree-kind{fill:var(--nb-red)}
+body.fg-route .pedigree-pal.special .pedigree-kind{fill:var(--nb-gold)}
+body.fg-route .pedigree-avatar-frame{fill:var(--nb-paper2);stroke:var(--nb-ink3)}
+body.fg-route .pedigree-pal.target .pedigree-avatar-frame{stroke:var(--nb-red)}
+body.fg-route .pedigree-avatar-fallback circle{fill:#ddd3bd}
+body.fg-route .pedigree-avatar-fallback text{fill:var(--nb-ink)}
+body.fg-route .pedigree-pal:focus-visible .pedigree-node-frame,body.fg-route .pedigree-pal[aria-pressed=true] .pedigree-node-frame{stroke:var(--nb-red);stroke-width:2.5}
+
+/* Generation steps */
+body.fg-route .steps li{border-bottom:1px solid var(--nb-rule)}
+body.fg-route .step-meta{color:var(--nb-red);font-family:var(--nb-mono);letter-spacing:.12em}
+body.fg-route .step-pal{background:var(--nb-card);border:1px solid var(--nb-line);border-radius:2px;color:var(--nb-ink)}
+body.fg-route .step-pal:hover:not(:disabled){border-color:var(--nb-ink)}
+body.fg-route .step-pal-child{border:1.5px solid var(--nb-red)}
+body.fg-route .step-face{border:1.5px solid var(--nb-ink);background:var(--nb-paper2);color:var(--nb-ink)}
+body.fg-route .step-sex{background:var(--nb-card);color:var(--nb-ink);border:1.5px solid var(--nb-ink);font-weight:800;width:15px;height:15px;line-height:12px}
+body.fg-route .step-tag{color:var(--nb-ink)}
+body.fg-route .step-operator{color:var(--nb-ink2)}
+body.fg-route .steps li .step-disclosure{color:var(--nb-ink);border-left:2px solid var(--nb-red)}
+body.fg-route .result-note{color:var(--nb-ink2)}
+
+@media(max-width:750px){
+ body.fg-route .layout .work{border-left:0;border-top:2px solid var(--nb-ink)}
+}
+@media(max-width:680px){
+ body.fg-breeding .results{border-left:0;border-top:2px solid var(--nb-ink)}
+ body.fg-breeding .mode-tabs button{font-size:.86rem;padding-inline:4px}
+}
+@media(max-width:740px){
+ body.fg-database .pal-name{font-size:.86rem}
+}
