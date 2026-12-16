@@ -15,8 +15,8 @@ function drawRoster(keepPair){
  $('roster').replaceChildren();
  for(const id of [...roster].sort((a,b)=>palById.get(a).name.localeCompare(palById.get(b).name))){
   const p=palById.get(id),li=document.createElement('li'),btn=document.createElement('button'),x=document.createElement('span');
-  btn.type='button';btn.textContent=p.name;btn.setAttribute('aria-label','Remove '+p.name);
-  x.textContent='×';x.setAttribute('aria-hidden','true');btn.append(x);
+  btn.type='button';btn.setAttribute('aria-label','Remove '+p.name);
+  x.textContent='×';x.setAttribute('aria-hidden','true');btn.append(palFace(p,p.name),p.name,x);
   btn.addEventListener('click',()=>{roster.delete(id);clearResult();drawRoster();$('owned-input').focus()});li.append(btn);$('roster').append(li);
  }
  $('roster-count').textContent=roster.size+' selected';
@@ -153,7 +153,7 @@ function ensureWorker(){
  workerReady=(async()=>{
   const [rules,model]=await Promise.all([json('./json/Pals/combis.json'),json('./json/Pals/ordinary-breeding.json')]);
   if(!Array.isArray(rules)||!Array.isArray(model.eligible))throw Error('The breeding tables are unavailable.');
-  worker=new Worker('./route-worker.js?v=parents-1');
+  worker=new Worker('./route-worker.js?v=parents-1'); // worker unchanged: keep its precached URL
   await new Promise((resolve,reject)=>{
    const timer=setTimeout(()=>fail({message:'The route planner took too long to start.'}),12000);
    const clean=()=>{clearTimeout(timer);worker.removeEventListener('message',init);worker.removeEventListener('error',fail)};
@@ -202,8 +202,9 @@ function palFace(pal,name,gender){
   image.src=url;face.append(image);
  }
  if(gender){
-  const mark=document.createElement('span');
-  mark.className='step-sex';mark.textContent=gender[0];face.append(mark);
+  const mark=document.createElement('span'),male=/^m/i.test(gender);
+  mark.className='sex-mark '+(male?'m':'f');mark.setAttribute('aria-hidden','true');
+  mark.textContent=(male?'♂':'♀')+'︎';face.append(mark);
  }
  return face;
 }
@@ -324,6 +325,7 @@ function show(r,target,selectedOwned){
  const format=(id,g)=>{const p=palById.get(id)?.name||id;return g?p+' ('+g.toLowerCase()+')':p};
  for(const step of r.steps){
   const li=document.createElement('li'),meta=document.createElement('p'),pair=document.createElement('div'),disclosure=document.createElement('p');
+  if(step.kind==='special')li.className='special';
   meta.className='step-meta';meta.textContent='Generation '+step.generation+' \u00b7 '+(step.kind==='special'?'Special recipe':'Ordinary prediction');
   pair.className='step-portrait-row';pair.setAttribute('role','group');
   pair.setAttribute('aria-label',format(step.parentAId,step.genderA)+' + '+format(step.parentBId,step.genderB)+' \u2192 '+format(step.childId));

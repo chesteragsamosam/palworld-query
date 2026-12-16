@@ -101,10 +101,10 @@
   const group=el('g',{'aria-hidden':'true'});
   const fallback=el('g',{class:'btree-avatar-fallback'});
   const initials=full.split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
-  fallback.append(el('circle',{cx:nodeW/2,cy:24,r:17}),el('text',{x:nodeW/2,y:27.5},initials||'?'));
-  group.append(el('circle',{cx:nodeW/2,cy:24,r:18.5,class:'btree-avatar-frame'}),fallback);
+  fallback.append(el('circle',{cx:nodeW/2,cy:25,r:19}),el('text',{x:nodeW/2,y:29},initials||'?'));
+  group.append(el('circle',{cx:nodeW/2,cy:25,r:21.5,class:'btree-avatar-frame'}),fallback);
   if(!url)return group;
-  const image=el('image',{x:nodeW/2-17,y:7,width:34,height:34,preserveAspectRatio:'xMidYMid meet',class:'btree-portrait'});
+  const image=el('image',{x:nodeW/2-20,y:5,width:40,height:40,preserveAspectRatio:'xMidYMid meet',class:'btree-portrait'});
   image.addEventListener('load',()=>fallback.setAttribute('visibility','hidden'),{once:true});
   image.addEventListener('error',()=>image.remove(),{once:true});
   image.setAttribute('href',url);
@@ -171,17 +171,30 @@
    root.replaceChildren();
    root.setAttribute('width',g.width);root.setAttribute('height',g.height);
    root.setAttribute('viewBox','0 0 '+g.width+' '+g.height);
-   const lines=el('g'),cards=el('g');
+   // Alternating generation bands make each tier read as one row.
+   const bands=el('g',{'aria-hidden':'true'}),lines=el('g'),cards=el('g');
+   for(let d=0;d<=g.depth;d++)bands.append(el('rect',{class:'btree-band'+(d%2?' alt':''),x:0,y:Math.max(0,top+d*rowPitch-10),width:g.width,height:rowPitch}));
+   // Neighbouring families in a tier take different inks (lane-0..3) so
+   // adjacent forks never read as one line. Special recipes stay gold.
+   const laneAt=new Map();
    for(const r of g.recipes){
-    const group=el('g',{class:'btree-recipe '+r.kind,'data-recipe':r.key});
+    const depth=at(r.key).depth,used=laneAt.get(depth)||0;
+    laneAt.set(depth,used+1);r.lane=(used+depth)%4;
+   }
+   function at(key){return g.nodes.find(n=>n.key===key)}
+   for(const r of g.recipes){
+    const group=el('g',{class:'btree-recipe '+r.kind+' lane-'+r.lane,'data-recipe':r.key});
     const line=(cls,d)=>group.append(el('path',{d,class:'btree-line '+cls}));
-    line('btree-stem','M'+r.stem.x+' '+r.stem.y1+' V'+r.stem.y2);
-    line('btree-bar','M'+r.bar.x1+' '+r.bar.y+' H'+r.bar.x2);
-    for(const d of r.drops)line('btree-drop','M'+d.x+' '+d.y1+' V'+d.y2);
+    // One stem from the child, one rounded fork down to its two parents.
+    const [xl,xr]=[r.bar.x1,r.bar.x2],y2=r.drops[0].y2,bend=Math.min(8,(xr-xl)/2);
+    line('btree-stem','M'+r.stem.x+' '+r.stem.y1+' V'+r.bar.y);
+    line('btree-fork','M'+xl+' '+y2+' V'+(r.bar.y+bend)+' Q'+xl+' '+r.bar.y+' '+(xl+bend)+' '+r.bar.y+
+     ' H'+(xr-bend)+' Q'+xr+' '+r.bar.y+' '+xr+' '+(r.bar.y+bend)+' V'+y2);
+    group.append(el('circle',{class:'btree-join',cx:r.stem.x,cy:r.bar.y,r:4.5,'aria-hidden':'true'}));
     for(const d of r.drops){
      if(!d.gender)continue;
-     const m=d.gender[0].toUpperCase(),badge=el('g',{class:'btree-sex '+m.toLowerCase(),'data-sex':d.gender,transform:'translate('+d.x+' '+(d.y2-12)+')'});
-     badge.append(el('title',{},'Required '+sexWord(d.gender)),el('circle',{r:8}),el('text',{y:3.6},m));
+     const m=d.gender[0].toUpperCase(),badge=el('g',{class:'btree-sex '+m.toLowerCase(),'data-sex':d.gender,transform:'translate('+d.x+' '+(d.y2-10)+')'});
+     badge.append(el('title',{},'Required '+sexWord(d.gender)),el('circle',{r:8.5}),el('text',{y:4},(m==='M'?'♂':'♀')+'︎'));
      group.append(badge);
     }
     if(r.label){
@@ -200,8 +213,8 @@
      'aria-pressed':String(n.key===selectedKey)});
     if(n.refKey)item.dataset.ref=n.refKey;
     item.append(el('title',{},full),el('rect',{class:'btree-frame',width:nodeW,height:nodeH,rx:7}),portrait(full),
-     el('text',{class:'btree-name',x:nodeW/2,y:57,'aria-hidden':'true'},graphApi().shortTag(full)),
-     el('text',{class:'btree-tag',x:nodeW/2,y:69,'aria-hidden':'true'},tagFor(n)));
+     el('text',{class:'btree-name',x:nodeW/2,y:59,'aria-hidden':'true'},graphApi().shortTag(full)),
+     el('text',{class:'btree-tag',x:nodeW/2,y:70,'aria-hidden':'true'},tagFor(n)));
     item.addEventListener('click',()=>choose(n,item));
     item.addEventListener('keydown',e=>{
      if(e.key==='Enter'||e.key===' '){e.preventDefault();choose(n,item)}
@@ -218,7 +231,7 @@
      cards.append(chip);
     }
    }
-   root.append(lines,cards);
+   root.append(bands,lines,cards);
    if(sc&&before){
     const after=find(anchorKey).getBoundingClientRect();
     sc.scrollLeft+=after.left-before.left;sc.scrollTop+=after.top-before.top;

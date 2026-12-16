@@ -3,8 +3,8 @@
   "short_name": "Palworld",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#1a1a2e",
-  "theme_color": "#16213e",
+  "background_color": "#eef2f4",
+  "theme_color": "#13202a",
   "icons": [
     {
       "src": "icon.svg",
