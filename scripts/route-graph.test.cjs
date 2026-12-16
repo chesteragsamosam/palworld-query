@@ -75,3 +75,36 @@ test('compact portrait tree leaves both direct Amione parents in one narrow row'
  assert(graph.width<200);
  for(const n of graph.nodes)assert(n.x+nodeWidth<=graph.width&&n.y+nodeHeight<=graph.height);
 });
+
+test('reused parents get separate exit ports and overlapping long legs get separate rails',()=>{
+ const step=(parentAId,parentBId,childId,generation)=>({parentAId,parentBId,childId,generation,kind:'ordinary'});
+ const graph=layout([step('A','B','C',1),step('C','A','D',2),step('C','B','E',2),step('D','E','F',3)],'F');
+ const legs=graph.recipes.flatMap(r=>r.inputs);
+ const fromA=legs.filter(x=>x.id==='A');
+ assert.equal(fromA.length,2);
+ assert.notEqual(fromA[0].port,fromA[1].port);
+ const rails=legs.filter(x=>x.lane!==undefined).map(x=>x.lane);
+ assert.equal(rails.length,2);
+ assert.equal(new Set(rails).size,2);
+});
+
+test('all connector points stay within compact render bounds',()=>{
+ for(const goal of ['Amione','Helzephyr']){
+  const r=route(['Lamball','Cattiva','Chikipi','Lifmunk','Foxparks','Tanzee','Pengullet','Fuack','Vixy'],goal);
+  assert.equal(r.status,'found');
+  const l=layout(r.steps,id(goal));
+  assert(l.width<670);
+  for(const edge of l.recipes.flatMap(x=>x.inputs)){
+   let x=0,y=0;
+   for(const part of edge.d.matchAll(/([MQCVH])([^MQCVH]+)/g)){
+    const nums=part[2].trim().split(/[\s,]+/).map(Number);
+    for(let i=0;i<nums.length;i++){
+     if(part[1]==='V')y=nums[i];
+     else if(part[1]==='H'||i%2===0)x=nums[i];
+     else y=nums[i];
+     assert(x>=0&&x<=l.width&&y>=0&&y<=l.height,edge.d);
+    }
+   }
+  }
+ }
+});
