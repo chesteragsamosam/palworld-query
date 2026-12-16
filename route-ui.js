@@ -23,20 +23,31 @@ function drawRoster(){
  $('clear-pals').disabled=!roster.size;
  $('find-route').disabled=!initialized||busy;
 }
-let treeMode=true;
+let treeMode=true, fitPreference=null;
+function autoFit(){
+ const canvas=$('tree-canvas'),natural=Number(canvas.querySelector('svg')?.getAttribute('width'));
+ if(!(natural>0)||!canvas.clientWidth)return;
+ const ratio=canvas.clientWidth/natural;
+ const fit=fitPreference??(ratio<1&&ratio>=0.74);
+ canvas.classList.toggle('is-fit',fit);
+ $('tree-fit').setAttribute('aria-pressed',String(fit));
+ $('tree-fit').textContent=fit?'Actual size':'Fit width';
+ $('tree-fit').hidden=ratio>=1;
+}
+new ResizeObserver(autoFit).observe($('tree-canvas'));
 function switchView(tree){
  treeMode=tree;
  $('view-tree').setAttribute('aria-pressed',String(tree));
  $('view-steps').setAttribute('aria-pressed',String(!tree));
  $('tree-view').hidden=!tree;
  $('steps-view').hidden=tree;
+ if(tree)autoFit();
 }
 $('view-tree').addEventListener('click',()=>switchView(true));
 $('view-steps').addEventListener('click',()=>switchView(false));
 $('tree-fit').addEventListener('click',()=>{
- const fit=$('tree-canvas').classList.toggle('is-fit');
- $('tree-fit').setAttribute('aria-pressed',String(fit));
- $('tree-fit').textContent=fit?'Actual size':'Fit width';
+ fitPreference=!$('tree-canvas').classList.contains('is-fit');
+ autoFit();
  $('tree-canvas').scrollTo(0,0);
 });
 $('tree-target').addEventListener('click',()=>{
@@ -55,7 +66,8 @@ function clearResult(){
 function showTree(result,target){
  const canvas=$('tree-canvas');
  try {
-  canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id));
+  canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id,
+    description=>{$('tree-selection').textContent=description}));
   $('view-tree').disabled=false;
  } catch {
   canvas.replaceChildren();
