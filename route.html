@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';base-uri 'none';form-action 'none'">
 <title>Breeding Route Planner · Palworld Query</title>
 <link rel="stylesheet" href="./route.css">
+<script src="./route-graph.js" defer></script>
 <script src="./route-ui.js" defer></script>
 </head>
 <body>
@@ -37,8 +38,25 @@
 </form>
 <section class="work section" aria-labelledby="route-title" id="output">
 <h2 id="route-title"><span class="number">03</span> Your route</h2>
-<p id="summary" class="summary" role="status" aria-live="polite">Select your starting Pals and target to see the breeding steps here.</p>
-<ol id="steps" class="steps" aria-label="Breeding steps"></ol>
+<p id="summary" class="summary" role="status" aria-live="polite">Select your starting Pals and target to see the breeding tree here.</p>
+<div id="result-views" hidden>
+  <div class="view-switch" role="group" aria-label="Breeding result views">
+    <button id="view-tree" type="button" aria-controls="tree-view" aria-pressed="true">Breeding tree</button>
+    <button id="view-steps" type="button" aria-controls="steps-view" aria-pressed="false">Generation steps</button>
+  </div>
+  <section id="tree-view" class="tree-view" aria-label="Breeding tree">
+    <div class="tree-bar">
+      <p>Start at the top. Follow the lines down to the target.</p>
+      <div class="tree-actions">
+        <button id="tree-fit" type="button" aria-controls="tree-canvas" aria-pressed="false">Fit width</button>
+        <button id="tree-target" type="button" aria-controls="tree-canvas">Go to target</button>
+      </div>
+    </div>
+    <p class="tree-hint">Scroll the diagram for longer routes. Dashed links mark special recipes. M/F labels show required sexes.</p>
+    <div id="tree-canvas" class="tree-canvas" tabindex="0" role="region" aria-label="Scrollable breeding tree diagram"></div>
+  </section>
+  <div id="steps-view" hidden><ol id="steps" class="steps" aria-label="Breeding steps"></ol></div>
+</div>
 <p id="result-note" class="dim result-note" hidden></p>
 </section>
 </div>

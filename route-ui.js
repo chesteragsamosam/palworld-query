@@ -23,7 +23,42 @@ function drawRoster(){
  $('clear-pals').disabled=!roster.size;
  $('find-route').disabled=!initialized||busy;
 }
-function clearResult(){if(busy)return; $('summary').textContent='Select your starting Pals and target to see the breeding steps here.';$('steps').replaceChildren();$('result-note').hidden=true}
+let treeMode=true;
+function switchView(tree){
+ treeMode=tree;
+ $('view-tree').setAttribute('aria-pressed',String(tree));
+ $('view-steps').setAttribute('aria-pressed',String(!tree));
+ $('tree-view').hidden=!tree;
+ $('steps-view').hidden=tree;
+}
+$('view-tree').addEventListener('click',()=>switchView(true));
+$('view-steps').addEventListener('click',()=>switchView(false));
+$('tree-fit').addEventListener('click',()=>{
+ const fit=$('tree-canvas').classList.toggle('is-fit');
+ $('tree-fit').setAttribute('aria-pressed',String(fit));
+ $('tree-fit').textContent=fit?'Actual size':'Fit width';
+ $('tree-canvas').scrollTo(0,0);
+});
+$('tree-target').addEventListener('click',()=>{
+ const canvas=$('tree-canvas'),target=canvas.querySelector('.pedigree-pal.target');
+ if(!target)return;
+ const a=target.getBoundingClientRect(),b=canvas.getBoundingClientRect();
+ canvas.scrollTo(canvas.scrollLeft+a.left-b.left-(b.width-a.width)/2,
+   canvas.scrollTop+a.bottom-b.bottom+16);
+});
+function clearResult(){
+ if(busy)return;
+ $('summary').textContent='Select your starting Pals and target to see the breeding tree here.';
+ $('steps').replaceChildren();$('tree-canvas').replaceChildren();$('result-views').hidden=true;
+ $('result-note').hidden=true;
+}
+function showTree(result,target){
+ const canvas=$('tree-canvas');
+ canvas.replaceChildren(RouteGraph.render(result.steps,target.id,id=>palById.get(id)?.name||id));
+ $('result-views').hidden=false;
+ switchView(treeMode);
+ canvas.scrollTo(0,0);
+}
 function addOwned(){
  const field=$('owned-input'), pal=getPal(field);
  if(!pal){say(field.value.trim()?'Choose a Pal name from the suggestions.':'Type the name of a Pal first.');return}
@@ -84,13 +119,15 @@ function plan(ownedIds,targetId){
 function show(r,target,selectedOwned){
  $('steps').replaceChildren();
  $('result-note').hidden=true;
- if(r.status==='owned'){$('summary').textContent=target.name+' is already in your starting list.';return}
+ if(r.status==='owned'){$('summary').textContent=target.name+' is already in your starting list.';showTree({steps:[]},target);
+ const li=document.createElement("li");li.textContent="No breeding needed.";$("steps").append(li);return}
  if(r.status==='unreachable'||r.status==='limit'){
   $('summary').textContent=r.status==='limit'?'No route found within the search limit.':'No verified route to '+target.name+' from these '+words(selectedOwned,'Pal')+'. Add other Pals you own and try again.';
   return;
  }
  if(r.status!=='found'||!Array.isArray(r.steps))throw Error('Unexpected planner result');
  $('summary').textContent=target.name+' · '+words(r.depth,'generation')+' · '+words(r.steps.length,'breeding step');
+ showTree(r,target);
  const format=(id,g)=>{const p=palById.get(id)?.name||id;return g?p+' ('+g.toLowerCase()+')':p};
  for(const step of r.steps){
   const li=document.createElement('li'),meta=document.createElement('p'),pair=document.createElement('p'),child=document.createElement('span');
@@ -128,6 +165,9 @@ $('route-form').addEventListener('submit',async ev=>{
   if(!Array.isArray(pals)||!pals.length)throw Error('Empty Pal list');
   for(const p of pals){if(typeof p.id!=='string'||typeof p.name!=='string')continue;palById.set(p.id,p);if(!names.has(key(p.name)))names.set(key(p.name),p)}
   $('pal-options').replaceChildren(...[...names.values()].sort((a,b)=>a.name.localeCompare(b.name)).map(p=>{const o=document.createElement('option');o.value=p.name;return o}));
+  const requested=new URL(location.href).searchParams.get('target');
+  const requestedPal=requested&&names.get(key(requested));
+  if(requestedPal)$('target-input').value=requestedPal.name;
   initialized=true;for(const id of readyControls)$(id).disabled=false;drawRoster();
  }catch(e){say('Pal names couldn’t load. Refresh the page and try again.')}
 })();
