@@ -43,3 +43,26 @@
 .pedigree-pal{cursor:pointer;outline:none}
 .pedigree-pal:focus-visible .pedigree-node-frame,.pedigree-pal[aria-pressed=true] .pedigree-node-frame{stroke:#e8e3b6;stroke-width:2}
 .tree-selection{margin:.35rem 0 .45rem;padding:.24rem .48rem;border-left:2px solid var(--teal);color:var(--ivory);font-size:.8rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere}
+
+/* Portraits stay compact; taller lanes and a knock-out outline handle crossings. */
+.pedigree-recipe{stroke:#bcdecf;stroke-width:2.15}
+.pedigree-recipe.special{stroke:#f1c881;stroke-dasharray:6 4}
+.pedigree-recipe path{vector-effect:non-scaling-stroke}
+.pedigree-recipe .pedigree-halo{stroke:#13211e;stroke-width:5;stroke-dasharray:none}
+.pedigree-junction,.pedigree-arrow{fill:#bcdecf}
+.pedigree-junction.special,.pedigree-arrow.special{fill:#f1c881}
+.pedigree-junction{stroke:#13211e;stroke-width:1.6}
+.pedigree-plus{fill:none;stroke:#13211e;stroke-width:1.15;stroke-linecap:round}
+.pedigree.has-highlight :is(.pedigree-recipe,.pedigree-joint):not(.is-related){opacity:.24}
+.pedigree-recipe.is-related{stroke-width:3.1}
+.pedigree-recipe.is-related .pedigree-halo{stroke-width:6}
+
+.step-portrait-row{display:flex;align-items:center;gap:.32rem;padding:.23rem 0}
+.step-pal{box-sizing:border-box;width:64px;min-width:44px;min-height:52px;display:grid;justify-items:center;gap:2px;padding:3px 4px;background:#192e26;border:1px solid #3f5850;border-radius:5px}
+.step-pal-child{border-color:var(--gold)}
+.step-face{position:relative;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;border:1px solid #52736a;background:#263936;color:#e3efe9;font-size:.66rem;font-weight:750}
+.step-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.step-sex{position:absolute;right:-3px;bottom:-2px;width:14px;height:14px;border-radius:50%;background:#233831;color:#e8f6f1;border:1px solid #aeccbf;line-height:12px;font-size:8px;text-align:center}
+.step-tag{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#eef1e8;font-size:.66rem;line-height:1.2;font-weight:700}
+.step-operator{color:var(--teal);font-weight:700;flex:none}
+.steps li .step-disclosure{font-size:.8rem;color:var(--ivory);padding:.15rem .4rem;border-left:2px solid var(--teal);margin:.25rem 0}

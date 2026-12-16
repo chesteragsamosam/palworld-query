@@ -134,6 +134,34 @@ function plan(ownedIds,targetId){
   worker.postMessage({kind:'plan',requestId:req,ownedIds,targetId});
  });
 }
+function stepPal(id,gender,disclosure,child=false){
+ const pal=palById.get(id),name=pal?.name||id;
+ const full=name+(gender?' ('+gender.toLowerCase()+')':'');
+ const button=document.createElement('button'),face=document.createElement('span'),fallback=document.createElement('span'),tag=document.createElement('span');
+ button.type='button';button.className='step-pal'+(child?' step-pal-child':'');
+ button.title=full;button.setAttribute('aria-label',full);
+ button.addEventListener('click',()=>{disclosure.hidden=false;disclosure.textContent=full});
+ face.className='step-face';fallback.className='step-initials';
+ fallback.textContent=Array.from(name).slice(0,2).join('').toUpperCase();
+ face.append(fallback);
+ const url=pal&&globalThis.RouteGraph?.portraitUrl(name);
+ if(url){
+  const image=document.createElement('img');image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+  image.addEventListener('load',()=>{fallback.hidden=true},{once:true});
+  image.addEventListener('error',()=>image.remove(),{once:true});
+  image.src=url;face.append(image);
+ }
+ if(gender){
+  const mark=document.createElement('span');
+  mark.className='step-sex';mark.textContent=gender[0];face.append(mark);
+ }
+ tag.className='step-tag';tag.textContent=globalThis.RouteGraph?.shortTag(name)??name;
+ button.append(face,tag);
+ return button;
+}
+function stepOperator(text){
+ const el=document.createElement('span');el.className='step-operator';el.textContent=text;el.setAttribute('aria-hidden','true');return el;
+}
 function show(r,target,selectedOwned){
  $('steps').replaceChildren();
  $('result-note').hidden=true;
@@ -148,11 +176,14 @@ function show(r,target,selectedOwned){
  showTree(r,target);
  const format=(id,g)=>{const p=palById.get(id)?.name||id;return g?p+' ('+g.toLowerCase()+')':p};
  for(const step of r.steps){
-  const li=document.createElement('li'),meta=document.createElement('p'),pair=document.createElement('p'),child=document.createElement('span');
-  meta.className='step-meta';meta.textContent='Generation '+step.generation+' · '+(step.kind==='special'?'Special recipe':'Ordinary prediction');
-  pair.textContent=format(step.parentAId,step.genderA)+' + '+format(step.parentBId,step.genderB)+' → ';
-  child.className='step-result';child.textContent=format(step.childId);pair.append(child);
-  li.append(meta,pair);$('steps').append(li);
+  const li=document.createElement('li'),meta=document.createElement('p'),pair=document.createElement('div'),disclosure=document.createElement('p');
+  meta.className='step-meta';meta.textContent='Generation '+step.generation+' \u00b7 '+(step.kind==='special'?'Special recipe':'Ordinary prediction');
+  pair.className='step-portrait-row';pair.setAttribute('role','group');
+  pair.setAttribute('aria-label',format(step.parentAId,step.genderA)+' + '+format(step.parentBId,step.genderB)+' \u2192 '+format(step.childId));
+  disclosure.className='step-disclosure';disclosure.setAttribute('role','status');disclosure.hidden=true;
+  pair.append(stepPal(step.parentAId,step.genderA,disclosure),stepOperator('+'),stepPal(step.parentBId,step.genderB,disclosure),
+   stepOperator('\u2192'),stepPal(step.childId,null,disclosure,true));
+  li.append(meta,pair,disclosure);$('steps').append(li);
  }
  $('result-note').hidden=false;
  $('result-note').textContent='Generation count assumes compatible parents are available. You may need to hatch extras to get the right sex or a second copy. This route is not a guarantee of minimum eggs.';
