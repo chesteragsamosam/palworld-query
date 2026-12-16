@@ -484,6 +484,11 @@
                 grid-template-columns: 1fr;
             }
         }
+        .special-portrait-case{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;padding:6px 0;border-bottom:1px solid var(--fg-line)}
+        .special-portrait-pal{min-width:0;text-align:center;font-size:.75rem;line-height:1.2;display:grid;justify-items:center;gap:3px;overflow-wrap:anywhere}
+        .special-portrait-pal small{color:var(--fg-gold);font-size:.65rem}
+        .special-portrait-badge{width:34px;height:34px;border:1px solid var(--fg-line);border-radius:50%;display:grid;place-items:center;position:relative;color:var(--fg-muted)}
+        .special-portrait-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
     </style>
 <link rel="stylesheet" href="field-guide.css?v=1">
 </head>
@@ -951,6 +956,59 @@
                 ? '<details><summary>Show all active skills (' + rows.length + ')</summary>' + listDetails(rows.slice(6)) + '</details>' : '');
         }
 
+        function renderSpecialPortraits(cases) {
+            const list = document.getElementById('specialPortraitCases');
+            if (!list) return;
+            function makePal(pal, id, gender) {
+                const name = pal?.name || id;
+                const figure = document.createElement('span');
+                figure.className = 'special-portrait-pal';
+                const badge = document.createElement('span');
+                badge.className = 'special-portrait-badge';
+                badge.setAttribute('aria-hidden', 'true');
+                badge.textContent = [...name].slice(0,2).join('').toUpperCase();
+                if (pal) {
+                    const img = document.createElement('img');
+                    img.alt = '';
+                    img.loading = 'lazy';
+                    img.decoding = 'async';
+                    img.referrerPolicy = 'no-referrer';
+                    img.addEventListener('load', () => { badge.firstChild.nodeValue = ''; }, {once:true});
+                    img.addEventListener('error', () => img.remove(), {once:true});
+                    img.src = getWikiIconUrl(pal);
+                    badge.append(img);
+                }
+                figure.append(badge);
+                const label = document.createElement('span');
+                label.textContent = name;
+                figure.append(label);
+                if (gender) {
+                    const sex = document.createElement('small');
+                    sex.textContent = gender.toLowerCase();
+                    figure.append(sex);
+                }
+                return figure;
+            }
+            function operator(text) {
+                const el = document.createElement('span');
+                el.textContent = text;
+                el.setAttribute('aria-hidden','true');
+                return el;
+            }
+            for (const combo of cases) {
+                const row = document.createElement('div');
+                row.className = 'special-portrait-case';
+                row.setAttribute('role','group');
+                const label = (pal,id,sex) => (pal?.name || id) + (sex ? ' (' + sex.toLowerCase() + ')' : '');
+                row.setAttribute('aria-label', label(combo.parentA,combo.parentTribeA,combo.parentGenderA) + ' + '
+                    + label(combo.parentB,combo.parentTribeB,combo.parentGenderB) + ' to ' + label(combo.child,combo.childCharacterId));
+                row.append(makePal(combo.parentA,combo.parentTribeA,combo.parentGenderA),operator('+'),
+                    makePal(combo.parentB,combo.parentTribeB,combo.parentGenderB),operator('→'),
+                    makePal(combo.child,combo.childCharacterId));
+                list.append(row);
+            }
+        }
+
         function showDetails(palId) {
             document.getElementById('detailPanel').classList.add('fg-open');
             const pal = allPals.find(p => p.id === palId);
@@ -1025,17 +1083,7 @@
                         </div>
                     </div>
 
-                    ${breedingCases.length ? `<div class="ability-section">
-                        <h6>Special Breeding Cases</h6>
-                        <div style="display: flex; flex-direction: column; gap: 8px;">
-                            ${breedingCases.map(combo => `
-                                <div style="padding: 8px 10px; background: rgba(255,255,255,0.05); border-radius: 6px; font-size: 0.9rem;">
-                                    <strong>${combo.parentA?.name || combo.parentTribeA}</strong> + <strong>${combo.parentB?.name || combo.parentTribeB}</strong>
-                                    <div style="color: #aaa; margin-top: 3px;">→ ${combo.child?.name || combo.childCharacterId}</div>
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>` : ''}
+                    ${breedingCases.length ? '<div class="ability-section"><h6>Special Breeding Cases</h6><div id="specialPortraitCases"></div></div>' : ''}
 
                     <div class="ability-section">
                         <h6>Stats</h6>
@@ -1060,6 +1108,7 @@
                 </div>
             `;
             loadEncounterDetails(palId, document.getElementById("encounterDetail"));
+            renderSpecialPortraits(breedingCases);
         }
 
         function closeDetails() {

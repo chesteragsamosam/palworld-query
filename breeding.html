@@ -480,16 +480,13 @@
             
             if (related.length > 0) {
                 combosInfo.style.display = 'block';
-                combosContainer.innerHTML = related.slice(0, 5).map(({ key, combos }) => {
-                    const [p1, p2] = key.split('|');
-                    const parent1 = allPals.find(p => p.id === p1);
-                    const parent2 = allPals.find(p => p.id === p2);
-                    const childPals = combos.map(combo => {
-                        const pal = allPals.find(p => p.id === combo.childCharacterId);
-                        return pal ? pal.name : combo.childCharacterId;
-                    }).join(' / ');
-                    return `<div class="combo-item"><strong>${parent1?.name || p1}</strong> + <strong>${parent2?.name || p2}</strong> → ${childPals}</div>`;
-                }).join('');
+                const note = compactNote();
+                const byId = id => allPals.find(p => p.id === id) || {name:id};
+                const rows = related.slice(0, 5).flatMap(({combos}) => combos.map(rule => compactRow({
+                    a:byId(rule.parentTribeA), b:byId(rule.parentTribeB),
+                    ga:rule.parentGenderA, gb:rule.parentGenderB
+                }, note, byId(rule.childCharacterId))));
+                combosContainer.replaceChildren(...rows, note);
             } else {
                 combosInfo.style.display = 'none';
             }
