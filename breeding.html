@@ -68,6 +68,26 @@
           .result-header {padding:9px 0;flex-wrap:wrap}
           #pairsFilter {max-width:155px}
         }
+
+        .mini-recipe{display:flex;align-items:center;justify-content:flex-start;gap:4px;padding:4px 8px}
+        .mini-forward{margin-top:8px}
+        .mini-pal{min-width:61px;min-height:50px;max-width:68px;display:grid;justify-items:center;gap:2px;padding:3px 4px;background:transparent;color:var(--text-light);border:1px solid transparent;border-radius:5px}
+        .mini-pal:hover,.mini-pal:focus-visible{border-color:var(--primary-color)}
+        .mini-face{position:relative;display:grid;width:30px;height:30px;place-items:center;border-radius:50%;border:1px solid #52736a;background:#263936;color:#e3efe9;font-size:.68rem;font-weight:750}
+        .mini-face img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+        .mini-tag{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.68rem;line-height:1.15;font-weight:700}
+        .mini-sex{position:absolute;right:-4px;bottom:-3px;background:#253431;border:1px solid var(--primary-color);border-radius:50%;width:14px;height:14px;line-height:12px;text-align:center;font-size:8px}
+        .mini-operator{color:var(--primary-color);font-weight:700;flex:none}
+        .mini-status,.pair-output .mini-status{font-size:.78rem;color:var(--text-light);padding:.28rem .4rem;margin:.25rem 0;border-left:2px solid var(--primary-color);overflow-wrap:anywhere}
+        .mini-ranks{margin:.45rem 0;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+        .mini-ranks summary{cursor:pointer;padding:4px 0;color:var(--primary-color)}
+        .fg-breeding #resultContainer>.badge{display:block;margin:.35rem 0}
+        @media(max-width:680px){
+          .fg-breeding .result-header{gap:6px}
+          .fg-breeding .result-header h2{font-size:1.1rem}
+          .fg-breeding #pairsFilter{flex:1 1 100%;max-width:none}
+          .mini-recipe{padding-inline:4px}
+        }
     </style>
 <link rel="stylesheet" href="field-guide.css?v=1">
 </head>
@@ -140,6 +160,80 @@
         function getPalLabel(pal) {
             if (!pal) return 'Unknown';
             return pal.name || pal.id || 'Unknown';
+        }
+
+        function compactTag(name) {
+            const letters = Array.from(name), parts = name.trim().split(/\s+/u);
+            if (letters.length <= 10) return name;
+            if (parts.length > 1) return Array.from(parts[0]).slice(0,7).join('') + ' ' + Array.from(parts.at(-1))[0] + '.';
+            return letters.slice(0,9).join('') + '\u2026';
+        }
+
+        function pairLabel({ a, b, ga, gb }) {
+            const label = (pal, sex) => getPalLabel(pal) + (sex ? ' (' + sex.toLowerCase() + ')' : '');
+            return label(a, ga) + ' + ' + label(b, gb);
+        }
+
+        function compactPal(pal, sex, note) {
+            const name = getPalLabel(pal);
+            const full = name + (sex ? ' (' + sex.toLowerCase() + ')' : '');
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'mini-pal';
+            button.title = full;
+            button.setAttribute('aria-label', full);
+            button.addEventListener('click', () => { note.textContent = full; });
+            const face = document.createElement('span');
+            face.className = 'mini-face';
+            const badge = document.createElement('span');
+            badge.textContent = Array.from(name).slice(0, 2).join('').toUpperCase();
+            face.append(badge);
+            const slug = name.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^\w\s-]/g, '')
+                .trim().replace(/[\s_]+/g, '_').replace(/^_+|_+$/g, '');
+            if (pal?.id && slug) {
+                const image = document.createElement('img');
+                image.alt = '';
+                image.loading = 'lazy';
+                image.decoding = 'async';
+                image.referrerPolicy = 'no-referrer';
+                image.addEventListener('load', () => { badge.hidden = true; }, { once: true });
+                image.addEventListener('error', () => image.remove(), { once: true });
+                image.src = 'https://palworld.wiki.gg/images/' + encodeURIComponent(slug) + '_icon.png';
+                face.append(image);
+            }
+            const tag = document.createElement('span');
+            tag.className = 'mini-tag';
+            tag.textContent = compactTag(name);
+            if (sex) {
+                const mark = document.createElement('span');
+                mark.className = 'mini-sex';
+                mark.textContent = sex[0];
+                face.append(mark);
+            }
+            button.append(face, tag);
+            return button;
+        }
+
+        function compactRow(row, note, child) {
+            const group = document.createElement('div');
+            group.className = 'combo-item mini-recipe' + (child ? ' mini-forward' : '');
+            group.setAttribute('role', 'group');
+            group.setAttribute('aria-label', pairLabel(row) + (child ? ' to ' + getPalLabel(child) : ''));
+            function mark(value) {
+                const el = document.createElement('span'); el.className = 'mini-operator';
+                el.textContent = value; el.setAttribute('aria-hidden', 'true'); return el;
+            }
+            group.append(compactPal(row.a,row.ga,note), mark('+'), compactPal(row.b,row.gb,note));
+            if (child)group.append(mark('\u2192'),compactPal(child,null,note));
+            return group;
+        }
+
+        function compactNote() {
+            const note = document.createElement('p');
+            note.className = 'mini-status';
+            note.setAttribute('role','status');
+            note.textContent = 'Tap a portrait for the full name.';
+            return note;
         }
 
         function findPalById(list, value) {
@@ -283,12 +377,15 @@
                 if (options.length === 1 && options[0].child && !options[0].rule.parentGenderA && !options[0].rule.parentGenderB) {
                     renderResult(parentA, parentB, options[0].child, true);
                 } else {
-                    resultContainer.innerHTML = '<div class="result-item"><strong>Documented special breeding</strong>' + options.map(({rule,child}) => {
+                    const resultLabel = document.createElement('p');
+                    resultLabel.className = 'badge badge-special';
+                    resultLabel.textContent = 'Documented special breeding';
+                    const note = compactNote();
+                    resultContainer.replaceChildren(resultLabel, ...options.map(({rule, child}) => {
                         const a = rule.parentTribeA === parentAId ? parentA : parentB;
                         const b = rule.parentTribeB === parentBId ? parentB : parentA;
-                        const label = (pal, gender) => pal.name + (gender ? ' (' + gender.toLowerCase() + ')' : '');
-                        return '<div class="combo-item">' + label(a, rule.parentGenderA) + ' + ' + label(b, rule.parentGenderB) + ' → ' + (child?.name || 'Unlisted offspring') + '</div>';
-                    }).join('') + '</div>';
+                        return compactRow({a,b,ga:rule.parentGenderA,gb:rule.parentGenderB},note,child || {name:'Unlisted offspring'});
+                    }), note);
                 }
                 showRelatedCombos(parentAId, parentBId);
                 return;
@@ -351,43 +448,20 @@
             const avgPower = calculatedPower ?? Math.ceil((powerA + powerB) / 2);
             const childPower = getBreedingPower(child);
             const resultContainer = document.getElementById('resultContainer');
-
-            const wikiSlug = (child.name || child.id).toLowerCase().replace(/\\s+/g, '_').replace(/[^a-z0-9_]/g, '');
-
-            resultContainer.innerHTML = `
-                <div class="result-item">
-                    <div style="font-size: 0.9rem; color: #aaa; margin-bottom: 8px;">Parent Breeding Powers</div>
-                    <div class="power-display">
-                        <div class="power-item">
-                            <div class="power-label">${parentA.name}</div>
-                            <div class="power-value">${powerA}</div>
-                        </div>
-                        <div class="power-sep">+</div>
-                        <div class="power-item">
-                            <div class="power-label">${parentB.name}</div>
-                            <div class="power-value">${powerB}</div>
-                        </div>
-                    </div>
-                    <div style="text-align: center; color: #aaa; font-size: 0.9rem; margin: 10px 0; padding: 8px; background: rgba(255,255,255,0.04); border-radius: 4px;">
-                        <div>Rounded target rank: <strong style="color: var(--primary-color);">${avgPower.toFixed(1)}</strong></div>
-                    </div>
-                </div>
-
-                <div class="result-item">
-                    <div style="font-size: 0.9rem; color: #aaa; margin-bottom: 8px;">Resulting Offspring</div>
-                    <div class="baby-pal">
-                        <div class="baby-image">
-                            <img src="https://palworld.wiki.gg/images/${wikiSlug}_icon.png" alt="${child.name}" onerror="this.style.display='none'">
-                        </div>
-                        <div class="baby-info">
-                            <p class="baby-name">${child.name}</p>
-                            <p class="baby-meta">Breeding Power: <strong>${childPower}</strong></p>
-                            <p class="baby-meta" style="font-size: 0.8rem;">Difference: <strong>±${Math.abs(childPower - avgPower).toFixed(1)}</strong></p>
-                            <span class="badge ${isSpecial ? 'badge-special' : 'badge-calc'}">${isSpecial ? 'Documented recipe' : 'Ordinary prediction (no items or mutation)'}</span>
-                        </div>
-                    </div>
-                </div>
-            `;
+            const note = compactNote();
+            const tag = document.createElement('p');
+            tag.className = 'badge ' + (isSpecial ? 'badge-special' : 'badge-calc');
+            tag.textContent = isSpecial ? 'Documented recipe' : 'Ordinary prediction (no items or mutation)';
+            const details = document.createElement('details');
+            details.className = 'mini-ranks';
+            const summary = document.createElement('summary');
+            summary.textContent = 'Breeding ranks';
+            const ranks = document.createElement('p');
+            ranks.textContent = getPalLabel(parentA) + ' ' + powerA + ' + ' + getPalLabel(parentB) + ' ' + powerB
+                + ' | Rounded target ' + avgPower + ' | ' + getPalLabel(child) + ' ' + childPower
+                + ' | Difference ' + Math.abs(childPower - avgPower);
+            details.append(summary, ranks);
+            resultContainer.replaceChildren(compactRow({a:parentA,b:parentB},note,child),tag,note,details);
         }
 
         function showRelatedCombos(parentAId, parentBId) {
@@ -425,7 +499,7 @@
             const targetId = document.getElementById('targetPal').value;
             const targetContainer = document.getElementById('targetCombosContainer');
             const search = document.getElementById('parentFilter').value.trim().toLowerCase();
-            const filter = rows => rows.filter(row => row.toLowerCase().includes(search));
+            const filter = rows => rows.filter(row => pairLabel(row).toLowerCase().includes(search));
             const status = document.getElementById('targetStatus');
             document.getElementById('pairsFilter').hidden = !targetId;
             document.getElementById('targetHeading').textContent = targetId
@@ -437,6 +511,8 @@
                 return;
             }
 
+            const selection = compactNote();
+            targetContainer.appendChild(selection);
             const group = (title, rows, note) => {
                 const total = rows.length;
                 rows = filter(rows);
@@ -457,13 +533,9 @@
                 more.type = 'button';
                 more.className = 'more-pairs';
                 const next = () => {
-                    for (const text of rows.slice(shown, shown + PAIRS_PAGE_SIZE)) {
-                        const row = document.createElement('div');
-                        row.className = 'combo-item';
-                        row.textContent = text;
-                        list.appendChild(row);
-                    }
-                    shown = Math.min(rows.length, shown + PAIRS_PAGE_SIZE);
+                    for (const row of rows.slice(shown, shown + PAIRS_PAGE_SIZE)) {
+                        list.appendChild(compactRow(row,selection));
+                    }                    shown = Math.min(rows.length, shown + PAIRS_PAGE_SIZE);
                     more.hidden = shown === rows.length;
                     more.textContent = 'Show more (' + shown + ' of ' + rows.length + ' shown)';
                 };
@@ -472,13 +544,12 @@
                 next();
                 targetContainer.appendChild(section);
             };
-            const label = (id, gender) => getPalLabel(allPals.find(p => p.id === id)) + (gender ? ' (' + gender.toLowerCase() + ')' : '');
-            const specials = (breedingPairsByChild.get(targetId) || []).map(rule =>
-                label(rule.parentTribeA, rule.parentGenderA) + ' + ' + label(rule.parentTribeB, rule.parentGenderB));
+            const find = id => allPals.find(p => p.id === id);
+            const specials = (breedingPairsByChild.get(targetId) || []).map(rule => ({
+                a:find(rule.parentTribeA), b:find(rule.parentTribeB), ga:rule.parentGenderA, gb:rule.parentGenderB,
+            }));
             ordinaryPairsByChild ??= buildOrdinaryPairsIndex();
-            const predictions = (ordinaryPairsByChild.get(targetId) || []).map(([a,b]) => getPalLabel(a) + ' + ' + getPalLabel(b));
-
-            status.textContent = filter(specials).length + ' documented recipes and ' + filter(predictions).length + ' ordinary predictions.';
+            const predictions = (ordinaryPairsByChild.get(targetId) || []).map(([a,b]) => ({a,b}));            status.textContent = filter(specials).length + ' documented recipes and ' + filter(predictions).length + ' ordinary predictions.';
             group('Documented recipes', specials, specials.length ? 'Follow any parent genders shown.' : 'No special recipes listed for this Pal.');
             group('Predicted ordinary pairs', predictions, predictions.length
                 ? 'Base-game predictions, not verified hatches. No items or mutation.'

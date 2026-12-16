@@ -6,9 +6,9 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';script-src 'self';style-src 'self';worker-src 'self';img-src 'self' https://palworld.wiki.gg;base-uri 'none';form-action 'none'">
 <title>Breeding Route Planner · Palworld Query</title>
-<link rel="stylesheet" href="./route.css?v=tree-portraits-1">
-<script src="./route-graph.js?v=tree-portraits-1" defer></script>
-<script src="./route-ui.js?v=tree-portraits-1" defer></script>
+<link rel="stylesheet" href="./route.css?v=compact-tree-1">
+<script src="./route-graph.js?v=compact-tree-1" defer></script>
+<script src="./route-ui.js?v=compact-tree-1" defer></script>
 <link rel="stylesheet" href="field-guide.css?v=1">
 </head>
 <body class="fg-route"><header class="fg-top"><div class="fg-mast"><a class="fg-brand" href="index.html">PALWORLD <span>FIELD GUIDE</span></a><nav aria-label="Field guide"><a href="index.html">Pal Database</a><a href="breeding.html">Breeding</a><a href="route.html" aria-current="page">Route Planner</a></nav></div></header><main><header class="fg-hero "><p class="fg-kicker">FIELD GUIDE <span> / </span> 03 / ROUTE PLANNING</p><h1>Plan a breeding route</h1><p class="fg-deck">Start with the Pals you own. Trace a route to your target, one generation at a time.</p></header><div class="layout">
@@ -51,6 +51,7 @@
       </div>
     </div>
     <p class="tree-hint">Scroll the diagram for longer routes. Dashed links mark special recipes. M/F labels show required sexes.</p>
+    <p id="tree-selection" class="tree-selection" role="status" aria-live="polite">Tap a portrait for its full name.</p>
     <div id="tree-canvas" class="tree-canvas" tabindex="0" role="region" aria-label="Scrollable breeding tree diagram"></div>
   </section>
   <div id="steps-view" hidden><ol id="steps" class="steps" aria-label="Breeding steps"></ol></div>

@@ -1,7 +1,7 @@
 'use strict';
 const test=require('node:test');
 const assert=require('node:assert/strict');
-const {layout}=require('../route-graph.js');
+const {layout,nodeWidth,nodeHeight}=require('../route-graph.js');
 const createPlanner=require('../route-worker.js');
 const pals=require('../pals.json');
 const rules=require('../json/Pals/combis.json');
@@ -36,7 +36,7 @@ test('shared intermediate remains one graph node with multiple real outgoing edg
  ],'R');
  assert.equal(graph.nodes.filter(n=>n.id==='M').length,1);
  assert.deepEqual(graph.recipes.filter(r=>r.inputs.some(i=>i.id==='M')).map(r=>r.childId),['N','O']);
- assert(graph.nodes.every(n=>n.x>=0&&n.y>=0&&n.x+156<=graph.width&&n.y+44<=graph.height));
+ assert(graph.nodes.every(n=>n.x>=0&&n.y>=0&&n.x+nodeWidth<=graph.width&&n.y+nodeHeight<=graph.height));
 });
 
 test('both required genders remain labeled and a same-species pairing has distinct lines',()=>{
@@ -60,4 +60,18 @@ test('Pal portrait paths stay on the app’s existing Wiki source',()=>{
  assert.equal(portraitUrl('  Helzephyr Lux  '),'https://palworld.wiki.gg/images/Helzephyr_Lux_icon.png');
  assert.equal(portraitUrl(''), '');
  assert.equal(new URL(portraitUrl('https://example.org/test')).hostname,'palworld.wiki.gg');
+});
+
+test('compact portrait tree leaves both direct Amione parents in one narrow row',()=>{
+ const {nodeWidth,nodeHeight,shortTag}=require('../route-graph.js');
+ assert(nodeWidth<=64);
+ assert(nodeHeight>=56);
+ assert.equal(shortTag('Amione'),'Amione');
+ assert.equal(shortTag('Killamari Primo'),'Killama P.');
+ const result=route(['Direhowl','Tombat'],'Amione');
+ const graph=layout(result.steps,id('Amione'));
+ assert.equal(result.depth,1);
+ assert.equal(graph.nodes.length,3);
+ assert(graph.width<200);
+ for(const n of graph.nodes)assert(n.x+nodeWidth<=graph.width&&n.y+nodeHeight<=graph.height);
 });

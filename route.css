@@ -38,3 +38,8 @@
 .pedigree-pal.target .pedigree-avatar-frame{stroke:var(--gold)}
 .pedigree-avatar-fallback circle{fill:#344c47}
 .pedigree-avatar-fallback text{fill:#e3efe9;font-size:9px;font-weight:750;text-anchor:middle}
+
+.pedigree-name{text-anchor:middle;font-size:10px;font-weight:700}
+.pedigree-pal{cursor:pointer;outline:none}
+.pedigree-pal:focus-visible .pedigree-node-frame,.pedigree-pal[aria-pressed=true] .pedigree-node-frame{stroke:#e8e3b6;stroke-width:2}
+.tree-selection{margin:.35rem 0 .45rem;padding:.24rem .48rem;border-left:2px solid var(--teal);color:var(--ivory);font-size:.8rem;line-height:1.35;font-weight:650;overflow-wrap:anywhere}

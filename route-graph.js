@@ -1,7 +1,7 @@
 'use strict';
 
 (function() {
- const nodeWidth=156,nodeHeight=44,gap=16,side=18,rowHeight=110,top=34;
+ const nodeWidth=64,nodeHeight=62,gap=8,side=12,rowHeight=110,top=34;
  const stepSort=(a,b)=>a.generation-b.generation;
  function layout(steps,targetId){
   const nodes=new Map(), rows=new Map(), roles=new Map(), recipes=[];
@@ -44,7 +44,7 @@
      const trunk=JSON.stringify([id,fromX]);
      if(!trunks.has(trunk))trunks.set(trunk,trunks.size);
      const lane=trunks.get(trunk)%12; maxLanes=Math.max(maxLanes,lane+1);
-     const track=mainWidth+8+lane*5,bend=14+lane*2.5,toX=x+index*13;
+     const track=mainWidth+5+lane*3,bend=12+lane*2,toX=x+index*13;
      d='M'+fromX+','+fromY+' V'+(fromY+bend)+' H'+track+' V'+(y-11)+' H'+toX+
        ' Q'+x+','+(y-11)+' '+x+','+y;
      markX=toX;markY=y-15;
@@ -58,7 +58,7 @@
    });
    recipes.push({childId:s.childId,kind:s.kind,x,y,inputs});
   }
-  return {nodes:[...nodes.values()],recipes,width:mainWidth+(maxLanes?maxLanes*5+17:0),
+  return {nodes:[...nodes.values()],recipes,width:mainWidth+(maxLanes?maxLanes*3+12:0),
    height:top+depth*rowHeight+nodeHeight+18,depth};
  }
  function svg(tag,atts={},content){
@@ -76,11 +76,11 @@
   const group=svg('g',{'aria-hidden':'true','data-portrait-state':'loading'});
   const fallback=svg('g',{class:'pedigree-avatar-fallback'});
   const initial=String(text).split(/\s+/).filter(Boolean).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase();
-  fallback.append(svg('circle',{cx:24,cy:22,r:16}),svg('text',{x:24,y:25},initial||'?'));
-  group.append(svg('circle',{cx:24,cy:22,r:17,class:'pedigree-avatar-frame'}),fallback);
+  fallback.append(svg('circle',{cx:32,cy:23,r:17}),svg('text',{x:32,y:26},initial||'?'));
+  group.append(svg('circle',{cx:32,cy:23,r:18,class:'pedigree-avatar-frame'}),fallback);
   const url=portraitUrl(text);
   if(!url){group.dataset.portraitState='fallback';return group}
-  const image=svg('image',{x:9,y:7,width:30,height:30,preserveAspectRatio:'xMidYMid meet',class:'pedigree-portrait'});
+  const image=svg('image',{x:15,y:6,width:34,height:34,preserveAspectRatio:'xMidYMid meet',class:'pedigree-portrait'});
   image.addEventListener('load',()=>{
    group.dataset.portraitState='loaded';
    fallback.setAttribute('visibility','hidden');
@@ -93,10 +93,22 @@
   group.append(image);
   return group;
  }
- function render(steps,targetId,name){
+ function shortTag(name){
+  const parts=String(name).trim().split(/\s+/u);
+  const letters=Array.from(name);
+  if(letters.length<=10)return name;
+  if(parts.length>1)return Array.from(parts[0]).slice(0,7).join('')+' '+Array.from(parts.at(-1))[0]+'.';
+  return letters.slice(0,9).join('')+'\u2026';
+ }
+ function nodeDetail(n,name){
+  if(n.role==='target')return name+' - Target';
+  if(n.role==='owned')return name+' - Starter';
+  return name+' - Generation '+n.generation+(n.role==='special'?', special recipe':'');
+ }
+ function render(steps,targetId,name,onSelect=()=>{}){
   const g=layout(steps,targetId);
   const root=svg('svg',{width:g.width,height:g.height,viewBox:'0 0 '+g.width+' '+g.height,
-   class:'pedigree',role:'img','aria-label':'Breeding tree for '+name(targetId)+'. Follow the lines from starting Pals at the top to the target at the bottom. Use Generation steps to read the same pairings.'});
+   class:'pedigree',role:'group','aria-label':'Breeding tree for '+name(targetId)+'. Follow the lines from starting Pals at the top to the target at the bottom. Use Generation steps to read the same pairings.'});
   const lines=svg('g'),points=svg('g'),cards=svg('g');
   for(let gen=0;gen<=g.depth;gen++){
    const y=top+gen*rowHeight-10,label=gen?'GENERATION '+gen:'STARTING PALS';
@@ -114,21 +126,29 @@
    points.append(svg('path',{d:'M'+(x-3)+' '+(y+14)+' h6 l-3 4 Z',class:'pedigree-arrow '+kind}));
    lines.append(group);
   }
-  for(const n of g.nodes){
-   const item=svg('g',{class:'pedigree-pal '+n.role,transform:'translate('+n.x+' '+n.y+')','data-pal':n.id});
-   const full=name(n.id), chars=Array.from(full),label=chars.length>16?chars.slice(0,15).join('')+'…':full;
+  let selected=null;
+  for(const n of [...g.nodes].sort((a,b)=>a.generation-b.generation||a.x-b.x)){
+   const full=name(n.id),detail=nodeDetail(n,full);
+   const item=svg('g',{class:'pedigree-pal '+n.role,transform:'translate('+n.x+' '+n.y+')',
+    'data-pal':n.id,role:'button',tabindex:0,'aria-label':detail,'aria-pressed':'false'});
    item.append(svg('title',{},full));
-   item.append(svg('rect',{width:nodeWidth,height:nodeHeight,rx:5}));
+   item.append(svg('rect',{class:'pedigree-node-frame',width:nodeWidth,height:nodeHeight,rx:6}));
    item.append(portrait(full));
-   item.append(svg('text',{x:47,y:20,class:'pedigree-name'},label));
-   item.append(svg('text',{x:47,y:34,class:'pedigree-kind'},
-    n.role==='target'?'TARGET':n.role==='owned'?'STARTER':n.role==='special'?'SPECIAL RECIPE':'OFFSPRING'));
+   item.append(svg('text',{x:nodeWidth/2,y:54,class:'pedigree-name','aria-hidden':'true'},shortTag(full)));
+   const choose=()=>{
+    if(selected)selected.setAttribute('aria-pressed','false');
+    selected=item;
+    item.setAttribute('aria-pressed','true');
+    onSelect(detail);
+   };
+   item.addEventListener('click',choose);
+   item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();choose()}});
    cards.append(item);
   }
   root.append(lines,points,cards);
   return root;
  }
- const api={layout,render,portraitUrl};
+ const api={layout,render,portraitUrl,shortTag,nodeWidth,nodeHeight};
  if(typeof module!=='undefined')module.exports=api;
  if(typeof window!=='undefined')window.RouteGraph=api;
 })();
