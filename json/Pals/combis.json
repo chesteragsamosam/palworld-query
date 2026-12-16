@@ -514,11 +514,6 @@
     "childCharacterId": "PinkRabbit_Grass"
   },
   {
-    "parentTribeA": "HerculesBeetle_Ground",
-    "parentTribeB": "HerculesBeetle_Ground",
-    "childCharacterId": "HerculesBeetle_Ground"
-  },
-  {
     "parentTribeA": "AmaterasuWolf_Dark",
     "parentTribeB": "AmaterasuWolf_Dark",
     "childCharacterId": "AmaterasuWolf_Dark"
